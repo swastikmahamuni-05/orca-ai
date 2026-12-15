@@ -1,0 +1,299 @@
+:root {
+  --orca-canvas: #FAF9F6;
+  --orca-surface-elevated: rgba(255, 255, 255, 0.86);
+  --orca-glass: rgba(255, 255, 255, 0.72);
+  --orca-glass-strong: rgba(255, 255, 255, 0.88);
+  --orca-glass-border: rgba(22, 42, 76, 0.09);
+  --orca-glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --orca-glass-shadow: 0 10px 30px -12px rgba(22, 42, 76, 0.1), 0 1px 2px rgba(22, 42, 76, 0.05);
+
+  --orca-ink: #162A4C;
+  --orca-body: #243B5C;
+  --orca-muted: #7C8EA6;
+  --orca-cerulean: #1982C4;
+  --orca-cerulean-soft: rgba(25, 130, 196, 0.11);
+  --orca-seafoam: #E8F4F6;
+  --orca-coral: #E87A5D;
+  --orca-coral-soft: rgba(232, 122, 93, 0.12);
+  --orca-emerald: #0F8B6D;
+  --orca-amber: #C98216;
+  --orca-danger: #C93A3A;
+
+  --orca-orb-1: rgba(133, 203, 224, 0.34);
+  --orca-orb-2: rgba(232, 244, 246, 0.85);
+  --orca-orb-3: rgba(232, 122, 93, 0.12);
+
+  --orca-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.dark {
+  --orca-canvas: #07101E;
+  --orca-surface-elevated: rgba(13, 25, 45, 0.86);
+  --orca-glass: rgba(13, 25, 45, 0.64);
+  --orca-glass-strong: rgba(13, 25, 45, 0.86);
+  --orca-glass-border: rgba(148, 197, 255, 0.14);
+  --orca-glass-specular: inset 0 1px 0 rgba(186, 224, 255, 0.14);
+  --orca-glass-shadow: 0 16px 40px -14px rgba(0, 6, 18, 0.65), 0 1px 3px rgba(0, 0, 0, 0.35);
+
+  --orca-ink: #F1F5F9;
+  --orca-body: #D6E1F0;
+  --orca-muted: #8CA2BE;
+  --orca-cerulean: #38BDF8;
+  --orca-cerulean-soft: rgba(56, 189, 248, 0.14);
+  --orca-seafoam: rgba(24, 52, 82, 0.52);
+  --orca-coral: #F08A6C;
+  --orca-coral-soft: rgba(240, 138, 108, 0.16);
+  --orca-emerald: #34D399;
+  --orca-amber: #FBBF24;
+  --orca-danger: #F87171;
+
+  --orca-orb-1: rgba(25, 130, 196, 0.22);
+  --orca-orb-2: rgba(14, 116, 144, 0.18);
+  --orca-orb-3: rgba(240, 138, 108, 0.09);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--orca-canvas);
+  color: var(--orca-body);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 320ms var(--orca-spring), color 320ms var(--orca-spring);
+}
+
+.dark body {
+  letter-spacing: 0.006em;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Apple Liquid Glass surface */
+.orca-glass {
+  background: var(--orca-glass);
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  border: 1px solid var(--orca-glass-border);
+  box-shadow: var(--orca-glass-specular), var(--orca-glass-shadow);
+}
+
+.orca-glass-strong {
+  background: var(--orca-glass-strong);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid var(--orca-glass-border);
+  box-shadow: var(--orca-glass-specular), var(--orca-glass-shadow);
+}
+
+/* Solid translucent surface for HUD over active WebGL canvas (no backdrop-filter stall) */
+.orca-webgl-hud {
+  background: rgba(250, 249, 246, 0.92);
+  border: 1px solid rgba(22, 42, 76, 0.12);
+  box-shadow: 0 8px 24px -8px rgba(22, 42, 76, 0.18);
+}
+
+.dark .orca-webgl-hud {
+  background: rgba(10, 20, 36, 0.92);
+  border: 1px solid rgba(148, 197, 255, 0.18);
+  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.6);
+}
+
+/* Spring transitions */
+.orca-spring {
+  transition-timing-function: var(--orca-spring);
+}
+
+@keyframes orcaOrbDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(32px, -24px, 0) scale(1.06);
+  }
+}
+
+@keyframes orcaOrbDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-28px, 22px, 0) scale(1.08);
+  }
+}
+
+@keyframes orcaMessageIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.orca-orb-a {
+  animation: orcaOrbDriftA 22s ease-in-out infinite;
+}
+
+.orca-orb-b {
+  animation: orcaOrbDriftB 28s ease-in-out infinite;
+}
+
+.orca-message-in {
+  animation: orcaMessageIn 380ms var(--orca-spring) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orca-orb-a,
+  .orca-orb-b,
+  .orca-message-in {
+    animation: none !important;
+  }
+}
+
+/* Editorial prose formatting */
+.orca-prose {
+  color: var(--orca-body);
+  font-size: 0.97rem;
+  line-height: 1.72;
+}
+
+.orca-prose h1,
+.orca-prose h2,
+.orca-prose h3 {
+  font-family: var(--font-serif);
+  color: var(--orca-ink);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin-top: 1.35em;
+  margin-bottom: 0.45em;
+  line-height: 1.28;
+}
+
+.orca-prose h2 {
+  font-size: 1.32rem;
+}
+
+.orca-prose h3 {
+  font-size: 1.12rem;
+}
+
+.orca-prose p {
+  margin-bottom: 0.85em;
+}
+
+.orca-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.orca-prose ul,
+.orca-prose ol {
+  margin: 0.65em 0 0.95em 1.25em;
+}
+
+.orca-prose ul {
+  list-style-type: disc;
+}
+
+.orca-prose ol {
+  list-style-type: decimal;
+}
+
+.orca-prose li {
+  margin-bottom: 0.35em;
+  padding-left: 0.2em;
+}
+
+.orca-prose strong {
+  color: var(--orca-ink);
+  font-weight: 600;
+}
+
+.orca-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  padding: 0.12em 0.36em;
+  border-radius: 5px;
+  background: var(--orca-cerulean-soft);
+  color: var(--orca-ink);
+}
+
+.orca-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.86rem;
+}
+
+.orca-prose th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--orca-ink);
+  border-bottom: 1px solid var(--orca-glass-border);
+  padding: 0.55rem 0.7rem;
+}
+
+.orca-prose td {
+  border-bottom: 1px solid var(--orca-glass-border);
+  padding: 0.55rem 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* MapLibre popup theming */
+.maplibregl-popup-content {
+  background: var(--orca-surface-elevated) !important;
+  color: var(--orca-ink) !important;
+  border: 1px solid var(--orca-glass-border) !important;
+  border-radius: 12px !important;
+  padding: 12px 14px !important;
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.25) !important;
+  font-family: var(--font-sans) !important;
+}
+
+.maplibregl-popup-tip {
+  border-top-color: var(--orca-surface-elevated) !important;
+  border-bottom-color: var(--orca-surface-elevated) !important;
+}
+
+.maplibregl-popup-close-button {
+  color: var(--orca-muted) !important;
+  font-size: 16px !important;
+  padding: 4px 8px !important;
+}
+
+/* Subtle custom scrollbars */
+.orca-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.orca-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.orca-scroll::-webkit-scrollbar-thumb {
+  background: rgba(124, 142, 166, 0.28);
+  border-radius: 999px;
+}
+
+.orca-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 142, 166, 0.45);
+}

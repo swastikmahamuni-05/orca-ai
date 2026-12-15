@@ -1,0 +1,6 @@
+{
+  "name": "ORCA — Marine Ecosystem Reasoning with Collaborative Agents",
+  "description": "ISRO SIH26176 multi-agent marine decision-support platform combining live sea-state safety, Earth Observation PFZ analytics, IMBL/MPA geofencing, A* routing, and 2D/3D ocean visualization.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
