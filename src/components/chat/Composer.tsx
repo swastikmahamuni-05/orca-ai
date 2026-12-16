@@ -158,16 +158,17 @@ export const Composer: React.FC<ComposerProps> = ({
               title={
                 isListening
                   ? `Stop listening (${langCfg.speechLocale})`
-                  : `Voice input (${langCfg.speechLocale})`
+                  : `Speak your question (${langCfg.speechLocale})`
               }
-              aria-label={isListening ? 'Stop voice input' : 'Start voice input'}
-              className={`h-9 w-9 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
+              aria-label={isListening ? 'Stop voice input' : 'Speak your question'}
+              className={`h-9 px-2.5 rounded-lg flex items-center justify-center gap-1.5 text-xs font-medium transition-colors cursor-pointer ${
                 isListening
                   ? 'bg-[var(--orca-coral)] text-white'
-                  : 'text-[var(--orca-muted)] hover:text-[var(--orca-ink)] hover:bg-[var(--orca-cerulean-soft)]'
+                  : 'text-[var(--orca-body)] bg-[var(--orca-seafoam)]/55 dark:bg-[#0B172A]/60 border border-[var(--orca-glass-border)] hover:text-[var(--orca-ink)] hover:border-[var(--orca-cerulean)]/45'
               }`}
             >
-              {isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+              {isListening ? <MicOff className="w-4 h-4 shrink-0" /> : <Mic className="w-4 h-4 shrink-0 text-[var(--orca-cerulean)]" />}
+              <span className="hidden sm:inline">{isListening ? 'Stop' : 'Speak'}</span>
             </button>
           )}
           <button

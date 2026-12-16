@@ -164,7 +164,7 @@ export const RouteExposureChart: React.FC<RouteExposureChartProps> = ({
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 py-2 border-b border-[var(--orca-glass-border)]">
         <div>
           <div className="flex items-center gap-1.5 text-[11px] text-[var(--orca-muted)]">
-            <span>{selectedWp ? `${selectedWp.wpLabel} Dist` : 'Corridor Length'}</span>
+            <span>{selectedWp ? `${selectedWp.wpLabel} Dist` : 'Route Distance'}</span>
             {selectedWp && (
               <button
                 type="button"
@@ -186,7 +186,7 @@ export const RouteExposureChart: React.FC<RouteExposureChartProps> = ({
 
         <div>
           <div className="text-[11px] text-[var(--orca-muted)]">
-            {selectedWp ? `${selectedWp.wpLabel} Wave Hs` : 'Transit ETA'}
+            {selectedWp ? `${selectedWp.wpLabel} Waves` : 'Trip Time'}
           </div>
           <div className="mt-0.5 flex items-baseline">
             <span className="font-telemetry text-2xl sm:text-[28px] font-semibold leading-none text-[var(--orca-ink)]">
@@ -210,7 +210,7 @@ export const RouteExposureChart: React.FC<RouteExposureChartProps> = ({
 
         <div>
           <div className="text-[11px] text-[var(--orca-muted)]">
-            {selectedWp ? `${selectedWp.wpLabel} IMBL` : 'Min IMBL Buffer'}
+            {selectedWp ? `${selectedWp.wpLabel} Border` : 'Nearest Sea Border'}
           </div>
           <div className="mt-0.5 flex items-baseline">
             <span
@@ -249,14 +249,14 @@ export const RouteExposureChart: React.FC<RouteExposureChartProps> = ({
             />
             <XAxis
               dataKey="wpLabel"
-              tick={{ fontSize: 10.5, fill: colors.axis, fontFamily: 'var(--font-mono)' }}
+              tick={{ fontSize: 10.5, fill: colors.axis, fontFamily: 'var(--font-sans)' }}
               tickLine={{ stroke: colors.grid }}
               axisLine={{ stroke: colors.grid }}
             />
             <YAxis
               yAxisId="wave"
               domain={[0, waveYMax]}
-              tick={{ fontSize: 10.5, fill: colors.axis, fontFamily: 'var(--font-mono)' }}
+              tick={{ fontSize: 10.5, fill: colors.axis, fontFamily: 'var(--font-sans)' }}
               tickLine={false}
               axisLine={{ stroke: colors.grid }}
               unit={heightUnit}
@@ -265,7 +265,7 @@ export const RouteExposureChart: React.FC<RouteExposureChartProps> = ({
               yAxisId="imbl"
               orientation="right"
               domain={[0, 'dataMax + 10']}
-              tick={{ fontSize: 10.5, fill: colors.imbl, fontFamily: 'var(--font-mono)' }}
+              tick={{ fontSize: 10.5, fill: colors.imbl, fontFamily: 'var(--font-sans)' }}
               tickLine={false}
               axisLine={false}
               unit="km"
@@ -282,12 +282,12 @@ export const RouteExposureChart: React.FC<RouteExposureChartProps> = ({
                     subtitle={`${row.lat.toFixed(3)}°N, ${row.lon.toFixed(3)}°E`}
                     items={[
                       {
-                        label: 'Expected Wave Hs',
+                        label: 'Expected Waves',
                         value: `${row.waveDisp.toFixed(2)} ${heightUnit}`,
                         color: colors.wave,
                       },
                       {
-                        label: 'IMBL Clearance',
+                        label: 'Sea Border Margin',
                         value: `${row.imblKm.toFixed(1)} km`,
                         color: colors.imbl,
                       },
@@ -299,10 +299,10 @@ export const RouteExposureChart: React.FC<RouteExposureChartProps> = ({
                     statusBadge={{
                       text:
                         row.imblKm <= 5
-                          ? 'IMBL PROXIMITY'
+                          ? 'NEAR SEA BORDER'
                           : row.waveM > safety.vesselWaveLimitM
-                            ? 'WAVE EXCEEDANCE'
-                            : 'CORRIDOR CLEAR',
+                            ? 'WAVES TOO HIGH'
+                            : 'ROUTE CLEAR',
                       tone:
                         row.imblKm <= 5 || row.waveM > safety.vesselWaveLimitM ? 'danger' : 'ok',
                     }}
@@ -322,7 +322,7 @@ export const RouteExposureChart: React.FC<RouteExposureChartProps> = ({
                 position: 'insideTopRight',
                 fill: colors.limit,
                 fontSize: 10,
-                fontFamily: 'var(--font-mono)',
+                fontFamily: 'var(--font-sans)',
               }}
             />
             <Line

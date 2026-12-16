@@ -6,11 +6,11 @@ export const LANGUAGES: LanguageConfig[] = [
     label: 'Auto',
     nativeLabel: 'Auto',
     speechLocale: 'en-IN',
-    welcomeGreeting: 'Calm seas start with clear marine intelligence.',
+    welcomeGreeting: 'Calm seas start with clear ocean guidance.',
     welcomeSubhead:
-      'Ask ORCA about sea-state safety, Potential Fishing Zones, IMBL boundaries, safe A* routes, or ocean ecosystem shifts across India’s coastline.',
+      'Ask ORCA about sea safety, fishing zones, sea borders, safe boat routes, or coastal weather across India.',
     composerPlaceholder:
-      'Ask about Kochi PFZs, tomorrow morning safety, Palk Bay IMBL, or ocean science…',
+      'Ask about Kochi fishing zones, tomorrow’s wave safety, sea borders, or weather…',
     glossary: {
       pfz: 'Potential Fishing Zone (PFZ)',
       imbl: 'International Maritime Boundary Line (IMBL)',
@@ -25,11 +25,11 @@ export const LANGUAGES: LanguageConfig[] = [
     label: 'English',
     nativeLabel: 'English',
     speechLocale: 'en-IN',
-    welcomeGreeting: 'Calm seas start with clear marine intelligence.',
+    welcomeGreeting: 'Calm seas start with clear ocean guidance.',
     welcomeSubhead:
-      'Collaborative oceanographic reasoning across live sea-state telemetry, ISRO/INCOIS PFZ fronts, IMBL geofencing, and safe offshore routing.',
+      'Check live wave safety, fishing zones, sea borders, and safe coastal routes across India.',
     composerPlaceholder:
-      'Ask about Visakhapatnam PFZs, tomorrow morning safety, tides, or fish decline…',
+      'Ask about Visakhapatnam fishing zones, tomorrow’s wave safety, tides, or fish catch…',
     glossary: {
       pfz: 'Potential Fishing Zone (PFZ)',
       imbl: 'International Maritime Boundary Line (IMBL)',
@@ -248,35 +248,35 @@ export interface StarterPrompt {
 export const STARTER_PROMPTS: StarterPrompt[] = [
   {
     id: 'conceptual-pfz',
-    label: 'How do satellites find PFZs?',
+    label: 'How do satellites spot fishing zones?',
     prompt: 'How do satellites find Potential Fishing Zones?',
     tag: 'Concept',
   },
   {
     id: 'tomorrow-safety',
     label: 'Kochi tomorrow morning safety & tides',
-    prompt: 'Is it safe to fish off Kochi tomorrow morning? Show tides and sea-state.',
+    prompt: 'Is it safe to fish off Kochi tomorrow morning? Show tides and sea conditions.',
     tag: 'Safety',
   },
   {
     id: 'pfz-astar-route',
-    label: 'Visakhapatnam PFZs & safest A* route',
+    label: 'Visakhapatnam fishing zones & safe route',
     prompt:
-      'Find high Chlorophyll and SST thermal front Potential Fishing Zones near Visakhapatnam and plot the safest A* route.',
+      'Find high plankton and water-temperature fishing zones near Visakhapatnam and plot the safest boat route.',
     tag: 'Routing',
   },
   {
     id: 'causal-decline',
-    label: 'Why has fish productivity declined?',
+    label: 'Why has fish catch dropped recently?',
     prompt:
       'Why has fish productivity declined off Mangalore over the last 30 days compared to the 5-year baseline?',
     tag: 'Causal',
   },
   {
     id: 'hazards-imbl',
-    label: 'Rameswaram IMBL & MPA hazards to avoid',
+    label: 'Rameswaram sea border & sanctuary check',
     prompt:
-      'Check lightning, squall, IMBL border proximity, and protected marine zones to avoid near Rameswaram.',
+      'Check lightning, squall winds, sea border proximity, and protected marine zones to avoid near Rameswaram.',
     tag: 'Geofence',
   },
 ];

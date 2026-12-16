@@ -372,15 +372,23 @@ export interface AStarRouteResult {
   fallbackReason?: string | null;
 }
 
+export type ForecastHorizonId = '24h' | '72h' | '120h';
+export type MapFocusMode = 'general' | 'pfz' | 'chl' | 'sst' | 'borders' | 'route' | 'cyclone' | 'basin';
+export type BasinScopeId = 'indian_ocean' | 'arabian_sea' | 'bay_of_bengal';
+
 export interface VisualDirectives {
   needsInlineChart: boolean;
   chartType: 'none' | 'samudra_osf' | 'causal_sst' | 'route_exposure';
   defaultOsfParam: OsfParameterId;
+  defaultOsfView?: 'overview' | OsfParameterId;
+  defaultHorizon?: ForecastHorizonId;
   needsArtifact: boolean;
   autoOpenArtifact: boolean;
   availableTabs: ArtifactTabId[];
   preferredTab: ArtifactTabId;
   defaultWmsOverlay?: WmsOverlayId;
+  mapFocus?: MapFocusMode;
+  basinScope?: BasinScopeId;
   showRoute?: boolean;
   artifactTitle: string;
   artifactSubtitle: string;
@@ -445,7 +453,11 @@ export interface ArtifactBundle {
   availableTabs: ArtifactTabId[];
   preferredTab: ArtifactTabId;
   defaultOsfParam: OsfParameterId;
+  defaultOsfView?: 'overview' | OsfParameterId;
+  defaultHorizon?: ForecastHorizonId;
   defaultWmsOverlay?: WmsOverlayId;
+  mapFocus?: MapFocusMode;
+  basinScope?: BasinScopeId;
   showRoute?: boolean;
   harbor: Harbor;
   vessel: VesselClass;

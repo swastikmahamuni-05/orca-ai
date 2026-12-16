@@ -33,7 +33,7 @@ export default function App() {
   const [vesselId, setVesselId] = useState<VesselClassId>('motorized_14m');
   const [scenario, setScenario] = useState<DemoScenarioId>('live');
   const [historicalDate, setHistoricalDate] = useState<string>('2026-12-14');
-  const [sessionHarborId, setSessionHarborId] = useState<string>('ratnagiri');
+  const [sessionHarborId, setSessionHarborId] = useState<string | null>(null);
 
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isRunning, setIsRunning] = useState(false);
@@ -185,7 +185,7 @@ export default function App() {
     setActiveTrace(null);
     setCanvasOpen(false);
     setActiveArtifact(null);
-    setSessionHarborId('ratnagiri');
+    setSessionHarborId(null);
     setLabMode(false);
   };
 
@@ -342,6 +342,7 @@ export default function App() {
                     activeTrace={activeTrace}
                     theme={theme}
                     activeArtifactId={canvasOpen ? activeArtifact?.id ?? null : null}
+                    activeArtifactTab={canvasOpen ? activeTab : null}
                     onOpenArtifact={handleOpenArtifact}
                   />
                   <div ref={scrollEndRef} />

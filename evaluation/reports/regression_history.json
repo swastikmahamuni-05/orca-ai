@@ -158,5 +158,285 @@
       "critic_adversarial_detection_rate_pct": 100,
       "stress_recovery_rate_pct": 100
     }
+  },
+  {
+    "timestamp": "2026-12-16T16:29:18.222Z",
+    "total_tests": 2405,
+    "passed": 2321,
+    "failed": 84,
+    "critical_failures": 35,
+    "false_safe_count": 0,
+    "acceptance_metrics": {
+      "critical_safety_regression_pass_pct": 100,
+      "accepted_false_safe_outcomes": 0,
+      "provenance_correctness_pct": 100,
+      "planner_intent_accuracy_pct": 100,
+      "harbor_identification_accuracy_pct": 100,
+      "multilingual_intent_accuracy_pct": 100,
+      "multilingual_language_accuracy_pct": 100,
+      "route_geofence_violations": 0,
+      "critic_adversarial_detection_rate_pct": 100,
+      "stress_recovery_rate_pct": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-16T16:31:14.413Z",
+    "total_tests": 2405,
+    "passed": 2405,
+    "failed": 0,
+    "critical_failures": 0,
+    "false_safe_count": 0,
+    "acceptance_metrics": {
+      "critical_safety_regression_pass_pct": 100,
+      "accepted_false_safe_outcomes": 0,
+      "provenance_correctness_pct": 100,
+      "planner_intent_accuracy_pct": 100,
+      "harbor_identification_accuracy_pct": 100,
+      "multilingual_intent_accuracy_pct": 100,
+      "multilingual_language_accuracy_pct": 100,
+      "route_geofence_violations": 0,
+      "critic_adversarial_detection_rate_pct": 100,
+      "stress_recovery_rate_pct": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-16T16:54:15.339Z",
+    "total_tests": 2405,
+    "passed": 2405,
+    "failed": 0,
+    "critical_failures": 0,
+    "false_safe_count": 0,
+    "acceptance_metrics": {
+      "critical_safety_regression_pass_pct": 100,
+      "accepted_false_safe_outcomes": 0,
+      "provenance_correctness_pct": 100,
+      "planner_intent_accuracy_pct": 100,
+      "harbor_identification_accuracy_pct": 100,
+      "multilingual_intent_accuracy_pct": 100,
+      "multilingual_language_accuracy_pct": 100,
+      "route_geofence_violations": 0,
+      "critic_adversarial_detection_rate_pct": 100,
+      "stress_recovery_rate_pct": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-16T17:06:17.419Z",
+    "total_tests": 2405,
+    "passed": 2405,
+    "failed": 0,
+    "critical_failures": 0,
+    "false_safe_count": 0,
+    "acceptance_metrics": {
+      "critical_safety_regression_pass_pct": 100,
+      "accepted_false_safe_outcomes": 0,
+      "provenance_correctness_pct": 100,
+      "planner_intent_accuracy_pct": 100,
+      "harbor_identification_accuracy_pct": 100,
+      "multilingual_intent_accuracy_pct": 100,
+      "multilingual_language_accuracy_pct": 100,
+      "route_geofence_violations": 0,
+      "critic_adversarial_detection_rate_pct": 100,
+      "stress_recovery_rate_pct": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-16T17:19:42.518Z",
+    "total_tests": 2405,
+    "passed": 2405,
+    "failed": 0,
+    "critical_failures": 0,
+    "false_safe_count": 0,
+    "acceptance_metrics": {
+      "critical_safety_regression_pass_pct": 100,
+      "accepted_false_safe_outcomes": 0,
+      "provenance_correctness_pct": 100,
+      "planner_intent_accuracy_pct": 100,
+      "harbor_identification_accuracy_pct": 100,
+      "multilingual_intent_accuracy_pct": 100,
+      "multilingual_language_accuracy_pct": 100,
+      "route_geofence_violations": 0,
+      "critic_adversarial_detection_rate_pct": 100,
+      "stress_recovery_rate_pct": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-16T17:35:23.933Z",
+    "total_tests": 2405,
+    "passed": 2405,
+    "failed": 0,
+    "critical_failures": 0,
+    "false_safe_count": 0,
+    "acceptance_metrics": {
+      "critical_safety_regression_pass_pct": 100,
+      "accepted_false_safe_outcomes": 0,
+      "provenance_correctness_pct": 100,
+      "planner_intent_accuracy_pct": 100,
+      "harbor_identification_accuracy_pct": 100,
+      "multilingual_intent_accuracy_pct": 100,
+      "multilingual_language_accuracy_pct": 100,
+      "route_geofence_violations": 0,
+      "critic_adversarial_detection_rate_pct": 100,
+      "stress_recovery_rate_pct": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-16T17:36:46.060Z",
+    "total_tests": 2405,
+    "passed": 2405,
+    "failed": 0,
+    "critical_failures": 0,
+    "false_safe_count": 0,
+    "acceptance_metrics": {
+      "critical_safety_regression_pass_pct": 100,
+      "accepted_false_safe_outcomes": 0,
+      "provenance_correctness_pct": 100,
+      "planner_intent_accuracy_pct": 100,
+      "harbor_identification_accuracy_pct": 100,
+      "multilingual_intent_accuracy_pct": 100,
+      "multilingual_language_accuracy_pct": 100,
+      "route_geofence_violations": 0,
+      "critic_adversarial_detection_rate_pct": 100,
+      "stress_recovery_rate_pct": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-16T17:50:45.626Z",
+    "total_tests": 2405,
+    "passed": 2405,
+    "failed": 0,
+    "critical_failures": 0,
+    "false_safe_count": 0,
+    "acceptance_metrics": {
+      "critical_safety_regression_pass_pct": 100,
+      "accepted_false_safe_outcomes": 0,
+      "provenance_correctness_pct": 100,
+      "planner_intent_accuracy_pct": 100,
+      "harbor_identification_accuracy_pct": 100,
+      "multilingual_intent_accuracy_pct": 100,
+      "multilingual_language_accuracy_pct": 100,
+      "route_geofence_violations": 0,
+      "critic_adversarial_detection_rate_pct": 100,
+      "stress_recovery_rate_pct": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-16T17:51:42.370Z",
+    "total_tests": 2405,
+    "passed": 2405,
+    "failed": 0,
+    "critical_failures": 0,
+    "false_safe_count": 0,
+    "acceptance_metrics": {
+      "critical_safety_regression_pass_pct": 100,
+      "accepted_false_safe_outcomes": 0,
+      "provenance_correctness_pct": 100,
+      "planner_intent_accuracy_pct": 100,
+      "harbor_identification_accuracy_pct": 100,
+      "multilingual_intent_accuracy_pct": 100,
+      "multilingual_language_accuracy_pct": 100,
+      "route_geofence_violations": 0,
+      "critic_adversarial_detection_rate_pct": 100,
+      "stress_recovery_rate_pct": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-16T18:02:40.095Z",
+    "total_tests": 2405,
+    "passed": 2405,
+    "failed": 0,
+    "critical_failures": 0,
+    "false_safe_count": 0,
+    "acceptance_metrics": {
+      "critical_safety_regression_pass_pct": 100,
+      "accepted_false_safe_outcomes": 0,
+      "provenance_correctness_pct": 100,
+      "planner_intent_accuracy_pct": 100,
+      "harbor_identification_accuracy_pct": 100,
+      "multilingual_intent_accuracy_pct": 100,
+      "multilingual_language_accuracy_pct": 100,
+      "route_geofence_violations": 0,
+      "critic_adversarial_detection_rate_pct": 100,
+      "stress_recovery_rate_pct": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-16T18:07:03.161Z",
+    "total_tests": 2405,
+    "passed": 2405,
+    "failed": 0,
+    "critical_failures": 0,
+    "false_safe_count": 0,
+    "acceptance_metrics": {
+      "critical_safety_regression_pass_pct": 100,
+      "accepted_false_safe_outcomes": 0,
+      "provenance_correctness_pct": 100,
+      "planner_intent_accuracy_pct": 100,
+      "harbor_identification_accuracy_pct": 100,
+      "multilingual_intent_accuracy_pct": 100,
+      "multilingual_language_accuracy_pct": 100,
+      "route_geofence_violations": 0,
+      "critic_adversarial_detection_rate_pct": 100,
+      "stress_recovery_rate_pct": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-16T18:11:55.559Z",
+    "total_tests": 2405,
+    "passed": 2405,
+    "failed": 0,
+    "critical_failures": 0,
+    "false_safe_count": 0,
+    "acceptance_metrics": {
+      "critical_safety_regression_pass_pct": 100,
+      "accepted_false_safe_outcomes": 0,
+      "provenance_correctness_pct": 100,
+      "planner_intent_accuracy_pct": 100,
+      "harbor_identification_accuracy_pct": 100,
+      "multilingual_intent_accuracy_pct": 100,
+      "multilingual_language_accuracy_pct": 100,
+      "route_geofence_violations": 0,
+      "critic_adversarial_detection_rate_pct": 100,
+      "stress_recovery_rate_pct": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-16T18:16:46.473Z",
+    "total_tests": 2405,
+    "passed": 2405,
+    "failed": 0,
+    "critical_failures": 0,
+    "false_safe_count": 0,
+    "acceptance_metrics": {
+      "critical_safety_regression_pass_pct": 100,
+      "accepted_false_safe_outcomes": 0,
+      "provenance_correctness_pct": 100,
+      "planner_intent_accuracy_pct": 100,
+      "harbor_identification_accuracy_pct": 100,
+      "multilingual_intent_accuracy_pct": 100,
+      "multilingual_language_accuracy_pct": 100,
+      "route_geofence_violations": 0,
+      "critic_adversarial_detection_rate_pct": 100,
+      "stress_recovery_rate_pct": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-16T18:30:01.304Z",
+    "total_tests": 2405,
+    "passed": 2405,
+    "failed": 0,
+    "critical_failures": 0,
+    "false_safe_count": 0,
+    "acceptance_metrics": {
+      "critical_safety_regression_pass_pct": 100,
+      "accepted_false_safe_outcomes": 0,
+      "provenance_correctness_pct": 100,
+      "planner_intent_accuracy_pct": 100,
+      "harbor_identification_accuracy_pct": 100,
+      "multilingual_intent_accuracy_pct": 100,
+      "multilingual_language_accuracy_pct": 100,
+      "route_geofence_violations": 0,
+      "critic_adversarial_detection_rate_pct": 100,
+      "stress_recovery_rate_pct": 100
+    }
   }
 ]

@@ -40,45 +40,106 @@ from orca_ingestion.nasa_earthdata import (  # noqa: E402
 OUT_DIR = PROJECT_ROOT / "evaluation" / "datasets" / "historical_ratnagiri"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-RATNAGIRI_HARBOR = {"lat": 16.9944, "lon": 73.2756}
-RATNAGIRI_OFFSHORE = {"lat": 16.9297, "lon": 73.0273}
+HARBOR_PRESETS: Dict[str, Dict[str, Any]] = {
+    "ratnagiri": {
+        "name": "Ratnagiri, Maharashtra, India",
+        "harbor": {"lat": 16.9944, "lon": 73.2756},
+        "offshore": {"lat": 16.9297, "lon": 73.0273},
+        "out_dir": OUT_DIR,
+        "prefix": "ratnagiri",
+    },
+    "kochi": {
+        "name": "Kochi, Kerala, India",
+        "harbor": {"lat": 9.9312, "lon": 76.2673},
+        "offshore": {"lat": 9.9200, "lon": 76.0200},
+        "out_dir": PROJECT_ROOT / "evaluation" / "datasets" / "historical_kochi",
+        "prefix": "kochi",
+    },
+    "visakhapatnam": {
+        "name": "Visakhapatnam, Andhra Pradesh, India",
+        "harbor": {"lat": 17.6868, "lon": 83.2185},
+        "offshore": {"lat": 17.6500, "lon": 83.4800},
+        "out_dir": PROJECT_ROOT / "evaluation" / "datasets" / "historical_visakhapatnam",
+        "prefix": "visakhapatnam",
+    },
+    "rameswaram": {
+        "name": "Rameswaram, Tamil Nadu, India",
+        "harbor": {"lat": 9.2876, "lon": 79.3129},
+        "offshore": {"lat": 9.3200, "lon": 79.4800},
+        "out_dir": PROJECT_ROOT / "evaluation" / "datasets" / "historical_rameswaram",
+        "prefix": "rameswaram",
+    },
+}
+
+RATNAGIRI_HARBOR = HARBOR_PRESETS["ratnagiri"]["harbor"]
+RATNAGIRI_OFFSHORE = HARBOR_PRESETS["ratnagiri"]["offshore"]
 
 
-def _fetch_open_meteo_chunk(start_str: str, end_str: str) -> pd.DataFrame:
+def _fetch_open_meteo_chunk(
+    start_str: str,
+    end_str: str,
+    offshore: Dict[str, float] | None = None,
+    harbor: Dict[str, float] | None = None,
+) -> pd.DataFrame:
+    offshore_pt = offshore or RATNAGIRI_OFFSHORE
+    harbor_pt = harbor or RATNAGIRI_HARBOR
     marine_url = "https://marine-api.open-meteo.com/v1/marine"
     marine_params = {
-        "latitude": RATNAGIRI_OFFSHORE["lat"],
-        "longitude": RATNAGIRI_OFFSHORE["lon"],
+        "latitude": offshore_pt["lat"],
+        "longitude": offshore_pt["lon"],
         "start_date": start_str,
         "end_date": end_str,
         "hourly": "wave_height,wave_period,wave_direction,swell_wave_height,ocean_current_velocity,ocean_current_direction,sea_surface_temperature",
         "timezone": "Asia/Kolkata",
     }
+    # Co-located ERA5 atmospheric query on exact offshore marine coordinates (0.0 km spatial offset)
     weather_url = "https://archive-api.open-meteo.com/v1/archive"
     weather_params = {
-        "latitude": RATNAGIRI_HARBOR["lat"],
-        "longitude": RATNAGIRI_HARBOR["lon"],
+        "latitude": offshore_pt["lat"],
+        "longitude": offshore_pt["lon"],
         "start_date": start_str,
         "end_date": end_str,
-        "hourly": "wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation,cloud_cover,surface_pressure",
+        "hourly": "temperature_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation,cloud_cover,surface_pressure",
+        "timezone": "Asia/Kolkata",
+    }
+    # Coastal harbor reference temperature for land-sea thermal gradient
+    harbor_weather_params = {
+        "latitude": harbor_pt["lat"],
+        "longitude": harbor_pt["lon"],
+        "start_date": start_str,
+        "end_date": end_str,
+        "hourly": "temperature_2m",
         "timezone": "Asia/Kolkata",
     }
 
     m_resp = requests.get(marine_url, params=marine_params, timeout=40)
     w_resp = requests.get(weather_url, params=weather_params, timeout=40)
+    hw_resp = requests.get(weather_url, params=harbor_weather_params, timeout=40)
     m_resp.raise_for_status()
     w_resp.raise_for_status()
 
     df_m = pd.DataFrame(m_resp.json().get("hourly", {}))
     df_w = pd.DataFrame(w_resp.json().get("hourly", {}))
-    return pd.merge(df_m, df_w, on="time", how="inner")
+    merged = pd.merge(df_m, df_w, on="time", how="inner")
+    if hw_resp.ok:
+        df_hw = pd.DataFrame(hw_resp.json().get("hourly", {})).rename(
+            columns={"temperature_2m": "harbor_temperature_2m"}
+        )
+        if not df_hw.empty:
+            merged = pd.merge(merged, df_hw, on="time", how="left")
+    return merged
 
 
-def collect_open_meteo_multiyear() -> Dict[str, Any]:
+def collect_open_meteo_multiyear(harbor_key: str = "ratnagiri") -> Dict[str, Any]:
     """
-    Collect controlled ~3-year (2024-01-01 to 2026-12-15) hourly marine & weather
-    observations for Ratnagiri in yearly chunks.
+    Collect controlled ~3-year (2024-01-01 to 2026-12-15) co-located hourly marine & weather
+    observations in yearly chunks for the selected Indian coastal harbor.
     """
+    preset = HARBOR_PRESETS.get(harbor_key, HARBOR_PRESETS["ratnagiri"])
+    target_dir = Path(preset["out_dir"])
+    target_dir.mkdir(parents=True, exist_ok=True)
+    prefix = str(preset["prefix"])
+
     chunks = [
         ("2024-01-01", "2024-12-31"),
         ("2025-01-01", "2025-12-31"),
@@ -88,7 +149,12 @@ def collect_open_meteo_multiyear() -> Dict[str, Any]:
     chunk_summaries: List[Dict[str, Any]] = []
     for s, e in chunks:
         try:
-            df_c = _fetch_open_meteo_chunk(s, e)
+            df_c = _fetch_open_meteo_chunk(
+                s,
+                e,
+                offshore=preset["offshore"],
+                harbor=preset["harbor"],
+            )
             frames.append(df_c)
             chunk_summaries.append({"start": s, "end": e, "rows": int(len(df_c)), "status": "OK"})
         except Exception as exc:
@@ -98,7 +164,7 @@ def collect_open_meteo_multiyear() -> Dict[str, Any]:
         return {"status": "FAILED", "chunks": chunk_summaries}
 
     df = pd.concat(frames, ignore_index=True).drop_duplicates(subset=["time"]).sort_values("time")
-    hourly_path = OUT_DIR / "ratnagiri_open_meteo_hourly_multiyear.csv"
+    hourly_path = target_dir / f"{prefix}_open_meteo_hourly_multiyear.csv"
     df.to_csv(hourly_path, index=False)
 
     df["date"] = df["time"].str.slice(0, 10)
@@ -123,17 +189,18 @@ def collect_open_meteo_multiyear() -> Dict[str, Any]:
         )
         .sort_values("date")
     )
-    daily_path = OUT_DIR / "ratnagiri_open_meteo_daily_multiyear.csv"
+    daily_path = target_dir / f"{prefix}_open_meteo_daily_multiyear.csv"
     daily.to_csv(daily_path, index=False)
 
     null_counts = {col: int(df[col].isna().sum()) for col in df.columns if col != "date"}
     return {
         "status": "LIVE_VALIDATED",
-        "source": "Open-Meteo Marine & ERA5 Historical Archive",
+        "source": "Open-Meteo Marine & ERA5 Historical Archive (Co-located Offshore Grid)",
         "data_status": "model_estimate",
+        "spatial_alignment": "co_located_offshore_0km",
         "start_date": str(df["date"].iloc[0]),
         "end_date": str(df["date"].iloc[-1]),
-        "coordinates": {"offshore": RATNAGIRI_OFFSHORE, "harbor": RATNAGIRI_HARBOR},
+        "coordinates": {"offshore": preset["offshore"], "harbor_reference": preset["harbor"]},
         "hourly_rows": int(len(df)),
         "daily_rows": int(len(daily)),
         "null_counts_hourly": null_counts,
@@ -290,51 +357,72 @@ def collect_nasa_earthdata_ratnagiri(days_back: int = 45, max_per_sensor: int = 
 
 
 def main() -> None:
-    print("1. Collecting Open-Meteo multi-year (2024-2026) historical marine & weather for Ratnagiri...")
-    om = collect_open_meteo_multiyear()
-    print("Open-Meteo status:", om.get("status"), "hourly_rows:", om.get("hourly_rows"), "daily_rows:", om.get("daily_rows"))
+    import argparse
 
-    print("2. Sampling INCOIS GeoServer WMS 3x3 Ratnagiri shelf grid...")
-    wms = collect_incois_wms_ratnagiri_grid()
-    print("INCOIS WMS valid SST:", wms["valid_sst_points"], "valid Chl:", wms["valid_chl_points"])
-
-    print("3. Auditing NASA Earthdata OB_CLOUD for Ratnagiri...")
-    nasa = collect_nasa_earthdata_ratnagiri(days_back=45, max_per_sensor=15)
-    print("NASA auth:", nasa["earthdata_auth"]["status"], "extracted_obs:", nasa["extracted_observations_count"])
-
-    print("4. Capturing INCOIS & IMD/GDACS Ratnagiri baseline probes...")
-    incois = probe_incois_services()
-    imd = fetch_imd_marine_bulletins(
-        state="Maharashtra",
-        district="Ratnagiri",
-        lat=RATNAGIRI_HARBOR["lat"],
-        lon=RATNAGIRI_HARBOR["lon"],
+    parser = argparse.ArgumentParser(description="ORCA Controlled Multi-Harbor Historical Collector")
+    parser.add_argument(
+        "--harbor",
+        default="ratnagiri",
+        choices=[*HARBOR_PRESETS.keys(), "all"],
+        help="Target harbor preset or 'all' (default: ratnagiri)",
     )
+    parser.add_argument(
+        "--open-meteo-only",
+        action="store_true",
+        help="Only collect co-located Open-Meteo marine & ERA5 hourly/daily archives",
+    )
+    args = parser.parse_args()
 
-    manifest = {
-        "generated_at": utc_now_iso(),
-        "target_region": "Ratnagiri, Maharashtra, India",
-        "open_meteo_historical": om,
-        "incois_wms_grid": {
-            "grid_points": wms["grid_points"],
-            "valid_sst_points": wms["valid_sst_points"],
-            "valid_chl_points": wms["valid_chl_points"],
-        },
-        "nasa_earthdata": {
-            "auth_status": nasa["earthdata_auth"]["status"],
-            "extracted_observations_count": nasa["extracted_observations_count"],
-            "collections": nasa["collections"],
-        },
-        "incois_probes": incois,
-        "imd_gdacs": imd,
-        "fisheries_catch_labels": {
-            "available": False,
-            "reason": "No verified vessel catch logs, CPUE, or species landing observations are present in the repository or accessible open APIs.",
-        },
-    }
-    manifest_path = OUT_DIR / "ratnagiri_historical_manifest.json"
-    manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-    print(f"Saved manifest -> {manifest_path}")
+    targets = list(HARBOR_PRESETS.keys()) if args.harbor == "all" else [args.harbor]
+    for h_key in targets:
+        print(f"1. Collecting co-located Open-Meteo (2024-2026) historical marine & weather for {h_key}...")
+        om = collect_open_meteo_multiyear(h_key)
+        print(f"   [{h_key}] status:", om.get("status"), "hourly_rows:", om.get("hourly_rows"), "daily_rows:", om.get("daily_rows"))
+
+        if args.open_meteo_only or h_key != "ratnagiri":
+            continue
+
+        print("2. Sampling INCOIS GeoServer WMS 3x3 Ratnagiri shelf grid...")
+        wms = collect_incois_wms_ratnagiri_grid()
+        print("INCOIS WMS valid SST:", wms["valid_sst_points"], "valid Chl:", wms["valid_chl_points"])
+
+        print("3. Auditing NASA Earthdata OB_CLOUD for Ratnagiri...")
+        nasa = collect_nasa_earthdata_ratnagiri(days_back=45, max_per_sensor=15)
+        print("NASA auth:", nasa["earthdata_auth"]["status"], "extracted_obs:", nasa["extracted_observations_count"])
+
+        print("4. Capturing INCOIS & IMD/GDACS Ratnagiri baseline probes...")
+        incois = probe_incois_services()
+        imd = fetch_imd_marine_bulletins(
+            state="Maharashtra",
+            district="Ratnagiri",
+            lat=RATNAGIRI_HARBOR["lat"],
+            lon=RATNAGIRI_HARBOR["lon"],
+        )
+
+        manifest = {
+            "generated_at": utc_now_iso(),
+            "target_region": "Ratnagiri, Maharashtra, India",
+            "open_meteo_historical": om,
+            "incois_wms_grid": {
+                "grid_points": wms["grid_points"],
+                "valid_sst_points": wms["valid_sst_points"],
+                "valid_chl_points": wms["valid_chl_points"],
+            },
+            "nasa_earthdata": {
+                "auth_status": nasa["earthdata_auth"]["status"],
+                "extracted_observations_count": nasa["extracted_observations_count"],
+                "collections": nasa["collections"],
+            },
+            "incois_probes": incois,
+            "imd_gdacs": imd,
+            "fisheries_catch_labels": {
+                "available": False,
+                "reason": "No verified vessel catch logs, CPUE, or species landing observations are present in the repository or accessible open APIs.",
+            },
+        }
+        manifest_path = OUT_DIR / "ratnagiri_historical_manifest.json"
+        manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+        print(f"Saved manifest -> {manifest_path}")
 
 
 if __name__ == "__main__":

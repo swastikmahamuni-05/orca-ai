@@ -22,8 +22,8 @@ NASA_VERIFIED_COLLECTIONS: List[Dict[str, Any]] = [
         "units": "mg m^-3",
         "cadence": "Daily / 8-Day / Monthly L3 Mapped (4km & 9km)",
         "format": "NetCDF-4",
-        "requires_earthdata_auth_for_download": False,
-        "notes": "Publicly accessible via ob-cumulus-prod-public; Earthdata auth enables full earthaccess/S3/L2 workflows.",
+        "requires_earthdata_auth_for_download": True,
+        "notes": "ob-cumulus-prod-public redirects to NASA Earthdata Login (urs.earthdata.nasa.gov); EARTHDATA_TOKEN or Netrc bearer auth required.",
     },
     {
         "provider": "nasa_earthdata",
@@ -36,7 +36,7 @@ NASA_VERIFIED_COLLECTIONS: List[Dict[str, Any]] = [
         "units": "mg m^-3",
         "cadence": "Science-quality Reprocessed L3 Mapped",
         "format": "NetCDF-4",
-        "requires_earthdata_auth_for_download": False,
+        "requires_earthdata_auth_for_download": True,
     },
     {
         "provider": "nasa_earthdata",
@@ -49,7 +49,7 @@ NASA_VERIFIED_COLLECTIONS: List[Dict[str, Any]] = [
         "units": "mg m^-3",
         "cadence": "5-minute L2 Swath (~1 km)",
         "format": "NetCDF-4",
-        "requires_earthdata_auth_for_download": False,
+        "requires_earthdata_auth_for_download": True,
     },
     {
         "provider": "nasa_earthdata",
@@ -62,7 +62,7 @@ NASA_VERIFIED_COLLECTIONS: List[Dict[str, Any]] = [
         "units": "mg m^-3",
         "cadence": "Daily L3 Mapped (4km & 9km)",
         "format": "NetCDF-4",
-        "requires_earthdata_auth_for_download": False,
+        "requires_earthdata_auth_for_download": True,
     },
     {
         "provider": "nasa_earthdata",
@@ -75,7 +75,7 @@ NASA_VERIFIED_COLLECTIONS: List[Dict[str, Any]] = [
         "units": "mg m^-3",
         "cadence": "Daily L3 Mapped (4km & 9km)",
         "format": "NetCDF-4",
-        "requires_earthdata_auth_for_download": False,
+        "requires_earthdata_auth_for_download": True,
     },
     {
         "provider": "nasa_earthdata",
@@ -88,7 +88,7 @@ NASA_VERIFIED_COLLECTIONS: List[Dict[str, Any]] = [
         "units": "mg m^-3",
         "cadence": "Daily L3 Mapped (4km & 9km)",
         "format": "NetCDF-4",
-        "requires_earthdata_auth_for_download": False,
+        "requires_earthdata_auth_for_download": True,
     },
     {
         "provider": "nasa_earthdata",
@@ -101,7 +101,7 @@ NASA_VERIFIED_COLLECTIONS: List[Dict[str, Any]] = [
         "units": "mg m^-3",
         "cadence": "Daily L3 Mapped (4km & 0.1deg)",
         "format": "NetCDF-4",
-        "requires_earthdata_auth_for_download": False,
+        "requires_earthdata_auth_for_download": True,
         "notes": "PACE_OCI_L3M_CHL does not exist in CMR; PACE chlorophyll_a is inside PACE_OCI_L3M_BGC / BGC_NRT.",
     },
     {
@@ -115,7 +115,7 @@ NASA_VERIFIED_COLLECTIONS: List[Dict[str, Any]] = [
         "units": "mg m^-3",
         "cadence": "5-minute L2 Swath",
         "format": "NetCDF-4",
-        "requires_earthdata_auth_for_download": False,
+        "requires_earthdata_auth_for_download": True,
     },
 ]
 

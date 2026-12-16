@@ -1,20 +1,36 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# ORCA — Marine Ecosystem Reasoning with Collaborative Agents
 
-# Run and deploy your AI Studio app
+ORCA is a multi-agent marine decision-support platform for Indian coastal fisheries and oceanographic intelligence across **13 Indian harbors** (Arabian Sea, Palk Bay / Gulf of Mannar, and Bay of Bengal) and **3 vessel classes** (8m Country Craft, 14m Motorized, 20m Trawler).
 
-This contains everything you need to run your app locally.
+## Core Architecture
 
-View your app in AI Studio: https://ai.studio/apps/3d89c6e5-eeab-41fd-bdfd-ac77cd6fb217
+1. **Planner Agent** (`src/agents/planner.ts`) — Resolves harbor, vessel class, language (11 Indian languages), and query intent without silent harbor fallbacks or unsolicited chart clutter.
+2. **Parallel Ocean & Geospatial Tools** (`src/tools/`, `server/eoProxy.ts`, `server/satelliteRouter.ts`) — Combines Open-Meteo Marine & ERA5 forecasts/archives, NASA Earthdata Ocean Color (`OB_CLOUD` VIIRS / MODIS / PACE via CMR & NetCDF-4), INCOIS GeoServer WMS / THREDDS proxies, GDACS tropical cyclone alerts, deterministic IMBL/MPA geofencing, and hazard-aware A\* routing.
+3. **Deterministic Safety Critic** (`src/tools/safetyEngine.ts`, `src/agents/critic.ts`) — Enforces vessel wave/wind/gust envelopes, thunderstorm/cyclone overrides, IMBL/MPA exclusion locks, and unreachable-route fallback locking (`isFallbackRoute` / `routeBlockedByHazard` -> forced `UNSAFE`).
+4. **Guarded Gemini Synthesizer** (`server/synthesisHandler.ts`, `src/agents/synthesisGuard.ts`) — Generates concise, plain-language localized briefings verified post-generation against `LOCKED_VERDICT` invariance and strict numeric/telemetry provenance rules, with deterministic fallback on timeout or missing credentials.
+5. **ORCA LAB Observatory** (`src/components/lab/OrcaLabView.tsx`, `server/labRouter.ts`) — Inspects live evaluation metrics, historical Ratnagiri backtests, interactive scenario simulations, and experimental ML benchmarks.
 
-## Run Locally
+## Running Locally
 
-**Prerequisites:**  Node.js
+**Prerequisites:** Node.js 20+ (and Python 3.10+ for ingestion/ML scripts).
 
+```bash
+npm install
+cp .env.example .env   # Set GEMINI_API_KEY (and optional EARTHDATA_TOKEN / MOSDAC_* / INCOIS_* / IMD_*)
+npm run dev            # Starts Express + Vite on http://localhost:3000
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Verification & CI Regression
+
+```bash
+npm run lint                                       # TypeScript strict check
+npm run build                                      # Production Vite bundle
+npm run test:ci                                    # Runs lint + A* closure + Synthesis Guard + evaluation suite
+```
+
+## Documentation & Audit Reports
+
+- Full System Scope & API Reference: [`docs/ORCA_PROJECT_OVERVIEW.md`](docs/ORCA_PROJECT_OVERVIEW.md)
+- P0 Safety Closure Report: [`evaluation/reports/p0_closure_2026-12-16/P0_CLOSURE_REPORT.md`](evaluation/reports/p0_closure_2026-12-16/P0_CLOSURE_REPORT.md)
+- Independent Audit & ML Provenance Report: [`evaluation/reports/audit_2026-12-16/ORCA_INDEPENDENT_AUDIT_REPORT.md`](evaluation/reports/audit_2026-12-16/ORCA_INDEPENDENT_AUDIT_REPORT.md)
+- Model Cards & Training Reports: [`docs/ORCA_MODEL_CARD.md`](docs/ORCA_MODEL_CARD.md), [`docs/ORCA_TRAINING_REPORT.md`](docs/ORCA_TRAINING_REPORT.md)

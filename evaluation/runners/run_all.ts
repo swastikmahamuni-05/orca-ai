@@ -8,14 +8,24 @@ import { runSafetyEvaluation } from './safety_eval';
 import { runStressEvaluation } from './stress_eval';
 import { runSynthesizerEvaluation } from './synthesizer_eval';
 
-export async function runAllEvaluations() {
+export async function runAllEvaluations(datasetOverride?: string) {
   const startedAt = new Date().toISOString();
+  const v2Path = path.resolve(
+    process.cwd(),
+    'evaluation',
+    'datasets',
+    'scenarios_1000_v2_mpa_corrected.json',
+  );
+  const v1Path = path.resolve(process.cwd(), 'evaluation', 'datasets', 'scenarios_1000.json');
+  const dsPath = datasetOverride ?? (fs.existsSync(v2Path) ? v2Path : v1Path);
+  const usingV2 = dsPath.includes('v2_mpa_corrected');
+
   const planner = runPlannerEvaluation();
-  const safety = runSafetyEvaluation();
-  const domainTools = runDomainToolsEvaluation();
-  const critic = runCriticEvaluation();
-  const synthesizer = await runSynthesizerEvaluation();
-  const orchestration = runOrchestrationEvaluation();
+  const safety = runSafetyEvaluation(dsPath);
+  const domainTools = runDomainToolsEvaluation(dsPath);
+  const critic = runCriticEvaluation(dsPath);
+  const synthesizer = await runSynthesizerEvaluation(dsPath);
+  const orchestration = runOrchestrationEvaluation(dsPath);
   const stress = await runStressEvaluation();
 
   const summaries = [
@@ -39,7 +49,7 @@ export async function runAllEvaluations() {
 
   const report = {
     generated_at: startedAt,
-    dataset_version: '1.0.0-ratnagiri-priority',
+    dataset_version: usingV2 ? '2.0.0-ratnagiri-mpa-corrected' : '1.0.0-ratnagiri-priority',
     totals: {
       total_tests: totalScenarios,
       passed: totalPassed,

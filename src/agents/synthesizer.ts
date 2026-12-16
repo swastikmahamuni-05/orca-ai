@@ -61,11 +61,11 @@ export async function runGeminiSynthesizerDetailed(params: {
 
   const langCfg = getLanguageConfig(planner.effectiveLanguage);
   const recentHistory = recentMessages
-    .slice(-6)
+    .slice(-10)
     .filter((m) => m.content && !m.isStreaming)
     .map((m) => ({
       role: m.role,
-      content: m.content.slice(0, 700),
+      content: m.content.slice(0, 1200),
     }));
 
   const includeEo =
@@ -223,11 +223,19 @@ export async function runGeminiSynthesizerDetailed(params: {
   const lockedVerdict = extractLockedVerdict(groundedData);
 
   try {
-    const res = await fetch('/api/synthesize', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
+    const ac = new AbortController();
+    const fetchTimer = setTimeout(() => ac.abort(), 62000);
+    let res: Response;
+    try {
+      res = await fetch('/api/synthesize', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: ac.signal,
+      });
+    } finally {
+      clearTimeout(fetchTimer);
+    }
 
     if (!res.ok) {
       return {

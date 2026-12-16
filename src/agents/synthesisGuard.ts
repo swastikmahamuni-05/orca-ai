@@ -108,13 +108,13 @@ export function buildDeterministicFallbackBrief(params: {
 }): string {
   const { groundedData, isConceptual, reasonTag } = params;
   if (isConceptual || !groundedData || typeof groundedData !== 'object') {
-    return `[ORCA DETERMINISTIC BRIEF — CONCEPTUAL] Live narrative generation is temporarily unavailable (${reasonTag}). Ask about any of the 13 supported Indian harbors (including Ratnagiri, Malvan/Mumbai, Kochi, Chennai, Visakhapatnam) with a vessel class for a deterministic departure safety and oceanographic check.`;
+    return `ORCA Quick Reply — Live summary is briefly unavailable (${reasonTag}). ORCA covers Indian coastal sea safety, waves, tides, fishing zones, and safe boat paths. Ask about any supported Indian harbor (like Kochi, Mumbai, Ratnagiri, Chennai, or Visakhapatnam) and your boat size.`;
   }
 
   const gd = groundedData as GroundedSynthesisData;
   const verdict = extractLockedVerdict(gd);
   const harborName = gd.harbor?.name ?? 'Selected Harbor';
-  const vesselName = gd.vessel?.name ?? 'Vessel';
+  const vesselName = gd.vessel?.name ?? 'Boat';
   const peakWave = gd.deterministicSafety?.peakWave24hM;
   const peakWind = gd.deterministicSafety?.peakWind24hKmh;
   const peakGust = gd.deterministicSafety?.peakGust24hKmh;
@@ -122,48 +122,48 @@ export function buildDeterministicFallbackBrief(params: {
 
   const header =
     verdict === 'UNSAFE'
-      ? `[ORCA DETERMINISTIC SAFETY BRIEF — UNSAFE: DO NOT DEPART]`
+      ? `UNSAFE: DO NOT DEPART.`
       : verdict === 'CAUTION'
-        ? `[ORCA DETERMINISTIC SAFETY BRIEF — CAUTION: RESTRICTIONS APPLY]`
+        ? `CAUTION: RESTRICTIONS APPLY.`
         : verdict === 'SAFE'
-          ? `[ORCA DETERMINISTIC SAFETY BRIEF — SAFE WITHIN ENVELOPE]`
-          : `[ORCA DETERMINISTIC MARINE BRIEF]`;
+          ? `SAFE TO DEPART.`
+          : `ORCA Sea Summary.`;
 
-  const parts: string[] = [header, `Harbor: ${harborName} · Vessel: ${vesselName}.`];
+  const parts: string[] = [header, `${harborName} · ${vesselName}.`];
 
   const telemetryUnavailable = gd.marineTelemetry?.source === 'unavailable';
   if (telemetryUnavailable) {
-    parts.push('Marine wave/wind telemetry is incomplete or unavailable; departure cannot be cleared without valid forecast data.');
+    parts.push('Live wave and wind readings are unavailable right now, so departure cannot be cleared.');
   } else if (
     typeof peakWave === 'number' &&
     Number.isFinite(peakWave) &&
     typeof peakWind === 'number' &&
     Number.isFinite(peakWind)
   ) {
-    const gustPart = typeof peakGust === 'number' && Number.isFinite(peakGust) ? `, gusts ${peakGust} km/h` : '';
-    parts.push(`24h Peak Forecast: waves ${peakWave} m, wind ${peakWind} km/h${gustPart}.`);
+    const gustPart = typeof peakGust === 'number' && Number.isFinite(peakGust) ? `, gusts up to ${peakGust} km/h` : '';
+    parts.push(`Next 24h peak: waves ${peakWave} m, wind ${peakWind} km/h${gustPart}.`);
   }
 
   if (limiting) {
-    parts.push(`Assessment: ${limiting}`);
+    parts.push(limiting);
   }
   if (gd.geofence?.insideMpa) {
-    parts.push(`MPA Restriction: Location lies inside ${gd.geofence.nearestMpaName ?? 'Marine Protected Area'}; trawling and mechanized gear prohibited.`);
+    parts.push(`Protected zone: Inside ${gd.geofence.nearestMpaName ?? 'Marine Sanctuary'}; trawling and heavy nets are prohibited here.`);
   }
   if (gd.criticAudit?.imblCriticalFlagged) {
-    parts.push(`IMBL Alert: Within critical maritime border buffer (${gd.geofence?.nearestImblDistanceKm ?? 'N/A'} km).`);
+    parts.push(`Sea border alert: Close to the international sea border (${gd.geofence?.nearestImblDistanceKm ?? 'N/A'} km away).`);
   }
   if (gd.marineTelemetry?.cycloneAdvisory || (gd.marineTelemetry?.activeCyclonesCount ?? 0) > 0) {
-    parts.push(`Weather Alert: ${gd.marineTelemetry?.cycloneAdvisory ?? 'Active cyclonic system within hazard radius.'}`);
+    parts.push(`Storm alert: ${gd.marineTelemetry?.cycloneAdvisory ?? 'Active cyclone or storm warning nearby.'}`);
   }
   if (gd.astarRoute?.routeBlockedByHazard || gd.astarRoute?.isFallbackRoute) {
-    parts.push(`Routing Notice: ${gd.astarRoute.fallbackReason ?? 'Offshore route is blocked/suspended due to hazard or unreached corridor.'}`);
+    parts.push(`Route notice: ${gd.astarRoute.fallbackReason ?? 'Offshore route is blocked or paused due to sea hazards.'}`);
   }
   if (gd.earthObservation?.officialPfzStatus && !gd.earthObservation.officialPfzStatus.wfsAvailable) {
-    parts.push('EO Disclosure: Official INCOIS vector PFZ coordinates unavailable (HTTP 403); chlorophyll may be cloud-masked/null.');
+    parts.push('Note: Exact government fishing-zone coordinates are unavailable right now, and cloudy days leave satellite plankton readings blank.');
   }
 
-  parts.push(`(Fallback mode: ${reasonTag})`);
+  parts.push(`(Offline backup: ${reasonTag})`);
   return parts.join(' ');
 }
 

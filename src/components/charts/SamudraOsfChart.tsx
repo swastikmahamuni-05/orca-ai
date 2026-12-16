@@ -56,6 +56,8 @@ interface SamudraOsfChartProps {
   theme: ThemeMode;
   language?: LanguageCode;
   initialParam?: OsfParameterId;
+  initialView?: SamudraTabId;
+  initialHorizon?: HorizonKey;
   expanded?: boolean;
 }
 
@@ -75,12 +77,16 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
   theme,
   language = 'en',
   initialParam = 'waves',
+  initialView,
+  initialHorizon,
   expanded = false,
 }) => {
-  const [param, setParam] = useState<SamudraTabId>(
-    expanded && initialParam === 'waves' ? 'overview' : initialParam,
-  );
-  const [horizon, setHorizon] = useState<HorizonKey>(expanded ? '120h' : '24h');
+  const resolvedInitialView: SamudraTabId =
+    initialView ?? (expanded && initialParam === 'waves' ? 'overview' : initialParam);
+  const resolvedInitialHorizon: HorizonKey = initialHorizon ?? (expanded ? '120h' : '24h');
+
+  const [param, setParam] = useState<SamudraTabId>(resolvedInitialView);
+  const [horizon, setHorizon] = useState<HorizonKey>(resolvedInitialHorizon);
   const [units, setUnits] = useState<UnitSystem>('metric');
   const [lockedIdx, setLockedIdx] = useState<number | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -89,6 +95,13 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
   const [showCiBand, setShowCiBand] = useState(true);
   const [showSecondary, setShowSecondary] = useState(true);
   const [showLimitLine, setShowLimitLine] = useState(true);
+
+  useEffect(() => {
+    setParam(resolvedInitialView);
+    setHorizon(resolvedInitialHorizon);
+    setLockedIdx(null);
+    setIsPlaying(false);
+  }, [resolvedInitialView, resolvedInitialHorizon]);
 
   const isDark = theme === 'dark';
   const ui = getUiStrings(language);
@@ -515,7 +528,7 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                   <ReferenceArea yAxisId="wave" y1={waveLimitDisp} y2={waveYMax} fill={colors.dangerBand} ifOverflow="extendDomain" />
                   <XAxis
                     dataKey="label"
-                    tick={{ fontSize: 10, fill: colors.axis, fontFamily: 'var(--font-mono)' }}
+                    tick={{ fontSize: 10, fill: colors.axis, fontFamily: 'var(--font-sans)' }}
                     tickLine={false}
                     axisLine={{ stroke: colors.grid }}
                     interval={axisInterval}
@@ -523,7 +536,7 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                   <YAxis
                     yAxisId="wave"
                     domain={[0, waveYMax]}
-                    tick={{ fontSize: 10, fill: colors.axis, fontFamily: 'var(--font-mono)' }}
+                    tick={{ fontSize: 10, fill: colors.axis, fontFamily: 'var(--font-sans)' }}
                     tickLine={false}
                     axisLine={false}
                     unit={heightUnit}
@@ -532,7 +545,7 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                     yAxisId="period"
                     orientation="right"
                     domain={[3, 18]}
-                    tick={{ fontSize: 10, fill: colors.period, fontFamily: 'var(--font-mono)' }}
+                    tick={{ fontSize: 10, fill: colors.period, fontFamily: 'var(--font-sans)' }}
                     tickLine={false}
                     axisLine={false}
                     unit="s"
@@ -546,7 +559,7 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                         <OceanCrosshairHud
                           active={active}
                           label={row.fullTimeLabel}
-                          subtitle={`${row.douglasLabel} (Douglas ${row.douglasDegree})`}
+                          subtitle={`${row.douglasLabel} (Sea Level ${row.douglasDegree})`}
                           items={[
                             { label: 'Wave Height', value: `${row.waveDisp.toFixed(2)} ${heightUnit}`, color: colors.primary },
                             { label: 'Forecast Range', value: `${row.waveCiLow}–${row.waveCiHigh} ${heightUnit}` },
@@ -647,7 +660,7 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                   <ReferenceArea yAxisId="wind" y1={windLimitDisp} y2={windYMax} fill={colors.dangerBand} ifOverflow="extendDomain" />
                   <XAxis
                     dataKey="label"
-                    tick={{ fontSize: 10, fill: colors.axis, fontFamily: 'var(--font-mono)' }}
+                    tick={{ fontSize: 10, fill: colors.axis, fontFamily: 'var(--font-sans)' }}
                     tickLine={false}
                     axisLine={{ stroke: colors.grid }}
                     interval={axisInterval}
@@ -655,7 +668,7 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                   <YAxis
                     yAxisId="wind"
                     domain={[0, windYMax]}
-                    tick={{ fontSize: 10, fill: colors.axis, fontFamily: 'var(--font-mono)' }}
+                    tick={{ fontSize: 10, fill: colors.axis, fontFamily: 'var(--font-sans)' }}
                     tickLine={false}
                     axisLine={false}
                   />
@@ -663,7 +676,7 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                     yAxisId="precip"
                     orientation="right"
                     domain={[0, 100]}
-                    tick={{ fontSize: 10, fill: colors.period, fontFamily: 'var(--font-mono)' }}
+                    tick={{ fontSize: 10, fill: colors.period, fontFamily: 'var(--font-sans)' }}
                     tickLine={false}
                     axisLine={false}
                     unit="%"
@@ -677,7 +690,7 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                         <OceanCrosshairHud
                           active={active}
                           label={row.fullTimeLabel}
-                          subtitle={`${row.beaufortLabel} (Force ${row.beaufortForce})`}
+                          subtitle={`${row.beaufortLabel} (Wind Level ${row.beaufortForce})`}
                           items={[
                             { label: 'Steady Wind', value: `${row.windDisp.toFixed(1)} ${windUnit}`, color: colors.amber },
                             { label: 'Forecast Range', value: `${row.windCiLow}–${row.windCiHigh} ${windUnit}` },
@@ -772,7 +785,7 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                   <CartesianGrid strokeDasharray="2 3" stroke={colors.grid} />
                   <XAxis
                     dataKey="label"
-                    tick={{ fontSize: 10, fill: colors.axis, fontFamily: 'var(--font-mono)' }}
+                    tick={{ fontSize: 10, fill: colors.axis, fontFamily: 'var(--font-sans)' }}
                     tickLine={false}
                     axisLine={{ stroke: colors.grid }}
                     interval={axisInterval}
@@ -780,7 +793,7 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                   <YAxis
                     yAxisId="cur"
                     domain={[0, 'dataMax + 0.25']}
-                    tick={{ fontSize: 10, fill: colors.secondary, fontFamily: 'var(--font-mono)' }}
+                    tick={{ fontSize: 10, fill: colors.secondary, fontFamily: 'var(--font-sans)' }}
                     tickLine={false}
                     axisLine={false}
                   />
@@ -788,7 +801,7 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                     yAxisId="sst"
                     orientation="right"
                     domain={['dataMin - 0.5', 'dataMax + 0.5']}
-                    tick={{ fontSize: 10, fill: colors.coral, fontFamily: 'var(--font-mono)' }}
+                    tick={{ fontSize: 10, fill: colors.coral, fontFamily: 'var(--font-sans)' }}
                     tickLine={false}
                     axisLine={false}
                     unit="°"
@@ -899,7 +912,7 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                   <CartesianGrid strokeDasharray="2 3" stroke={colors.grid} />
                   <XAxis
                     dataKey="label"
-                    tick={{ fontSize: 10, fill: colors.axis, fontFamily: 'var(--font-mono)' }}
+                    tick={{ fontSize: 10, fill: colors.axis, fontFamily: 'var(--font-sans)' }}
                     tickLine={false}
                     axisLine={{ stroke: colors.grid }}
                     interval={axisInterval}
@@ -907,7 +920,7 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                   <YAxis
                     yAxisId="tide"
                     domain={[0, 'dataMax + 0.35']}
-                    tick={{ fontSize: 10, fill: colors.secondary, fontFamily: 'var(--font-mono)' }}
+                    tick={{ fontSize: 10, fill: colors.secondary, fontFamily: 'var(--font-sans)' }}
                     tickLine={false}
                     axisLine={false}
                     unit={heightUnit}
@@ -916,7 +929,7 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                     yAxisId="swell"
                     orientation="right"
                     domain={[0, waveYMax]}
-                    tick={{ fontSize: 10, fill: colors.primary, fontFamily: 'var(--font-mono)' }}
+                    tick={{ fontSize: 10, fill: colors.primary, fontFamily: 'var(--font-sans)' }}
                     tickLine={false}
                     axisLine={false}
                     unit={heightUnit}
@@ -1146,9 +1159,9 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                 <ComposedChart data={chartData} margin={{ top: 10, right: 8, left: -14, bottom: 0 }} onClick={handleChartClick}>
                   <CartesianGrid strokeDasharray="2 3" stroke={colors.grid} />
                   {showLimitLine && <ReferenceArea yAxisId="wave" y1={waveLimitDisp} y2={waveYMax} fill={colors.dangerBand} ifOverflow="extendDomain" />}
-                  <XAxis dataKey="label" tick={{ fontSize: 10.5, fill: colors.axis, fontFamily: 'var(--font-mono)' }} tickLine={false} axisLine={{ stroke: colors.grid }} interval={axisInterval} />
-                  <YAxis yAxisId="wave" domain={[0, waveYMax]} tick={{ fontSize: 10.5, fill: colors.axis, fontFamily: 'var(--font-mono)' }} tickLine={false} axisLine={false} unit={heightUnit} />
-                  {showSecondary && <YAxis yAxisId="period" orientation="right" domain={[3, 18]} tick={{ fontSize: 10, fill: colors.period, fontFamily: 'var(--font-mono)' }} tickLine={false} axisLine={false} unit="s" />}
+                  <XAxis dataKey="label" tick={{ fontSize: 10.5, fill: colors.axis, fontFamily: 'var(--font-sans)' }} tickLine={false} axisLine={{ stroke: colors.grid }} interval={axisInterval} />
+                  <YAxis yAxisId="wave" domain={[0, waveYMax]} tick={{ fontSize: 10.5, fill: colors.axis, fontFamily: 'var(--font-sans)' }} tickLine={false} axisLine={false} unit={heightUnit} />
+                  {showSecondary && <YAxis yAxisId="period" orientation="right" domain={[3, 18]} tick={{ fontSize: 10, fill: colors.period, fontFamily: 'var(--font-sans)' }} tickLine={false} axisLine={false} unit="s" />}
                   <Tooltip
                     cursor={{ stroke: colors.primary, strokeWidth: 1, strokeDasharray: '3 3' }}
                     content={({ active, payload }) => {
@@ -1164,7 +1177,7 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                         <OceanCrosshairHud
                           active={active}
                           label={row.fullTimeLabel}
-                          subtitle={`${row.douglasLabel} (Douglas ${row.douglasDegree})`}
+                          subtitle={`${row.douglasLabel} (Sea Level ${row.douglasDegree})`}
                           items={items}
                           statusBadge={{
                             text: row.waveM > safety.vesselWaveLimitM ? 'ABOVE BOAT LIMIT' : 'WITHIN LIMIT',
@@ -1187,9 +1200,9 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                 <ComposedChart data={chartData} margin={{ top: 10, right: 8, left: -12, bottom: 0 }} onClick={handleChartClick}>
                   <CartesianGrid strokeDasharray="2 3" stroke={colors.grid} />
                   {showLimitLine && <ReferenceArea yAxisId="wind" y1={windLimitDisp} y2={windYMax} fill={colors.dangerBand} ifOverflow="extendDomain" />}
-                  <XAxis dataKey="label" tick={{ fontSize: 10.5, fill: colors.axis, fontFamily: 'var(--font-mono)' }} tickLine={false} axisLine={{ stroke: colors.grid }} interval={axisInterval} />
-                  <YAxis yAxisId="wind" domain={[0, windYMax]} tick={{ fontSize: 10.5, fill: colors.axis, fontFamily: 'var(--font-mono)' }} tickLine={false} axisLine={false} />
-                  {showSecondary && <YAxis yAxisId="precip" orientation="right" domain={[0, 100]} tick={{ fontSize: 10, fill: colors.period, fontFamily: 'var(--font-mono)' }} tickLine={false} axisLine={false} unit="%" />}
+                  <XAxis dataKey="label" tick={{ fontSize: 10.5, fill: colors.axis, fontFamily: 'var(--font-sans)' }} tickLine={false} axisLine={{ stroke: colors.grid }} interval={axisInterval} />
+                  <YAxis yAxisId="wind" domain={[0, windYMax]} tick={{ fontSize: 10.5, fill: colors.axis, fontFamily: 'var(--font-sans)' }} tickLine={false} axisLine={false} />
+                  {showSecondary && <YAxis yAxisId="precip" orientation="right" domain={[0, 100]} tick={{ fontSize: 10, fill: colors.period, fontFamily: 'var(--font-sans)' }} tickLine={false} axisLine={false} unit="%" />}
                   <Tooltip
                     cursor={{ stroke: colors.amber, strokeWidth: 1, strokeDasharray: '3 3' }}
                     content={({ active, payload }) => {
@@ -1199,7 +1212,7 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                         <OceanCrosshairHud
                           active={active}
                           label={row.fullTimeLabel}
-                          subtitle={`${row.beaufortLabel} (Force ${row.beaufortForce})`}
+                          subtitle={`${row.beaufortLabel} (Wind Level ${row.beaufortForce})`}
                           items={[
                             { label: 'Steady Wind', value: `${row.windDisp.toFixed(1)} ${windUnit}`, color: colors.amber },
                             { label: 'Forecast Range', value: `${row.windCiLow}–${row.windCiHigh} ${windUnit}` },
@@ -1226,9 +1239,9 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
               ) : param === 'currents' ? (
                 <ComposedChart data={chartData} margin={{ top: 10, right: 8, left: -14, bottom: 0 }} onClick={handleChartClick}>
                   <CartesianGrid strokeDasharray="2 3" stroke={colors.grid} />
-                  <XAxis dataKey="label" tick={{ fontSize: 10.5, fill: colors.axis, fontFamily: 'var(--font-mono)' }} tickLine={false} axisLine={{ stroke: colors.grid }} interval={axisInterval} />
-                  <YAxis yAxisId="cur" domain={[0, 'dataMax + 0.25']} tick={{ fontSize: 10.5, fill: colors.secondary, fontFamily: 'var(--font-mono)' }} tickLine={false} axisLine={false} />
-                  {showSecondary && <YAxis yAxisId="sst" orientation="right" width={38} domain={['dataMin - 0.5', 'dataMax + 0.5']} tickFormatter={(v: number) => `${Number(v).toFixed(1)}°`} tick={{ fontSize: 10, fill: colors.coral, fontFamily: 'var(--font-mono)' }} tickLine={false} axisLine={false} />}
+                  <XAxis dataKey="label" tick={{ fontSize: 10.5, fill: colors.axis, fontFamily: 'var(--font-sans)' }} tickLine={false} axisLine={{ stroke: colors.grid }} interval={axisInterval} />
+                  <YAxis yAxisId="cur" domain={[0, 'dataMax + 0.25']} tick={{ fontSize: 10.5, fill: colors.secondary, fontFamily: 'var(--font-sans)' }} tickLine={false} axisLine={false} />
+                  {showSecondary && <YAxis yAxisId="sst" orientation="right" width={38} domain={['dataMin - 0.5', 'dataMax + 0.5']} tickFormatter={(v: number) => `${Number(v).toFixed(1)}°`} tick={{ fontSize: 10, fill: colors.coral, fontFamily: 'var(--font-sans)' }} tickLine={false} axisLine={false} />}
                   <Tooltip
                     cursor={{ stroke: colors.secondary, strokeWidth: 1, strokeDasharray: '3 3' }}
                     content={({ active, payload }) => {
@@ -1257,9 +1270,9 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
               ) : param === 'sst' ? (
                 <ComposedChart data={chartData} margin={{ top: 10, right: 8, left: -14, bottom: 0 }} onClick={handleChartClick}>
                   <CartesianGrid strokeDasharray="2 3" stroke={colors.grid} />
-                  <XAxis dataKey="label" tick={{ fontSize: 10.5, fill: colors.axis, fontFamily: 'var(--font-mono)' }} tickLine={false} axisLine={{ stroke: colors.grid }} interval={axisInterval} />
-                  <YAxis yAxisId="sst" width={40} domain={['dataMin - 0.6', 'dataMax + 0.6']} tickFormatter={(v: number) => `${Number(v).toFixed(1)}°`} tick={{ fontSize: 10.5, fill: colors.coral, fontFamily: 'var(--font-mono)' }} tickLine={false} axisLine={false} />
-                  {showSecondary && <YAxis yAxisId="cloud" orientation="right" domain={[0, 100]} tick={{ fontSize: 10, fill: colors.axis, fontFamily: 'var(--font-mono)' }} tickLine={false} axisLine={false} unit="%" />}
+                  <XAxis dataKey="label" tick={{ fontSize: 10.5, fill: colors.axis, fontFamily: 'var(--font-sans)' }} tickLine={false} axisLine={{ stroke: colors.grid }} interval={axisInterval} />
+                  <YAxis yAxisId="sst" width={40} domain={['dataMin - 0.6', 'dataMax + 0.6']} tickFormatter={(v: number) => `${Number(v).toFixed(1)}°`} tick={{ fontSize: 10.5, fill: colors.coral, fontFamily: 'var(--font-sans)' }} tickLine={false} axisLine={false} />
+                  {showSecondary && <YAxis yAxisId="cloud" orientation="right" domain={[0, 100]} tick={{ fontSize: 10, fill: colors.axis, fontFamily: 'var(--font-sans)' }} tickLine={false} axisLine={false} unit="%" />}
                   <Tooltip
                     cursor={{ stroke: colors.coral, strokeWidth: 1, strokeDasharray: '3 3' }}
                     content={({ active, payload }) => {
@@ -1285,9 +1298,9 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
               ) : (
                 <ComposedChart data={chartData} margin={{ top: 10, right: 8, left: -14, bottom: 0 }} onClick={handleChartClick}>
                   <CartesianGrid strokeDasharray="2 3" stroke={colors.grid} />
-                  <XAxis dataKey="label" tick={{ fontSize: 10.5, fill: colors.axis, fontFamily: 'var(--font-mono)' }} tickLine={false} axisLine={{ stroke: colors.grid }} interval={axisInterval} />
-                  <YAxis yAxisId="tide" domain={[0, 'dataMax + 0.4']} tick={{ fontSize: 10.5, fill: colors.secondary, fontFamily: 'var(--font-mono)' }} tickLine={false} axisLine={false} unit={heightUnit} />
-                  {showSecondary && <YAxis yAxisId="swell" orientation="right" domain={[0, waveYMax]} tick={{ fontSize: 10, fill: colors.primary, fontFamily: 'var(--font-mono)' }} tickLine={false} axisLine={false} unit={heightUnit} />}
+                  <XAxis dataKey="label" tick={{ fontSize: 10.5, fill: colors.axis, fontFamily: 'var(--font-sans)' }} tickLine={false} axisLine={{ stroke: colors.grid }} interval={axisInterval} />
+                  <YAxis yAxisId="tide" domain={[0, 'dataMax + 0.4']} tick={{ fontSize: 10.5, fill: colors.secondary, fontFamily: 'var(--font-sans)' }} tickLine={false} axisLine={false} unit={heightUnit} />
+                  {showSecondary && <YAxis yAxisId="swell" orientation="right" domain={[0, waveYMax]} tick={{ fontSize: 10, fill: colors.primary, fontFamily: 'var(--font-sans)' }} tickLine={false} axisLine={false} unit={heightUnit} />}
                   <Tooltip
                     cursor={{ stroke: colors.secondary, strokeWidth: 1, strokeDasharray: '3 3' }}
                     content={({ active, payload }) => {
@@ -1392,7 +1405,7 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                   <th className="py-2 pr-3 font-medium">Wave (Range)</th>
                   <th className="py-2 pr-3 font-medium">Spacing / Sea</th>
                   <th className="py-2 pr-3 font-medium">Wind / Gust</th>
-                  <th className="py-2 pr-3 font-medium">Drift</th>
+                  <th className="py-2 pr-3 font-medium">Current</th>
                   <th className="py-2 font-medium">Water Temp</th>
                 </tr>
               </thead>

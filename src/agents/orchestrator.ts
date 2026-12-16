@@ -71,9 +71,9 @@ export async function executeOrcaPipeline(params: {
   let steps: AgentTraceStep[] = [
     makeStep(
       'planner',
-      'Stage 1 — Planner Agent',
+      '1. Understanding Request',
       'running',
-      'Resolving intent, harbor, vessel class, language & domain tools…',
+      'Identifying harbor, boat type, language, and needed checks…',
       undefined,
       1,
     ),
@@ -83,9 +83,9 @@ export async function executeOrcaPipeline(params: {
   const planner = runPlannerAgent(query, selectedLanguage, sessionHarborId, scenario);
   const plannerMs = Math.max(8, Math.round(performance.now() - t0));
   const toolList = [
-    planner.domainsToRun.marineSafety ? 'Marine+Safety' : null,
-    planner.domainsToRun.eoOcean ? 'EO/NASA' : null,
-    planner.domainsToRun.geofenceAndRouting ? 'Geofence+A*' : null,
+    planner.domainsToRun.marineSafety ? 'Waves & Safety' : null,
+    planner.domainsToRun.eoOcean ? 'Water Temp & Plankton' : null,
+    planner.domainsToRun.geofenceAndRouting ? 'Borders & Safe Route' : null,
   ]
     .filter(Boolean)
     .join(', ');
@@ -93,17 +93,17 @@ export async function executeOrcaPipeline(params: {
   steps = [
     makeStep(
       'planner',
-      'Stage 1 — Planner Agent',
+      '1. Understanding Request',
       'done',
-      `Intent=${planner.intent} · Harbor=${planner.harbor.name} · Vessel=${vessel.shortName} · Lang=${planner.effectiveLanguage.toUpperCase()}`,
+      `${planner.harbor.name} · ${vessel.shortName} · ${planner.effectiveLanguage.toUpperCase()}`,
       plannerMs,
       1,
       [
-        { label: 'Intent', status: 'done', detail: planner.intent },
+        { label: 'Question Type', status: 'done', detail: planner.intent.replace(/_/g, ' ') },
         { label: 'Harbor', status: 'done', detail: `${planner.harbor.name} (${planner.harborSource})` },
-        { label: 'Vessel Class', status: 'done', detail: `${vessel.name} (max ${vessel.maxSafeWaveM}m / ${vessel.maxSafeWindKmh} km/h)` },
+        { label: 'Boat Limits', status: 'done', detail: `${vessel.name} (max ${vessel.maxSafeWaveM}m waves / ${vessel.maxSafeWindKmh} km/h wind)` },
         { label: 'Language', status: 'done', detail: planner.effectiveLanguage.toUpperCase() },
-        { label: 'Domain Tools', status: 'done', detail: planner.isConceptual ? 'Conceptual (zero telemetry)' : toolList || 'All Domain Tools' },
+        { label: 'Checks Selected', status: 'done', detail: planner.isConceptual ? 'General coastal guide' : toolList || 'All sea & safety checks' },
       ],
     ),
   ];
@@ -112,9 +112,9 @@ export async function executeOrcaPipeline(params: {
     steps.push(
       makeStep(
         'synthesizer',
-        'Stage 4 — Gemini Synthesizer',
+        '4. Writing Your Answer',
         'running',
-        `Composing grounded explanation in ${planner.effectiveLanguage.toUpperCase()}…`,
+        `Writing a clear reply in ${planner.effectiveLanguage.toUpperCase()}…`,
         undefined,
         4,
       ),
@@ -136,24 +136,24 @@ export async function executeOrcaPipeline(params: {
       synthMeta = out.meta;
       steps[steps.length - 1] = makeStep(
         'synthesizer',
-        'Stage 4 — Gemini Synthesizer',
+        '4. Writing Your Answer',
         synthMeta.fallbackUsed ? 'warning' : 'done',
         synthMeta.fallbackUsed
-          ? `Fallback response used (${synthMeta.guardReasons.join(', ') || 'API unavailable'}).`
-          : `Conceptual explanation synthesized in ${synthMeta.language}.`,
+          ? `Backup reply shown (${synthMeta.guardReasons.join(', ') || 'AI service busy'}).`
+          : `Reply prepared in ${synthMeta.language}.`,
         Math.round(performance.now() - tSynth),
         4,
         [
           { label: 'Language', status: 'done', detail: synthMeta.language },
-          { label: 'Synthesis', status: synthMeta.fallbackUsed ? 'warning' : 'done', detail: synthMeta.fallbackUsed ? 'Deterministic fallback' : 'Gemini completed' },
-          { label: 'Guard Check', status: synthMeta.guardTriggered ? 'warning' : 'done', detail: synthMeta.guardTriggered ? synthMeta.guardReasons.join(', ') : 'Passed' },
+          { label: 'Summary', status: synthMeta.fallbackUsed ? 'warning' : 'done', detail: synthMeta.fallbackUsed ? 'Backup summary used' : 'Completed' },
+          { label: 'Accuracy Check', status: synthMeta.guardTriggered ? 'warning' : 'done', detail: synthMeta.guardTriggered ? synthMeta.guardReasons.join(', ') : 'Passed' },
         ],
       );
     } catch (err) {
-      synthError = err instanceof Error ? err.message : 'Unable to reach Gemini synthesis API.';
+      synthError = err instanceof Error ? err.message : 'Unable to reach AI summary service.';
       steps[steps.length - 1] = makeStep(
         'synthesizer',
-        'Stage 4 — Gemini Synthesizer',
+        '4. Writing Your Answer',
         'warning',
         synthError,
         Math.round(performance.now() - tSynth),
@@ -161,6 +161,143 @@ export async function executeOrcaPipeline(params: {
       );
     }
     callbacks.onTraceUpdate([...steps]);
+
+    const basinArtifact: ArtifactBundle | undefined =
+      planner.visualDirectives.needsArtifact && planner.visualDirectives.basinScope
+        ? {
+            id: `art_${Date.now()}`,
+            title: planner.visualDirectives.artifactTitle,
+            subtitle: planner.visualDirectives.artifactSubtitle,
+            availableTabs: planner.visualDirectives.availableTabs,
+            preferredTab: planner.visualDirectives.preferredTab,
+            defaultOsfParam: planner.visualDirectives.defaultOsfParam,
+            defaultOsfView: planner.visualDirectives.defaultOsfView,
+            defaultHorizon: planner.visualDirectives.defaultHorizon,
+            defaultWmsOverlay: planner.visualDirectives.defaultWmsOverlay,
+            mapFocus: 'basin',
+            basinScope: planner.visualDirectives.basinScope,
+            showRoute: false,
+            harbor: planner.harbor,
+            vessel,
+            scenario,
+            marine: {
+              harborId: planner.harbor.id,
+              harborName: planner.harbor.name,
+              source: 'open-meteo-live',
+              fetchedAtIso: new Date().toISOString(),
+              timezone: 'Asia/Kolkata',
+              current: {
+                timeIso: new Date().toISOString().slice(0, 16),
+                hourLabel: '--:--',
+                dayHourLabel: 'Regional View',
+                waveHeightM: 0,
+                wavePeriodS: 0,
+                waveDirectionDeg: 0,
+                swellHeightM: 0,
+                windSpeedKmh: 0,
+                windGustKmh: 0,
+                windDirectionDeg: 0,
+                currentSpeedMs: null,
+                currentDirectionDeg: null,
+                sstC: null,
+                cloudCoverPct: null,
+                tideHeightM: 0,
+                weatherCode: 0,
+                precipitationProb: 0,
+                thunderstormRisk: false,
+              },
+              hourly24h: [],
+              hourly120h: [],
+              incoisOsf: null,
+              tideSourceNote: 'Regional view',
+              tomorrowMorningWindow: {
+                label: 'Regional view',
+                maxWaveM: 0,
+                maxWindKmh: 0,
+                maxGustKmh: 0,
+                avgPeriodS: 0,
+                thunderstormHours: 0,
+              },
+              nextHighTide: { time: '--:--', heightM: 0 },
+              nextLowTide: { time: '--:--', heightM: 0 },
+              lightningAlert: false,
+              cycloneAdvisory: null,
+            },
+            safety: {
+              verdict: 'SAFE',
+              vesselId: vessel.id,
+              vesselName: vessel.name,
+              vesselWaveLimitM: vessel.maxSafeWaveM,
+              vesselWindLimitKmh: vessel.maxSafeWindKmh,
+              peakWave24hM: 0,
+              peakWind24hKmh: 0,
+              peakGust24hKmh: 0,
+              limitingFactor: 'Regional basin view',
+              recommendedWindow: 'Regional basin map',
+              deterministicRulesTriggered: [],
+              overriddenByHazard: false,
+            },
+            eo: {
+              harborId: planner.harbor.id,
+              satellitePassIso: new Date().toISOString(),
+              cloudCoverPct: null,
+              opticalDegraded: false,
+              officialPfzStatus: {
+                wfsAvailable: false,
+                wmsOverlayAvailable: true,
+                reason: 'Regional satellite raster layers active.',
+              },
+              sensorFallbackNote: null,
+              pfzZones: [],
+              causalSeries30d: [],
+              causalSummary: {
+                meanSstAnomalyC: null,
+                meanChlChangePct: null,
+                upwellingIndex: 'Normal',
+                primaryDriver: 'Regional satellite view',
+                ecologicalMechanism: 'Basin-wide water temperature and plankton patterns',
+              },
+            },
+            geofence: {
+              nearestImblName: 'Indian Maritime Boundaries',
+              nearestImblDistanceKm: 0,
+              nearestImblPoint: [planner.harbor.lon, planner.harbor.lat],
+              nearestMpaName: 'Protected Marine Parks',
+              nearestMpaDistanceKm: 0,
+              insideMpa: false,
+              alerts: [],
+            },
+            route: {
+              originHarborId: planner.harbor.id,
+              destinationPfzId: 'basin',
+              destinationName: planner.visualDirectives.artifactTitle,
+              waypoints: [],
+              geojson: {
+                type: 'Feature',
+                properties: {},
+                geometry: { type: 'LineString', coordinates: [] },
+              },
+              distanceKm: 0,
+              distanceNm: 0,
+              etaHours: 0,
+              estimatedFuelLiters: 0,
+              avoidedZones: [],
+              nodesExplored: 0,
+              safetyScorePct: 100,
+              routeBlockedByHazard: false,
+            },
+            critic: {
+              approved: true,
+              finalVerdict: 'SAFE',
+              safetyOverrideApplied: false,
+              overrideReason: null,
+              cloudFallbackFlagged: false,
+              imblCriticalFlagged: false,
+              auditChecks: [],
+            },
+            createdAtIso: new Date().toISOString(),
+          }
+        : undefined;
 
     const assistantMessage: ChatMessage = {
       id: `msg_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
@@ -173,13 +310,14 @@ export async function executeOrcaPipeline(params: {
       planner,
       synthesizerMeta: synthMeta,
       visualDirectives: planner.visualDirectives,
+      artifact: basinArtifact,
       trace: steps,
     };
 
     return {
       assistantMessage,
       resolvedHarborId: planner.harbor.id,
-      shouldAutoOpenArtifact: false,
+      shouldAutoOpenArtifact: Boolean(basinArtifact && planner.visualDirectives.autoOpenArtifact),
     };
   }
 
@@ -187,18 +325,18 @@ export async function executeOrcaPipeline(params: {
     ...steps,
     makeStep(
       'domains',
-      'Stage 2 — Parallel Domain Tools',
+      '2. Checking Sea & Weather Data',
       'running',
-      `Fetching marine/weather, Earth observation, alerts, geofence & A* routing for ${planner.harbor.name}…`,
+      `Checking waves, wind, water temp, sea borders & safe route for ${planner.harbor.name}…`,
       undefined,
       2,
       [
-        { label: 'Marine Conditions', status: 'running', detail: 'Querying waves, swell & currents…' },
-        { label: 'Weather Conditions', status: 'running', detail: 'Querying wind, gusts & pressure…' },
-        { label: 'Earth Observation', status: 'running', detail: 'Checking NASA L3m & INCOIS WMS…' },
-        { label: 'Alerts & Hazards', status: 'running', detail: 'Checking GDACS / IMD cyclones…' },
-        { label: 'Geospatial Restrictions', status: 'running', detail: 'Evaluating IMBL & MPA polygons…' },
-        { label: 'Route Planning', status: 'running', detail: 'Computing 8-dir A* corridor…' },
+        { label: 'Waves & Swell', status: 'running', detail: 'Checking wave height & sea currents…' },
+        { label: 'Wind & Gusts', status: 'running', detail: 'Checking coastal winds & storms…' },
+        { label: 'Satellite Ocean', status: 'running', detail: 'Checking water temp & green plankton…' },
+        { label: 'Storm Alerts', status: 'running', detail: 'Checking cyclone & lightning warnings…' },
+        { label: 'Sea Borders', status: 'running', detail: 'Checking international border & sanctuaries…' },
+        { label: 'Safe Route', status: 'running', detail: 'Finding safest path offshore…' },
       ],
     ),
   ];
@@ -207,7 +345,7 @@ export async function executeOrcaPipeline(params: {
   const tDom = performance.now();
   const [marineRes, eo] = await Promise.all([
     fetchMarineForecast(planner.harbor, scenario, historicalReplayDate).catch((err: unknown): MarineForecastResult => {
-      const reason = err instanceof Error ? err.message : 'Upstream marine API unreachable';
+      const reason = err instanceof Error ? err.message : 'Weather service unreachable';
       return {
         harborId: planner.harbor.id,
         harborName: planner.harbor.name,
@@ -266,63 +404,63 @@ export async function executeOrcaPipeline(params: {
 
   const sourceLabel =
     marine.source === 'incois-thredds+open-meteo'
-      ? 'INCOIS THREDDS OSF + Open-Meteo'
+      ? 'INCOIS + Open-Meteo Forecast'
       : marine.source === 'open-meteo-live'
-        ? 'Live Open-Meteo + GDACS/IMD'
+        ? 'Live Forecast + Storm Alerts'
         : marine.source === 'historical-replay'
-          ? `HISTORICAL REPLAY (${marine.historicalReplayDate ?? historicalReplayDate})`
+          ? `Past Weather Archive (${marine.historicalReplayDate ?? historicalReplayDate})`
           : marine.source === 'scenario-override'
-            ? 'DEMO SCENARIO OVERRIDE'
+            ? 'Practice Scenario Data'
             : 'Unavailable';
 
   const midSample = eo.pfzZones[1] ?? eo.pfzZones[0];
   const sstStr = midSample.sstC !== null ? `${midSample.sstC}°C` : 'Unavailable';
-  const chlStr = midSample.chlorophyllMgM3 !== null ? `${midSample.chlorophyllMgM3} mg/m³` : 'Masked/Null';
+  const chlStr = midSample.chlorophyllMgM3 !== null ? `${midSample.chlorophyllMgM3} mg/m³` : 'Cloudy / Blank';
   const marineUnavailable = marine.source === 'unavailable';
   const domainSubItems: AgentTraceSubItem[] = [
     {
-      label: 'Marine Conditions',
+      label: 'Waves & Swell',
       status: marineUnavailable ? 'unavailable' : 'done',
       detail: marineUnavailable
-        ? 'Feed offline — zero synthetic wave data'
-        : `Peak wave ${safety.peakWave24hM}m (${sourceLabel})`,
+        ? 'Feed offline — no wave data guessed'
+        : `Highest wave ${safety.peakWave24hM}m (${sourceLabel})`,
     },
     {
-      label: 'Weather Conditions',
+      label: 'Wind & Gusts',
       status: marineUnavailable ? 'unavailable' : 'done',
       detail: marineUnavailable
-        ? 'Wind/gust telemetry unavailable'
+        ? 'Wind forecast unavailable'
         : `Wind ${safety.peakWind24hKmh} km/h · Gusts ${safety.peakGust24hKmh} km/h`,
     },
     {
-      label: 'Earth Observation',
+      label: 'Satellite Ocean',
       status: midSample.chlorophyllMgM3 === null ? 'warning' : 'done',
-      detail: `SST ${sstStr} · Chl-a ${chlStr} · Cloud ${eo.cloudCoverPct ?? 'N/A'}%`,
+      detail: `Water Temp ${sstStr} · Plankton ${chlStr} · Cloud ${eo.cloudCoverPct ?? 'N/A'}%`,
     },
     {
-      label: 'Alerts & Hazards',
+      label: 'Storm Alerts',
       status: marine.cycloneAdvisory || marine.lightningAlert || (marine.activeCyclones?.length ?? 0) > 0 ? 'warning' : 'done',
       detail:
         marine.cycloneAdvisory ??
         (marine.lightningAlert
-          ? 'Thunderstorm / lightning threshold active'
-          : 'No active GDACS/cyclone threat in range'),
+          ? 'Thunderstorm / lightning warning active'
+          : 'No active cyclone nearby'),
     },
     {
-      label: 'Geospatial Restrictions',
+      label: 'Sea Borders',
       status: geofence.insideMpa || geofence.nearestImblDistanceKm <= 5 ? 'warning' : 'done',
       detail: geofence.insideMpa
         ? `Inside ${geofence.nearestMpaName}`
-        : `IMBL ${geofence.nearestImblDistanceKm} km · MPA ${geofence.nearestMpaDistanceKm} km`,
+        : `Sea border ${geofence.nearestImblDistanceKm} km · Sanctuary ${geofence.nearestMpaDistanceKm} km`,
     },
     {
-      label: 'Route Planning',
+      label: 'Safe Route',
       status: route.routeBlockedByHazard || route.isFallbackRoute ? 'warning' : 'done',
       detail: route.isFallbackRoute
-        ? `Fallback unverified corridor (${route.distanceKm} km, blocked)`
+        ? `Route blocked (${route.distanceKm} km)`
         : route.routeBlockedByHazard
-          ? `Suspended by hazard (${route.distanceKm} km)`
-          : `${route.distanceKm} km (${route.nodesExplored} grid nodes)`,
+          ? `Blocked by rough hazard (${route.distanceKm} km)`
+          : `${route.distanceKm} km safe path`,
     },
   ];
 
@@ -330,18 +468,18 @@ export async function executeOrcaPipeline(params: {
     steps[0],
     makeStep(
       'domains',
-      'Stage 2 — Parallel Domain Tools',
+      '2. Checking Sea & Weather Data',
       marineUnavailable || route.routeBlockedByHazard || geofence.insideMpa ? 'warning' : 'done',
-      `${sourceLabel} · Safety pre-check=${safety.verdict} · EO SST=${sstStr} · Route=${route.distanceKm} km`,
+      `${sourceLabel} · Safety: ${safety.verdict} · Water Temp ${sstStr} · Route ${route.distanceKm} km`,
       domMs,
       2,
       domainSubItems,
     ),
     makeStep(
       'critic',
-      'Stage 3 — Safety Critic',
+      '3. Safety Rule Verification',
       'running',
-      'Auditing vessel envelope, completeness, freshness, geofence & conflicts…',
+      'Double-checking boat limits, data freshness, sea borders & storms…',
       undefined,
       3,
     ),
@@ -359,40 +497,42 @@ export async function executeOrcaPipeline(params: {
   const ageHours = Math.round((referenceNowMs - Date.parse(marine.fetchedAtIso)) / 3600000);
   const criticFreshness =
     !marine.fetchedAtIso || !Number.isFinite(Date.parse(marine.fetchedAtIso))
-      ? 'Invalid timestamp'
+      ? 'Invalid time'
       : ageHours > 24
-        ? `Stale (${ageHours}h old)`
+        ? `Older data (${ageHours}h ago)`
         : scenario === 'historical_replay'
-          ? `Historical baseline (${marine.historicalReplayDate ?? historicalReplayDate})`
-          : `Fresh (${Math.max(0, ageHours)}h old)`;
+          ? `Saved archive (${marine.historicalReplayDate ?? historicalReplayDate})`
+          : ageHours <= 0
+            ? 'Updated just now'
+            : `${ageHours}h ago`;
   const validHourCount = marine.hourly24h.filter((h) => Number.isFinite(h.waveHeightM)).length;
   const conflictTriggered = safety.deterministicRulesTriggered.some((r) => r.includes('CONFLICT'));
 
   steps[steps.length - 1] = makeStep(
     'critic',
-    'Stage 3 — Safety Critic',
+    '3. Safety Rule Verification',
     critic.safetyOverrideApplied || critic.imblCriticalFlagged || geofence.insideMpa || !critic.approved
       ? 'warning'
       : 'done',
-    critic.overrideReason ?? `Deterministic verdict locked at ${critic.finalVerdict} (${critic.auditChecks.length} checks).`,
+    critic.overrideReason ?? `Final safety rating locked at ${critic.finalVerdict} (${critic.auditChecks.length} checks passed).`,
     Math.max(8, Math.round(performance.now() - tCrit)),
     3,
     [
-      { label: 'Vessel Envelope', status: lockedSafety.verdict === 'SAFE' ? 'done' : 'warning', detail: `${vessel.name}: max ${vessel.maxSafeWaveM}m / ${vessel.maxSafeWindKmh} km/h` },
-      { label: 'Data Completeness', status: validHourCount < 18 ? 'warning' : 'done', detail: `${validHourCount}/${marine.hourly24h.length || 24} valid hours` },
-      { label: 'Data Freshness', status: ageHours > 24 ? 'warning' : 'done', detail: criticFreshness },
-      { label: 'Geofence Restrictions', status: geofence.insideMpa || critic.imblCriticalFlagged ? 'warning' : 'done', detail: geofence.insideMpa ? `MPA Active (${geofence.nearestMpaName})` : `IMBL ${geofence.nearestImblDistanceKm} km` },
-      { label: 'Conflicting Data', status: conflictTriggered ? 'warning' : 'done', detail: conflictTriggered ? 'Conservative max divergence guard triggered' : 'No critical source conflict' },
-      { label: 'Locked Verdict', status: lockedSafety.verdict === 'UNSAFE' ? 'warning' : 'done', detail: lockedSafety.verdict },
+      { label: 'Boat Limits', status: lockedSafety.verdict === 'SAFE' ? 'done' : 'warning', detail: `${vessel.name}: max ${vessel.maxSafeWaveM}m waves / ${vessel.maxSafeWindKmh} km/h wind` },
+      { label: 'Forecast Hours', status: validHourCount < 18 ? 'warning' : 'done', detail: `${validHourCount}/${marine.hourly24h.length || 24} hours ready` },
+      { label: 'Last Updated', status: ageHours > 24 ? 'warning' : 'done', detail: criticFreshness },
+      { label: 'Sea Borders', status: geofence.insideMpa || critic.imblCriticalFlagged ? 'warning' : 'done', detail: geofence.insideMpa ? `Inside ${geofence.nearestMpaName}` : `Sea border ${geofence.nearestImblDistanceKm} km` },
+      { label: 'Source Check', status: conflictTriggered ? 'warning' : 'done', detail: conflictTriggered ? 'Using stricter peak reading' : 'Sources agree' },
+      { label: 'Final Rating', status: lockedSafety.verdict === 'UNSAFE' ? 'warning' : 'done', detail: lockedSafety.verdict },
     ],
   );
 
   steps.push(
     makeStep(
       'synthesizer',
-      'Stage 4 — Gemini Synthesizer',
+      '4. Writing Your Briefing',
       'running',
-      `Synthesizing grounded brief in ${planner.effectiveLanguage.toUpperCase()} with post-generation guard…`,
+      `Preparing plain-language coastal briefing in ${planner.effectiveLanguage.toUpperCase()}…`,
       undefined,
       4,
     ),
@@ -420,25 +560,25 @@ export async function executeOrcaPipeline(params: {
     synthMeta = out.meta;
     steps[steps.length - 1] = makeStep(
       'synthesizer',
-      'Stage 4 — Gemini Synthesizer',
+      '4. Writing Your Briefing',
       synthMeta.guardTriggered || synthMeta.fallbackUsed ? 'warning' : 'done',
       synthMeta.fallbackUsed
-        ? `Deterministic fallback narrative served (${synthMeta.credentialMissing ? 'GEMINI_API_KEY missing' : synthMeta.guardReasons.join(', ') || 'fallback'}) — verdict ${lockedSafety.verdict} preserved.`
-        : `Gemini output verified by post-generation guard in ${synthMeta.language}; verdict ${lockedSafety.verdict} locked.`,
+        ? `Backup safety briefing shown (${synthMeta.credentialMissing ? 'AI key missing' : synthMeta.guardReasons.join(', ') || 'service busy'}) — ${lockedSafety.verdict} rating kept.`
+        : `Briefing checked and written in ${synthMeta.language} (${lockedSafety.verdict}).`,
       Math.round(performance.now() - tSynth),
       4,
       [
         { label: 'Language', status: 'done', detail: synthMeta.language },
-        { label: 'Synthesis', status: synthMeta.credentialMissing || synthMeta.fallbackUsed ? 'warning' : 'done', detail: synthMeta.credentialMissing ? 'Missing credential -> fallback' : synthMeta.fallbackUsed ? 'Timeout/Error fallback' : 'Gemini completed' },
-        { label: 'Guard Verification', status: synthMeta.guardTriggered ? 'warning' : 'done', detail: synthMeta.guardTriggered ? `Triggered (${synthMeta.guardReasons.join(', ')})` : `Verified consistent with ${lockedSafety.verdict}` },
-        { label: 'Fallback Status', status: synthMeta.fallbackUsed ? 'warning' : 'done', detail: synthMeta.fallbackUsed ? 'Active (deterministic brief)' : 'Not needed' },
+        { label: 'Briefing', status: synthMeta.credentialMissing || synthMeta.fallbackUsed ? 'warning' : 'done', detail: synthMeta.credentialMissing ? 'Backup used (no key)' : synthMeta.fallbackUsed ? 'Backup used' : 'Completed' },
+        { label: 'Safety Check', status: synthMeta.guardTriggered ? 'warning' : 'done', detail: synthMeta.guardTriggered ? `Corrected (${synthMeta.guardReasons.join(', ')})` : `Matches ${lockedSafety.verdict}` },
+        { label: 'Mode', status: synthMeta.fallbackUsed ? 'warning' : 'done', detail: synthMeta.fallbackUsed ? 'Offline backup note' : 'Live AI summary' },
       ],
     );
   } catch (err) {
-    synthError = err instanceof Error ? err.message : 'Unable to reach Gemini synthesis API.';
+    synthError = err instanceof Error ? err.message : 'Unable to reach AI briefing service.';
     steps[steps.length - 1] = makeStep(
       'synthesizer',
-      'Stage 4 — Gemini Synthesizer',
+      '4. Writing Your Briefing',
       'warning',
       synthError,
       Math.round(performance.now() - tSynth),
@@ -454,7 +594,10 @@ export async function executeOrcaPipeline(params: {
     availableTabs: planner.visualDirectives.availableTabs,
     preferredTab: planner.visualDirectives.preferredTab,
     defaultOsfParam: planner.visualDirectives.defaultOsfParam,
+    defaultOsfView: planner.visualDirectives.defaultOsfView,
+    defaultHorizon: planner.visualDirectives.defaultHorizon,
     defaultWmsOverlay: planner.visualDirectives.defaultWmsOverlay,
+    mapFocus: planner.visualDirectives.mapFocus,
     showRoute: planner.visualDirectives.showRoute ?? false,
     harbor: planner.harbor,
     vessel,

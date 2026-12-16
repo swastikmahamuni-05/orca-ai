@@ -58,6 +58,7 @@ def test_catalog_contains_verified_collections():
     assert {"MODISA_L3m_CHL_NRT", "VIIRSJ1_L3m_CHL_NRT", "PACE_OCI_L3M_BGC_NRT"}.issubset(
         nasa_names
     )
+    assert all(c["requires_earthdata_auth_for_download"] is True for c in cat["nasa_earthdata"])
     mosdac_ids = {c["dataset_id"] for c in cat["mosdac_documented"]}
     assert "E06OCM_L2C_AD" in mosdac_ids
     assert "E06OCM_L3_LAC_CQ" in mosdac_ids

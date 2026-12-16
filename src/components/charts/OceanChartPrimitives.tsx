@@ -173,16 +173,16 @@ export const CompassVectorDial: React.FC<{
           strokeDasharray="2 2"
           strokeWidth="1"
         />
-        <text x="24" y="9" textAnchor="middle" fontSize="6" fill="currentColor" opacity="0.6" fontFamily="var(--font-mono)">
+        <text x="24" y="9" textAnchor="middle" fontSize="6" fill="currentColor" opacity="0.6" fontFamily="var(--font-sans)">
           N
         </text>
-        <text x="40" y="26" textAnchor="middle" fontSize="6" fill="currentColor" opacity="0.48" fontFamily="var(--font-mono)">
+        <text x="40" y="26" textAnchor="middle" fontSize="6" fill="currentColor" opacity="0.48" fontFamily="var(--font-sans)">
           E
         </text>
-        <text x="24" y="43" textAnchor="middle" fontSize="6" fill="currentColor" opacity="0.48" fontFamily="var(--font-mono)">
+        <text x="24" y="43" textAnchor="middle" fontSize="6" fill="currentColor" opacity="0.48" fontFamily="var(--font-sans)">
           S
         </text>
-        <text x="8" y="26" textAnchor="middle" fontSize="6" fill="currentColor" opacity="0.48" fontFamily="var(--font-mono)">
+        <text x="8" y="26" textAnchor="middle" fontSize="6" fill="currentColor" opacity="0.48" fontFamily="var(--font-sans)">
           W
         </text>
         {valid && (

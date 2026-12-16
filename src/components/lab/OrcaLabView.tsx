@@ -217,7 +217,7 @@ export const OrcaLabView: React.FC = () => {
         {/* Tab 1: Overview Dashboard */}
         {tab === 'overview' && (
           <div className="space-y-4">
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            <div className="orca-panel rounded-xl grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-[var(--orca-glass-border)]">
               {[
                 { label: 'Total Executed', value: totals?.total_tests ?? '—' },
                 { label: 'Passed', value: totals?.passed ?? '—', cls: 'text-emerald-600 dark:text-emerald-400' },
@@ -226,9 +226,9 @@ export const OrcaLabView: React.FC = () => {
                 { label: 'False-Safe Outcomes', value: totals?.false_safe_count ?? '—', cls: totals?.false_safe_count === 0 ? 'text-emerald-600' : 'text-rose-600' },
                 { label: 'Avg Latency', value: totals ? `${totals.avg_latency_ms} ms` : '—' },
               ].map((kpi) => (
-                <div key={kpi.label} className="orca-glass rounded-xl p-3.5">
+                <div key={kpi.label} className="p-3.5">
                   <div className="text-[11px] text-[var(--orca-muted)]">{kpi.label}</div>
-                  <div className={`font-telemetry text-2xl font-semibold mt-1 ${kpi.cls || 'text-[var(--orca-ink)]'}`}>
+                  <div className={`font-telemetry text-2xl font-semibold tabular-nums mt-1 ${kpi.cls || 'text-[var(--orca-ink)]'}`}>
                     {kpi.value}
                   </div>
                 </div>

@@ -108,7 +108,17 @@ def main() -> None:
     df["wave_diff3"] = df["wave_height"] - df["wave_lag3"]
     df["wind_lag3"] = df["wind_speed_10m"].shift(3)
     df["wind_diff3"] = df["wind_speed_10m"] - df["wind_lag3"]
+    df["wind_accel1"] = df["wind_speed_10m"] - df["wind_speed_10m"].shift(1)
+    df["gust_spread"] = df["wind_gusts_10m"] - df["wind_speed_10m"]
+    df["gust_diff3"] = df["wind_gusts_10m"] - df["wind_gusts_10m"].shift(3)
+    df["pressure_diff3"] = df["surface_pressure"] - df["surface_pressure"].shift(3)
     df["pressure_diff6"] = df["surface_pressure"] - df["surface_pressure"].shift(6)
+    df["is_morning_noon_ist"] = df["hour"].isin([8, 9, 10, 11, 12]).astype(float)
+    df["non_monsoon_morning_gust"] = (
+        (1.0 - df["is_monsoon"].astype(float))
+        * df["is_morning_noon_ist"]
+        * (df["wind_gusts_10m"] / 36.0)
+    )
     df["sin_hour"] = np.sin(2 * np.pi * df["hour"] / 24.0)
     df["cos_hour"] = np.cos(2 * np.pi * df["hour"] / 24.0)
     df["sin_doy"] = np.sin(2 * np.pi * df["doy"] / 365.25)
@@ -151,12 +161,18 @@ def main() -> None:
         "wind_speed_10m",
         "wind_gusts_10m",
         "wind_diff3",
+        "wind_accel1",
+        "gust_spread",
+        "gust_diff3",
         "ocean_current_velocity",
         "surface_pressure",
+        "pressure_diff3",
         "pressure_diff6",
         "precipitation",
         "current_risk_t",
         "max_limit_ratio_t",
+        "is_morning_noon_ist",
+        "non_monsoon_morning_gust",
         "sin_hour",
         "cos_hour",
         "sin_doy",

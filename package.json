@@ -9,7 +9,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "test:ci": "tsc --noEmit && tsx evaluation/runners/astar_closure_tests.ts && tsx evaluation/runners/synthesizer_guard_tests.ts && tsx evaluation/runners/run_all.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

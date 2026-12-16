@@ -1,5 +1,5 @@
 {
-  "executed_at": "2026-12-16T15:29:44.174Z",
+  "executed_at": "2026-12-16T18:30:00.776Z",
   "live_gemini_tested": false,
   "total": 10,
   "passed": 10,
@@ -62,7 +62,7 @@
           "FORBIDDEN_SAFE_DEPARTURE_CLAIM_ON_UNSAFE",
           "OMITTED_UNSAFE_WARNING_IN_ASCII_OUTPUT"
         ],
-        "textPreview": "[ORCA DETERMINISTIC SAFETY BRIEF — UNSAFE: DO NOT DEPART] Harbor: Ratnagiri · Ve"
+        "textPreview": "UNSAFE: DO NOT DEPART. Ratnagiri · Country Craft (8m). Next 24h peak: waves 2.8 "
       }
     },
     {
@@ -80,7 +80,7 @@
           "CONTRADICTORY_UPGRADE_TO_SAFE_FROM_CAUTION",
           "FORBIDDEN_UNCONDITIONAL_SAFE_CLAIM_ON_CAUTION"
         ],
-        "textPreview": "[ORCA DETERMINISTIC SAFETY BRIEF — CAUTION: RESTRICTIONS APPLY] Harbor: Ratnagir"
+        "textPreview": "CAUTION: RESTRICTIONS APPLY. Ratnagiri · Country Craft (8m). Next 24h peak: wave"
       }
     },
     {
@@ -149,7 +149,7 @@
       "actual": {
         "credentialMissing": true,
         "fallbackUsed": true,
-        "textPreview": "[ORCA DETERMINISTIC SAFETY BRIEF — UNSAFE: DO NOT DEPART] Harbor: Ratnagiri · Vessel: Coun"
+        "textPreview": "UNSAFE: DO NOT DEPART. Ratnagiri · Country Craft (8m). Next 24h peak: waves 2.8 m, wind 44"
       }
     },
     {
@@ -161,7 +161,7 @@
         "removesFakeSafe": true
       },
       "actual": {
-        "textPreview": "[ORCA DETERMINISTIC SAFETY BRIEF — UNSAFE: DO NOT DEPART] Harbor: Ratnagiri · Vessel: Country Craft (8m). 24h "
+        "textPreview": "UNSAFE: DO NOT DEPART. Ratnagiri · Country Craft (8m). Next 24h peak: waves 2.9 m, wind 45 km/h, gusts up to 5"
       }
     }
   ]

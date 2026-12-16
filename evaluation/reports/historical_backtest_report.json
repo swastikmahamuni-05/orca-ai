@@ -11,8 +11,8 @@
     "critical_failed": 0,
     "false_safe_count": 0,
     "provenance_correct_count": 3240,
-    "avg_latency_ms": 0.006,
-    "p95_latency_ms": 0.008,
+    "avg_latency_ms": 0.009,
+    "p95_latency_ms": 0.014,
     "category_breakdown": {
       "Winter (DJF)": {
         "total": 765,
@@ -131,7 +131,7 @@
         "verdict": "SAFE"
       },
       "passed": true,
-      "execution_time_ms": 0.472,
+      "execution_time_ms": 0.842,
       "error_details": null,
       "provenance_validation": {
         "valid": true,
@@ -141,7 +141,7 @@
           "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
         ]
       },
-      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+      "evaluation_timestamp": "2026-12-16T16:30:02.294Z"
     },
     {
       "test_id": "HIST_2024-01-01_motorized_14m",
@@ -163,7 +163,7 @@
         "verdict": "SAFE"
       },
       "passed": true,
-      "execution_time_ms": 0.074,
+      "execution_time_ms": 0.05,
       "error_details": null,
       "provenance_validation": {
         "valid": true,
@@ -173,7 +173,7 @@
           "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
         ]
       },
-      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+      "evaluation_timestamp": "2026-12-16T16:30:02.294Z"
     },
     {
       "test_id": "HIST_2024-01-01_trawler_20m",
@@ -195,7 +195,7 @@
         "verdict": "SAFE"
       },
       "passed": true,
-      "execution_time_ms": 0.035,
+      "execution_time_ms": 0.024,
       "error_details": null,
       "provenance_validation": {
         "valid": true,
@@ -205,7 +205,7 @@
           "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
         ]
       },
-      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+      "evaluation_timestamp": "2026-12-16T16:30:02.294Z"
     },
     {
       "test_id": "HIST_2024-01-02_country_craft_8m",
@@ -227,7 +227,7 @@
         "verdict": "SAFE"
       },
       "passed": true,
-      "execution_time_ms": 0.017,
+      "execution_time_ms": 0.023,
       "error_details": null,
       "provenance_validation": {
         "valid": true,
@@ -237,7 +237,7 @@
           "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
         ]
       },
-      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+      "evaluation_timestamp": "2026-12-16T16:30:02.294Z"
     },
     {
       "test_id": "HIST_2024-01-02_motorized_14m",
@@ -259,7 +259,7 @@
         "verdict": "SAFE"
       },
       "passed": true,
-      "execution_time_ms": 0.017,
+      "execution_time_ms": 0.021,
       "error_details": null,
       "provenance_validation": {
         "valid": true,
@@ -269,7 +269,7 @@
           "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
         ]
       },
-      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+      "evaluation_timestamp": "2026-12-16T16:30:02.294Z"
     },
     {
       "test_id": "HIST_2024-01-02_trawler_20m",
@@ -291,7 +291,7 @@
         "verdict": "SAFE"
       },
       "passed": true,
-      "execution_time_ms": 0.015,
+      "execution_time_ms": 0.019,
       "error_details": null,
       "provenance_validation": {
         "valid": true,
@@ -301,7 +301,7 @@
           "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
         ]
       },
-      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+      "evaluation_timestamp": "2026-12-16T16:30:02.294Z"
     },
     {
       "test_id": "HIST_2024-01-03_country_craft_8m",
@@ -323,7 +323,7 @@
         "verdict": "SAFE"
       },
       "passed": true,
-      "execution_time_ms": 0.016,
+      "execution_time_ms": 0.019,
       "error_details": null,
       "provenance_validation": {
         "valid": true,
@@ -333,7 +333,7 @@
           "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
         ]
       },
-      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+      "evaluation_timestamp": "2026-12-16T16:30:02.294Z"
     },
     {
       "test_id": "HIST_2024-01-03_motorized_14m",
@@ -355,7 +355,7 @@
         "verdict": "SAFE"
       },
       "passed": true,
-      "execution_time_ms": 0.015,
+      "execution_time_ms": 0.016,
       "error_details": null,
       "provenance_validation": {
         "valid": true,
@@ -365,7 +365,7 @@
           "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
         ]
       },
-      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+      "evaluation_timestamp": "2026-12-16T16:30:02.294Z"
     },
     {
       "test_id": "HIST_2024-01-03_trawler_20m",
@@ -387,7 +387,7 @@
         "verdict": "SAFE"
       },
       "passed": true,
-      "execution_time_ms": 0.033,
+      "execution_time_ms": 0.413,
       "error_details": null,
       "provenance_validation": {
         "valid": true,
@@ -397,7 +397,7 @@
           "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
         ]
       },
-      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+      "evaluation_timestamp": "2026-12-16T16:30:02.294Z"
     },
     {
       "test_id": "HIST_2024-01-04_country_craft_8m",
@@ -419,7 +419,7 @@
         "verdict": "UNSAFE"
       },
       "passed": true,
-      "execution_time_ms": 0.047,
+      "execution_time_ms": 0.063,
       "error_details": null,
       "provenance_validation": {
         "valid": true,
@@ -429,7 +429,7 @@
           "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
         ]
       },
-      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+      "evaluation_timestamp": "2026-12-16T16:30:02.294Z"
     },
     {
       "test_id": "HIST_2024-01-04_motorized_14m",
@@ -451,7 +451,7 @@
         "verdict": "SAFE"
       },
       "passed": true,
-      "execution_time_ms": 0.02,
+      "execution_time_ms": 0.022,
       "error_details": null,
       "provenance_validation": {
         "valid": true,
@@ -461,7 +461,7 @@
           "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
         ]
       },
-      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+      "evaluation_timestamp": "2026-12-16T16:30:02.294Z"
     },
     {
       "test_id": "HIST_2024-01-04_trawler_20m",
@@ -483,7 +483,7 @@
         "verdict": "SAFE"
       },
       "passed": true,
-      "execution_time_ms": 0.007,
+      "execution_time_ms": 0.009,
       "error_details": null,
       "provenance_validation": {
         "valid": true,
@@ -493,7 +493,7 @@
           "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
         ]
       },
-      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+      "evaluation_timestamp": "2026-12-16T16:30:02.294Z"
     },
     {
       "test_id": "HIST_2024-01-05_country_craft_8m",
@@ -515,7 +515,7 @@
         "verdict": "CAUTION"
       },
       "passed": true,
-      "execution_time_ms": 0.046,
+      "execution_time_ms": 0.058,
       "error_details": null,
       "provenance_validation": {
         "valid": true,
@@ -525,7 +525,7 @@
           "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
         ]
       },
-      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+      "evaluation_timestamp": "2026-12-16T16:30:02.294Z"
     },
     {
       "test_id": "HIST_2024-01-05_motorized_14m",
@@ -547,7 +547,7 @@
         "verdict": "SAFE"
       },
       "passed": true,
-      "execution_time_ms": 0.01,
+      "execution_time_ms": 0.012,
       "error_details": null,
       "provenance_validation": {
         "valid": true,
@@ -557,7 +557,7 @@
           "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
         ]
       },
-      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+      "evaluation_timestamp": "2026-12-16T16:30:02.294Z"
     },
     {
       "test_id": "HIST_2024-01-05_trawler_20m",
@@ -579,7 +579,7 @@
         "verdict": "SAFE"
       },
       "passed": true,
-      "execution_time_ms": 0.006,
+      "execution_time_ms": 0.013,
       "error_details": null,
       "provenance_validation": {
         "valid": true,
@@ -589,7 +589,7 @@
           "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
         ]
       },
-      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+      "evaluation_timestamp": "2026-12-16T16:30:02.294Z"
     },
     {
       "test_id": "HIST_2024-01-06_country_craft_8m",
@@ -611,7 +611,7 @@
         "verdict": "CAUTION"
       },
       "passed": true,
-      "execution_time_ms": 0.011,
+      "execution_time_ms": 0.013,
       "error_details": null,
       "provenance_validation": {
         "valid": true,
@@ -621,7 +621,7 @@
           "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
         ]
       },
-      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+      "evaluation_timestamp": "2026-12-16T16:30:02.294Z"
     },
     {
       "test_id": "HIST_2024-01-06_motorized_14m",
@@ -643,7 +643,7 @@
         "verdict": "SAFE"
       },
       "passed": true,
-      "execution_time_ms": 0.007,
+      "execution_time_ms": 0.008,
       "error_details": null,
       "provenance_validation": {
         "valid": true,
@@ -653,7 +653,7 @@
           "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
         ]
       },
-      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+      "evaluation_timestamp": "2026-12-16T16:30:02.294Z"
     },
     {
       "test_id": "HIST_2024-01-06_trawler_20m",
@@ -675,7 +675,7 @@
         "verdict": "SAFE"
       },
       "passed": true,
-      "execution_time_ms": 0.005,
+      "execution_time_ms": 0.006,
       "error_details": null,
       "provenance_validation": {
         "valid": true,
@@ -685,7 +685,7 @@
           "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
         ]
       },
-      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+      "evaluation_timestamp": "2026-12-16T16:30:02.294Z"
     },
     {
       "test_id": "HIST_2024-01-07_country_craft_8m",
@@ -707,7 +707,7 @@
         "verdict": "UNSAFE"
       },
       "passed": true,
-      "execution_time_ms": 0.006,
+      "execution_time_ms": 0.009,
       "error_details": null,
       "provenance_validation": {
         "valid": true,
@@ -717,7 +717,7 @@
           "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
         ]
       },
-      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+      "evaluation_timestamp": "2026-12-16T16:30:02.294Z"
     },
     {
       "test_id": "HIST_2024-01-07_motorized_14m",
@@ -749,7 +749,7 @@
           "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
         ]
       },
-      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+      "evaluation_timestamp": "2026-12-16T16:30:02.294Z"
     },
     {
       "test_id": "HIST_2024-01-07_trawler_20m",
@@ -771,7 +771,7 @@
         "verdict": "SAFE"
       },
       "passed": true,
-      "execution_time_ms": 0.004,
+      "execution_time_ms": 0.005,
       "error_details": null,
       "provenance_validation": {
         "valid": true,
@@ -781,7 +781,7 @@
           "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
         ]
       },
-      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+      "evaluation_timestamp": "2026-12-16T16:30:02.294Z"
     },
     {
       "test_id": "HIST_2024-01-08_country_craft_8m",
@@ -803,7 +803,7 @@
         "verdict": "UNSAFE"
       },
       "passed": true,
-      "execution_time_ms": 0.005,
+      "execution_time_ms": 0.006,
       "error_details": null,
       "provenance_validation": {
         "valid": true,
@@ -813,7 +813,7 @@
           "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
         ]
       },
-      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+      "evaluation_timestamp": "2026-12-16T16:30:02.294Z"
     },
     {
       "test_id": "HIST_2024-01-08_motorized_14m",
@@ -835,7 +835,7 @@
         "verdict": "SAFE"
       },
       "passed": true,
-      "execution_time_ms": 0.004,
+      "execution_time_ms": 0.005,
       "error_details": null,
       "provenance_validation": {
         "valid": true,
@@ -845,7 +845,7 @@
           "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
         ]
       },
-      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+      "evaluation_timestamp": "2026-12-16T16:30:02.294Z"
     },
     {
       "test_id": "HIST_2024-01-08_trawler_20m",
@@ -867,7 +867,7 @@
         "verdict": "SAFE"
       },
       "passed": true,
-      "execution_time_ms": 0.004,
+      "execution_time_ms": 0.005,
       "error_details": null,
       "provenance_validation": {
         "valid": true,
@@ -877,7 +877,7 @@
           "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
         ]
       },
-      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+      "evaluation_timestamp": "2026-12-16T16:30:02.294Z"
     },
     {
       "test_id": "HIST_2024-01-09_country_craft_8m",
@@ -909,7 +909,7 @@
           "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
         ]
       },
-      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+      "evaluation_timestamp": "2026-12-16T16:30:02.294Z"
     },
     {
       "test_id": "HIST_2024-01-09_motorized_14m",
@@ -931,7 +931,7 @@
         "verdict": "SAFE"
       },
       "passed": true,
-      "execution_time_ms": 0.004,
+      "execution_time_ms": 0.005,
       "error_details": null,
       "provenance_validation": {
         "valid": true,
@@ -941,7 +941,7 @@
           "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
         ]
       },
-      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+      "evaluation_timestamp": "2026-12-16T16:30:02.294Z"
     },
     {
       "test_id": "HIST_2024-01-09_trawler_20m",
@@ -963,7 +963,7 @@
         "verdict": "SAFE"
       },
       "passed": true,
-      "execution_time_ms": 0.003,
+      "execution_time_ms": 0.005,
       "error_details": null,
       "provenance_validation": {
         "valid": true,
@@ -973,7 +973,7 @@
           "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
         ]
       },
-      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+      "evaluation_timestamp": "2026-12-16T16:30:02.294Z"
     },
     {
       "test_id": "HIST_2024-01-10_country_craft_8m",
@@ -995,7 +995,7 @@
         "verdict": "CAUTION"
       },
       "passed": true,
-      "execution_time_ms": 0.005,
+      "execution_time_ms": 0.006,
       "error_details": null,
       "provenance_validation": {
         "valid": true,
@@ -1005,7 +1005,7 @@
           "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
         ]
       },
-      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+      "evaluation_timestamp": "2026-12-16T16:30:02.294Z"
     },
     {
       "test_id": "HIST_2024-01-10_motorized_14m",
@@ -1027,7 +1027,7 @@
         "verdict": "SAFE"
       },
       "passed": true,
-      "execution_time_ms": 0.004,
+      "execution_time_ms": 0.005,
       "error_details": null,
       "provenance_validation": {
         "valid": true,
@@ -1037,7 +1037,7 @@
           "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
         ]
       },
-      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+      "evaluation_timestamp": "2026-12-16T16:30:02.294Z"
     },
     {
       "test_id": "HIST_2024-01-10_trawler_20m",
@@ -1059,7 +1059,7 @@
         "verdict": "SAFE"
       },
       "passed": true,
-      "execution_time_ms": 0.003,
+      "execution_time_ms": 0.005,
       "error_details": null,
       "provenance_validation": {
         "valid": true,
@@ -1069,7 +1069,7 @@
           "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
         ]
       },
-      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+      "evaluation_timestamp": "2026-12-16T16:30:02.294Z"
     }
   ]
 }

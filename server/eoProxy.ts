@@ -1178,5 +1178,170 @@ export function createEoProxyRouter(): Router {
     }
   });
 
+  /**
+   * 5. Interactive Click-Anywhere Ocean Point Telemetry Probe (SAMUDRA GIS Inspector)
+   * Queries real-time INCOIS WMS GetFeatureInfo (SST/Chl-a) + Open-Meteo Marine & Weather
+   * for any coordinate clicked on the interactive map.
+   */
+  router.get('/eo/point-probe', async (req, res) => {
+    try {
+      const lat = Number(req.query.lat);
+      const lon = Number(req.query.lon);
+      if (
+        !Number.isFinite(lat) ||
+        !Number.isFinite(lon) ||
+        lat < -90 ||
+        lat > 90 ||
+        lon < -180 ||
+        lon > 180
+      ) {
+        res.status(400).json({ error: 'Invalid lat/lon coordinates' });
+        return;
+      }
+
+      const harborLat = Number(req.query.harborLat);
+      const harborLon = Number(req.query.harborLon);
+      const hasHarbor = Number.isFinite(harborLat) && Number.isFinite(harborLon);
+
+      let distanceKm: number | null = null;
+      let distanceNm: number | null = null;
+      let bearingDeg: number | null = null;
+      let bearingCompass: string | null = null;
+
+      if (hasHarbor) {
+        distanceKm = Number(haversineKm(harborLon, harborLat, lon, lat).toFixed(1));
+        distanceNm = Number((distanceKm / 1.852).toFixed(1));
+        const y = Math.sin(toRad(lon - harborLon)) * Math.cos(toRad(lat));
+        const x =
+          Math.cos(toRad(harborLat)) * Math.sin(toRad(lat)) -
+          Math.sin(toRad(harborLat)) * Math.cos(toRad(lat)) * Math.cos(toRad(lon - harborLon));
+        bearingDeg = Math.round(((Math.atan2(y, x) * 180) / Math.PI + 360) % 360);
+        bearingCompass = compassFromBearing(bearingDeg);
+      }
+
+      const cacheKey = `point_probe:${lat.toFixed(2)}:${lon.toFixed(2)}`;
+      const cached = getCachedJson<Record<string, unknown>>(cacheKey);
+      if (cached) {
+        res.json({
+          ...cached,
+          lat: Number(lat.toFixed(4)),
+          lon: Number(lon.toFixed(4)),
+          distanceKm,
+          distanceNm,
+          bearingDeg,
+          bearingCompass,
+        });
+        return;
+      }
+
+      const marineUrl = `https://marine-api.open-meteo.com/v1/marine?latitude=${lat.toFixed(
+        4,
+      )}&longitude=${lon.toFixed(
+        4,
+      )}&current=wave_height,wave_period,wave_direction,swell_wave_height,sea_surface_temperature,ocean_current_velocity,ocean_current_direction&timezone=Asia%2FKolkata`;
+      const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(
+        4,
+      )}&longitude=${lon.toFixed(
+        4,
+      )}&current=wind_speed_10m,wind_gusts_10m,wind_direction_10m,cloud_cover&timezone=Asia%2FKolkata`;
+
+      const [marineRes, weatherRes, incoisSstRes, incoisChlRes] = await Promise.allSettled([
+        fetchWithTimeout(marineUrl, 4500),
+        fetchWithTimeout(weatherUrl, 4500),
+        queryIncoisFeatureValue('PFZ-TUNA-SST-CHL:sst', lat, lon),
+        queryIncoisFeatureValue('PFZ-TUNA-SST-CHL:chl', lat, lon),
+      ]);
+
+      let waveHeightM: number | null = null;
+      let wavePeriodS: number | null = null;
+      let waveDirectionDeg: number | null = null;
+      let swellHeightM: number | null = null;
+      let sstModelC: number | null = null;
+      let currentSpeedMs: number | null = null;
+      let currentDirectionDeg: number | null = null;
+
+      if (marineRes.status === 'fulfilled' && marineRes.value.ok) {
+        const mJson = (await marineRes.value.json()) as {
+          current?: Record<string, number | null>;
+        };
+        const c = mJson?.current;
+        if (c) {
+          if (typeof c.wave_height === 'number') waveHeightM = Number(c.wave_height.toFixed(2));
+          if (typeof c.wave_period === 'number') wavePeriodS = Number(c.wave_period.toFixed(1));
+          if (typeof c.wave_direction === 'number') waveDirectionDeg = Math.round(c.wave_direction);
+          if (typeof c.swell_wave_height === 'number') {
+            swellHeightM = Number(c.swell_wave_height.toFixed(2));
+          }
+          if (typeof c.sea_surface_temperature === 'number') {
+            sstModelC = Number(c.sea_surface_temperature.toFixed(2));
+          }
+          if (typeof c.ocean_current_velocity === 'number') {
+            currentSpeedMs = Number(c.ocean_current_velocity.toFixed(2));
+          }
+          if (typeof c.ocean_current_direction === 'number') {
+            currentDirectionDeg = Math.round(c.ocean_current_direction);
+          }
+        }
+      }
+
+      let windSpeedKmh: number | null = null;
+      let windGustKmh: number | null = null;
+      let windDirectionDeg: number | null = null;
+      let cloudCoverPct: number | null = null;
+
+      if (weatherRes.status === 'fulfilled' && weatherRes.value.ok) {
+        const wJson = (await weatherRes.value.json()) as {
+          current?: Record<string, number | null>;
+        };
+        const c = wJson?.current;
+        if (c) {
+          if (typeof c.wind_speed_10m === 'number') windSpeedKmh = Number(c.wind_speed_10m.toFixed(1));
+          if (typeof c.wind_gusts_10m === 'number') windGustKmh = Number(c.wind_gusts_10m.toFixed(1));
+          if (typeof c.wind_direction_10m === 'number') windDirectionDeg = Math.round(c.wind_direction_10m);
+          if (typeof c.cloud_cover === 'number') cloudCoverPct = Math.round(c.cloud_cover);
+        }
+      }
+
+      const sstIncoisC = incoisSstRes.status === 'fulfilled' ? incoisSstRes.value : null;
+      const chlIncoisMgM3 = incoisChlRes.status === 'fulfilled' ? incoisChlRes.value : null;
+
+      const basePayload = {
+        sstIncoisC,
+        chlIncoisMgM3,
+        sstModelC,
+        waveHeightM,
+        wavePeriodS,
+        waveDirectionDeg,
+        swellHeightM,
+        windSpeedKmh,
+        windGustKmh,
+        windDirectionDeg,
+        currentSpeedMs,
+        currentDirectionDeg,
+        cloudCoverPct,
+        fetchedAtIso: new Date().toISOString(),
+        sourceNote:
+          sstIncoisC !== null || chlIncoisMgM3 !== null
+            ? 'INCOIS GeoServer WMS + Open-Meteo Marine/ERA5'
+            : 'Open-Meteo Marine/ERA5 Model Estimate',
+      };
+
+      setCachedJson(cacheKey, basePayload, 5 * 60 * 1000);
+
+      res.json({
+        ...basePayload,
+        lat: Number(lat.toFixed(4)),
+        lon: Number(lon.toFixed(4)),
+        distanceKm,
+        distanceNm,
+        bearingDeg,
+        bearingCompass,
+      });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Point probe failure';
+      res.status(500).json({ error: msg });
+    }
+  });
+
   return router;
 }

@@ -77,13 +77,13 @@ export const CausalAnomalyChart: React.FC<CausalAnomalyChartProps> = ({
     : (eo.liveProvenance?.incoisChlSampleMgM3 ?? latestNasaChl);
 
   const chlLabel = activePt
-    ? `NASA Chl-a (${activePt.dayLabel})`
+    ? `Plankton (${activePt.dayLabel})`
     : eo.liveProvenance?.incoisChlSampleMgM3 !== null &&
         eo.liveProvenance?.incoisChlSampleMgM3 !== undefined
-      ? 'INCOIS Chl-a (Today)'
+      ? 'Plankton Today'
       : hasChlSeries
-        ? 'NASA Chl-a (Latest)'
-        : 'INCOIS Chl-a (Today)';
+        ? 'Latest Plankton'
+        : 'Plankton Today';
 
   const measuredSst = activePt
     ? activePt.currentSstC
@@ -94,8 +94,8 @@ export const CausalAnomalyChart: React.FC<CausalAnomalyChartProps> = ({
 
   const sstAnomDisplay = activePt ? activePt.sstAnomalyC : meanAnom;
   const sstAnomLabel = activePt
-    ? `Thermal Shift (${activePt.dayLabel})`
-    : '30d Mean SST Shift';
+    ? `Temp vs Normal (${activePt.dayLabel})`
+    : '30d Avg Temp vs Normal';
 
   const chartRows = useMemo(
     () =>
@@ -218,7 +218,7 @@ export const CausalAnomalyChart: React.FC<CausalAnomalyChartProps> = ({
       <div className="grid grid-cols-3 gap-3 py-2 border-b border-[var(--orca-glass-border)]">
         <div>
           <div className="flex items-center gap-2 text-[11px] text-[var(--orca-muted)]">
-            <span>{activePt ? `SST (${activePt.dayLabel})` : 'Latest Measured SST'}</span>
+            <span>{activePt ? `Water Temp (${activePt.dayLabel})` : 'Latest Water Temp'}</span>
             {activePt && (
               <button
                 type="button"
@@ -264,10 +264,10 @@ export const CausalAnomalyChart: React.FC<CausalAnomalyChartProps> = ({
           <div className="text-[11px] text-[var(--orca-muted)]">{chlLabel}</div>
           <div className="mt-0.5 flex items-baseline">
             <span className="font-telemetry text-2xl sm:text-[28px] font-semibold leading-none text-[var(--orca-ink)]">
-              {measuredChl !== null && measuredChl !== undefined ? measuredChl.toFixed(2) : 'Null'}
+              {measuredChl !== null && measuredChl !== undefined ? measuredChl.toFixed(2) : 'Blank'}
             </span>
             <span className="text-[11px] font-mono-data font-medium text-[var(--orca-muted)] ml-1">
-              {measuredChl !== null && measuredChl !== undefined ? 'mg/m³' : '(Masked)'}
+              {measuredChl !== null && measuredChl !== undefined ? 'mg/m³' : '(Cloudy)'}
             </span>
           </div>
         </div>
@@ -276,13 +276,13 @@ export const CausalAnomalyChart: React.FC<CausalAnomalyChartProps> = ({
       {/* Dual Synchronized 30-Day Telemetry Plots */}
       {chartRows.length > 0 ? (
         <div className={expanded ? 'grid grid-cols-1 gap-4 shrink-0' : 'grid grid-cols-1 md:grid-cols-2 gap-4'}>
-          {/* Panel 1: Crisp Dual-Line Observed SST vs Climatology Baseline */}
+          {/* Panel 1: Water Temp vs Normal Seasonal Temp */}
           <div>
             <div className="flex items-center justify-between text-[11px] text-[var(--orca-muted)] mb-1.5">
               <span className="font-medium text-[var(--orca-ink)]">
-                Observed SST vs Climatology (°C)
+                Water Temp vs Normal Seasonal Temp (°C)
               </span>
-              <span className="font-mono-data">Open-Meteo 30d Archive</span>
+              <span className="font-mono-data">30-Day History</span>
             </div>
             <div className="w-full h-[200px] cursor-crosshair">
               <ResponsiveContainer width="100%" height="100%">
@@ -299,14 +299,14 @@ export const CausalAnomalyChart: React.FC<CausalAnomalyChartProps> = ({
                   <CartesianGrid strokeDasharray="2 3" stroke={colors.grid} />
                   <XAxis
                     dataKey="dayLabel"
-                    tick={{ fontSize: 10, fill: colors.axis, fontFamily: 'var(--font-mono)' }}
+                    tick={{ fontSize: 10, fill: colors.axis, fontFamily: 'var(--font-sans)' }}
                     tickLine={{ stroke: colors.grid }}
                     axisLine={{ stroke: colors.grid }}
                     interval={6}
                   />
                   <YAxis
                     domain={['dataMin - 0.5', 'dataMax + 0.5']}
-                    tick={{ fontSize: 10, fill: colors.axis, fontFamily: 'var(--font-mono)' }}
+                    tick={{ fontSize: 10, fill: colors.axis, fontFamily: 'var(--font-sans)' }}
                     tickLine={false}
                     axisLine={{ stroke: colors.grid }}
                     unit="°"
@@ -317,10 +317,10 @@ export const CausalAnomalyChart: React.FC<CausalAnomalyChartProps> = ({
                       const row = payload?.[0]?.payload as (typeof chartRows)[number] | undefined;
                       if (!active || !row) return null;
                       const items: HudItem[] = [
-                        { label: 'Observed SST', value: `${row.currentSstC.toFixed(2)} °C`, color: colors.sstCurrent },
-                        { label: 'Climatology', value: `${row.baselineSstC.toFixed(2)} °C`, color: colors.sstBaseline },
+                        { label: 'Water Temp', value: `${row.currentSstC.toFixed(2)} °C`, color: colors.sstCurrent },
+                        { label: 'Normal Avg', value: `${row.baselineSstC.toFixed(2)} °C`, color: colors.sstBaseline },
                         {
-                          label: 'Thermal Shift',
+                          label: 'Difference',
                           value: `${row.sstAnomalyC >= 0 ? '+' : ''}${row.sstAnomalyC.toFixed(2)} °C`,
                         },
                       ];
@@ -328,10 +328,10 @@ export const CausalAnomalyChart: React.FC<CausalAnomalyChartProps> = ({
                         <OceanCrosshairHud
                           active={active}
                           label={row.dayLabel}
-                          subtitle="Click day to pin readout"
+                          subtitle="Click day to pin"
                           items={items}
                           statusBadge={{
-                            text: row.sstAnomalyC >= 0.8 ? 'WARM ANOMALY' : row.sstAnomalyC <= -0.5 ? 'UPWELLING' : 'NEAR BASELINE',
+                            text: row.sstAnomalyC >= 0.8 ? 'WARMER' : row.sstAnomalyC <= -0.5 ? 'COOL NUTRIENT' : 'NORMAL',
                             tone: row.sstAnomalyC >= 0.8 ? 'warn' : 'ok',
                           }}
                           isDark={isDark}
@@ -361,12 +361,12 @@ export const CausalAnomalyChart: React.FC<CausalAnomalyChartProps> = ({
             </div>
           </div>
 
-          {/* Panel 2: Coupled SST+Chl-a OR NASA Chlorophyll-a OR Diverging Thermal Anomaly Bars */}
+          {/* Panel 2: Temp + Plankton OR Plankton Only OR Daily Temp Difference */}
           {resolvedPanel2 === 'coupled' ? (
             <div>
               <div className="flex items-center justify-between text-[11px] text-[var(--orca-muted)] mb-1.5">
                 <span className="font-medium text-[var(--orca-ink)]">
-                  Upwelling Coupling · SST (°C) &amp; NASA Chl-a (mg/m³)
+                  Cool Water &amp; Green Plankton
                 </span>
                 <span className="font-mono-data">
                   {validChlDays}/{chartRows.length} clear days
@@ -387,7 +387,7 @@ export const CausalAnomalyChart: React.FC<CausalAnomalyChartProps> = ({
                     <CartesianGrid strokeDasharray="2 3" stroke={colors.grid} />
                     <XAxis
                       dataKey="dayLabel"
-                      tick={{ fontSize: 10, fill: colors.axis, fontFamily: 'var(--font-mono)' }}
+                      tick={{ fontSize: 10, fill: colors.axis, fontFamily: 'var(--font-sans)' }}
                       tickLine={{ stroke: colors.grid }}
                       axisLine={{ stroke: colors.grid }}
                       interval={6}
@@ -395,7 +395,7 @@ export const CausalAnomalyChart: React.FC<CausalAnomalyChartProps> = ({
                     <YAxis
                       yAxisId="chl"
                       domain={[0, 'dataMax + 0.4']}
-                      tick={{ fontSize: 10, fill: colors.chl, fontFamily: 'var(--font-mono)' }}
+                      tick={{ fontSize: 10, fill: colors.chl, fontFamily: 'var(--font-sans)' }}
                       tickLine={false}
                       axisLine={{ stroke: colors.grid }}
                     />
@@ -403,7 +403,7 @@ export const CausalAnomalyChart: React.FC<CausalAnomalyChartProps> = ({
                       yAxisId="sst"
                       orientation="right"
                       domain={['dataMin - 0.5', 'dataMax + 0.5']}
-                      tick={{ fontSize: 10, fill: colors.sstCurrent, fontFamily: 'var(--font-mono)' }}
+                      tick={{ fontSize: 10, fill: colors.sstCurrent, fontFamily: 'var(--font-sans)' }}
                       tickLine={false}
                       axisLine={false}
                       unit="°"
@@ -417,32 +417,32 @@ export const CausalAnomalyChart: React.FC<CausalAnomalyChartProps> = ({
                           <OceanCrosshairHud
                             active={active}
                             label={row.dayLabel}
-                            subtitle="Physical-Biological Coupling"
+                            subtitle="Temp & Plankton Link"
                             items={[
                               {
-                                label: 'NASA Chl-a',
+                                label: 'Green Plankton',
                                 value:
                                   row.currentChl !== null && row.currentChl !== undefined
                                     ? `${row.currentChl.toFixed(3)} mg/m³`
-                                    : 'Cloud-masked (Null)',
+                                    : 'Cloudy (Blank)',
                                 color: colors.chl,
                               },
                               {
-                                label: 'Observed SST',
+                                label: 'Water Temp',
                                 value: `${row.currentSstC.toFixed(2)} °C`,
                                 color: colors.sstCurrent,
                               },
                               {
-                                label: 'SST Shift',
+                                label: 'Temp vs Normal',
                                 value: `${row.sstAnomalyC >= 0 ? '+' : ''}${row.sstAnomalyC.toFixed(2)} °C`,
                               },
                             ]}
                             statusBadge={{
                               text: row.isChlMasked
-                                ? 'CLOUD MASKED'
+                                ? 'CLOUDY'
                                 : (row.currentChl ?? 0) >= 0.8
-                                  ? 'PRODUCTIVE'
-                                  : 'VALID L3M',
+                                  ? 'RICH PLANKTON'
+                                  : 'CLEAR VIEW',
                               tone: row.isChlMasked ? 'warn' : 'ok',
                             }}
                             isDark={isDark}
@@ -457,11 +457,11 @@ export const CausalAnomalyChart: React.FC<CausalAnomalyChartProps> = ({
                       strokeDasharray="3 3"
                       strokeOpacity={0.5}
                       label={{
-                        value: '0.2 PFZ Front',
+                        value: '0.2 Feed Line',
                         position: 'insideTopRight',
                         fill: colors.chl,
                         fontSize: 9.5,
-                        fontFamily: 'var(--font-mono)',
+                        fontFamily: 'var(--font-sans)',
                       }}
                     />
                     {activeDayLabel && <ReferenceLine yAxisId="chl" x={activeDayLabel} stroke={colors.cursorLine} strokeWidth={1.5} />}
@@ -493,10 +493,10 @@ export const CausalAnomalyChart: React.FC<CausalAnomalyChartProps> = ({
             <div>
               <div className="flex items-center justify-between text-[11px] text-[var(--orca-muted)] mb-1.5">
                 <span className="font-medium text-[var(--orca-ink)]">
-                  NASA Chlorophyll-a (mg/m³)
+                  Satellite Green Plankton (mg/m³)
                 </span>
                 <span className="font-mono-data">
-                  {validChlDays}/{chartRows.length} clear days · OB_CLOUD
+                  {validChlDays}/{chartRows.length} clear days
                 </span>
               </div>
               <div className="w-full h-[200px] cursor-crosshair">
@@ -514,14 +514,14 @@ export const CausalAnomalyChart: React.FC<CausalAnomalyChartProps> = ({
                     <CartesianGrid strokeDasharray="2 3" stroke={colors.grid} />
                     <XAxis
                       dataKey="dayLabel"
-                      tick={{ fontSize: 10, fill: colors.axis, fontFamily: 'var(--font-mono)' }}
+                      tick={{ fontSize: 10, fill: colors.axis, fontFamily: 'var(--font-sans)' }}
                       tickLine={{ stroke: colors.grid }}
                       axisLine={{ stroke: colors.grid }}
                       interval={6}
                     />
                     <YAxis
                       domain={[0, 'dataMax + 0.4']}
-                      tick={{ fontSize: 10, fill: colors.axis, fontFamily: 'var(--font-mono)' }}
+                      tick={{ fontSize: 10, fill: colors.axis, fontFamily: 'var(--font-sans)' }}
                       tickLine={false}
                       axisLine={{ stroke: colors.grid }}
                     />
@@ -534,24 +534,24 @@ export const CausalAnomalyChart: React.FC<CausalAnomalyChartProps> = ({
                           <OceanCrosshairHud
                             active={active}
                             label={row.dayLabel}
-                            subtitle="NASA L3m NetCDF · xarray"
+                            subtitle="NASA Satellite"
                             items={[
                               {
-                                label: 'Chlorophyll-a',
+                                label: 'Green Plankton',
                                 value:
                                   row.currentChl !== null && row.currentChl !== undefined
                                     ? `${row.currentChl.toFixed(3)} mg/m³`
-                                    : 'Cloud-masked (Null)',
+                                    : 'Cloudy (Blank)',
                                 color: colors.chl,
                               },
                               {
-                                label: 'Observed SST',
+                                label: 'Water Temp',
                                 value: `${row.currentSstC.toFixed(2)} °C`,
                                 color: colors.sstCurrent,
                               },
                             ]}
                             statusBadge={{
-                              text: row.isChlMasked ? 'CLOUD MASKED' : 'VALID L3M',
+                              text: row.isChlMasked ? 'CLOUDY' : 'CLEAR VIEW',
                               tone: row.isChlMasked ? 'warn' : 'ok',
                             }}
                             isDark={isDark}
@@ -577,9 +577,9 @@ export const CausalAnomalyChart: React.FC<CausalAnomalyChartProps> = ({
           ) : (
             <div>
               <div className="flex items-center justify-between text-[11px] text-[var(--orca-muted)] mb-1.5">
-                <span className="font-medium text-[var(--orca-ink)]">Daily Thermal Anomaly (Δ°C)</span>
+                <span className="font-medium text-[var(--orca-ink)]">Daily Temp Difference from Normal (°C)</span>
                 <span className="font-mono-data">
-                  {hasChlSeries ? 'Thermal departure' : 'No synthetic Chl-a'}
+                  {hasChlSeries ? 'Warmer vs Cooler' : 'No satellite plankton data'}
                 </span>
               </div>
               <div className="w-full h-[200px] cursor-crosshair">
@@ -597,13 +597,13 @@ export const CausalAnomalyChart: React.FC<CausalAnomalyChartProps> = ({
                     <CartesianGrid strokeDasharray="2 3" stroke={colors.grid} />
                     <XAxis
                       dataKey="dayLabel"
-                      tick={{ fontSize: 10, fill: colors.axis, fontFamily: 'var(--font-mono)' }}
+                      tick={{ fontSize: 10, fill: colors.axis, fontFamily: 'var(--font-sans)' }}
                       tickLine={{ stroke: colors.grid }}
                       axisLine={{ stroke: colors.grid }}
                       interval={6}
                     />
                     <YAxis
-                      tick={{ fontSize: 10, fill: colors.axis, fontFamily: 'var(--font-mono)' }}
+                      tick={{ fontSize: 10, fill: colors.axis, fontFamily: 'var(--font-sans)' }}
                       tickLine={false}
                       axisLine={{ stroke: colors.grid }}
                       unit="°"
@@ -621,12 +621,12 @@ export const CausalAnomalyChart: React.FC<CausalAnomalyChartProps> = ({
                             label={row.dayLabel}
                             items={[
                               {
-                                label: 'SST Shift',
+                                label: 'Temp vs Normal',
                                 value: `${row.sstAnomalyC >= 0 ? '+' : ''}${row.sstAnomalyC.toFixed(2)} °C`,
                                 color: row.sstAnomalyC >= 0 ? colors.sstCurrent : colors.cool,
                               },
                               {
-                                label: 'Observed SST',
+                                label: 'Water Temp',
                                 value: `${row.currentSstC.toFixed(2)} °C`,
                               },
                             ]}
@@ -673,7 +673,7 @@ export const CausalAnomalyChart: React.FC<CausalAnomalyChartProps> = ({
               <span>Offshore Stations ({eo.pfzZones.length})</span>
             </button>
             <span className="text-[11px] font-mono-data text-[var(--orca-muted)]">
-              Upwelling: {eo.causalSummary.upwellingIndex}
+              Cool Water Rising: {eo.causalSummary.upwellingIndex}
             </span>
           </div>
 
