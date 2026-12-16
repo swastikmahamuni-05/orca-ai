@@ -38,9 +38,9 @@ function makeStep(
 /**
  * Collaborative Multi-Agent Pipeline Orchestrator:
  * 1. Planner & Language Agent
- * 2. Parallel Domain Agents (Marine & Safety, Ocean EO & Causal, Geofence & A* Routing)
+ * 2. Parallel Domain Agents (INCOIS THREDDS OSF + Open-Meteo Safety, Honest EO Transect, IMBL/MPA A* Routing)
  * 3. Grounding & Safety Critic Agent
- * 4. Gemini Synthesizer Agent (gemini-2.5-flash via server proxy)
+ * 4. Gemini Synthesizer Agent (gemini-3.5-flash-lite via /api/synthesize)
  */
 export async function executeOrcaPipeline(params: {
   query: string;
@@ -63,11 +63,15 @@ export async function executeOrcaPipeline(params: {
 
   const t0 = performance.now();
   let steps: AgentTraceStep[] = [
-    makeStep('planner', 'Planner & Language Agent', 'running', 'Resolving intent, harbor memory, and visual directives…'),
+    makeStep(
+      'planner',
+      'Planner & Language Agent',
+      'running',
+      'Resolving intent, harbor memory, parameters, and canvas layout…',
+    ),
   ];
   callbacks.onTraceUpdate([...steps]);
 
-  // Step 1: Planner & Language Agent
   const planner = runPlannerAgent(query, selectedLanguage, sessionHarborId, scenario);
   const plannerMs = Math.max(12, Math.round(performance.now() - t0));
 
@@ -75,7 +79,6 @@ export async function executeOrcaPipeline(params: {
     makeStep('planner', 'Planner & Language Agent', 'done', planner.reasoningNote, plannerMs),
   ];
 
-  // Conceptual fast path: pure editorial prose, zero telemetry clutter, zero charts/artifacts
   if (planner.isConceptual) {
     steps.push(
       makeStep(
@@ -136,26 +139,25 @@ export async function executeOrcaPipeline(params: {
     };
   }
 
-  // Step 2: Parallel Domain Agents
   steps = [
     ...steps,
     makeStep(
       'marine',
-      'Weather & Safety Agent',
+      'INCOIS OSF & Weather Agent',
       'running',
-      `Fetching Open-Meteo marine & weather feeds for ${planner.harbor.name} (${vessel.shortName})…`,
+      `Querying INCOIS THREDDS (WW3/Currents/SST) + Open-Meteo 5d OSF for ${planner.harbor.name}…`,
     ),
     makeStep(
       'eo',
-      'Ocean EO & Causal Agent',
+      'Ocean EO & Shelf Transect Agent',
       'running',
-      `Ranking EOS-06 PFZ fronts & 30-day SST/Chl-a anomaly off ${planner.harbor.name}…`,
+      `Sampling INCOIS GeoServer SST/Chl-a & 30d Open-Meteo SST off ${planner.harbor.name}…`,
     ),
     makeStep(
       'georoute',
       'Geospatial & A* Routing Agent',
       'running',
-      'Computing Haversine IMBL/MPA buffers & 8-directional A* ocean corridor…',
+      'Computing Haversine IMBL/MPA buffers & 8-directional A* offshore corridor…',
     ),
   ];
   callbacks.onTraceUpdate([...steps]);
@@ -163,27 +165,46 @@ export async function executeOrcaPipeline(params: {
   const tDom = performance.now();
   const [marine, eo] = await Promise.all([
     fetchMarineForecast(planner.harbor, scenario),
-    Promise.resolve(analyzeOceanEO(planner.harbor, scenario)),
+    analyzeOceanEO(planner.harbor, scenario),
   ]);
   const safety = evaluateDeterministicSafety(marine, vessel, scenario);
   const geofence = evaluateGeofence(planner.harbor, eo.pfzZones, scenario);
-  const route = computeSafeAStarRoute(planner.harbor, eo.pfzZones[0], vessel, marine, scenario);
+  const targetSample = eo.pfzZones[1] ?? eo.pfzZones[0];
+  const route = computeSafeAStarRoute(planner.harbor, targetSample, vessel, marine, scenario);
   const domMs = Math.max(45, Math.round(performance.now() - tDom));
+
+  const eoSourcesTag =
+    eo.liveProvenance?.mode === 'live-verified'
+      ? `Verified (${eo.liveProvenance.upstreamSources.slice(0, 2).join(' + ')})`
+      : 'Upstream EO Unavailable';
+
+  const sourceLabel =
+    marine.source === 'incois-thredds+open-meteo'
+      ? 'INCOIS THREDDS OSF + Open-Meteo'
+      : marine.source === 'open-meteo-live'
+        ? 'Live Open-Meteo + GDACS/IMD'
+        : marine.source === 'scenario-override'
+          ? 'SIMULATED DEMO'
+          : 'Unavailable';
+
+  const midSample = eo.pfzZones[1] ?? eo.pfzZones[0];
+  const sstStr = midSample.sstC !== null ? `${midSample.sstC}°C` : 'N/A';
+  const chlStr = midSample.chlorophyllMgM3 !== null ? `${midSample.chlorophyllMgM3} mg/m³` : 'Masked/Null';
 
   steps = [
     steps[0],
     makeStep(
       'marine',
-      'Weather & Safety Agent',
+      'INCOIS OSF & Weather Agent',
       safety.verdict === 'UNSAFE' ? 'warning' : 'done',
-      `${marine.source === 'open-meteo-live' ? 'Live Open-Meteo' : 'Telemetry'}: Peak ${safety.peakWave24hM}m waves, ${safety.peakWind24hKmh} km/h wind → Verdict ${safety.verdict}`,
+      `${sourceLabel}: Peak ${safety.peakWave24hM}m waves, ${safety.peakWind24hKmh} km/h wind → Verdict ${safety.verdict}`,
       domMs,
     ),
     makeStep(
       'eo',
-      'Ocean EO & Causal Agent',
-      eo.opticalDegraded ? 'warning' : 'done',
-      `Top PFZ: ${eo.pfzZones[0].distanceKm} km ${eo.pfzZones[0].bearingCompass} (Chl-a ${eo.pfzZones[0].chlorophyllMgM3} mg/m³, Cloud ${eo.cloudCoverPct}%)`,
+      'Ocean EO & Shelf Transect Agent',
+      midSample.chlorophyllMgM3 === null ? 'warning' : 'done',
+      `${eoSourcesTag} · Shelf sample: SST ${sstStr}, Chl-a ${chlStr}, Cloud ${eo.cloudCoverPct ?? 'N/A'}%`,
       Math.round(domMs * 0.4),
     ),
     makeStep(
@@ -197,12 +218,11 @@ export async function executeOrcaPipeline(params: {
       'critic',
       'Grounding & Safety Critic',
       'running',
-      'Auditing cross-agent safety invariants, IMBL drift, and optical cloud degradation…',
+      'Auditing safety invariants, IMBL buffers, and upstream provenance…',
     ),
   ];
   callbacks.onTraceUpdate([...steps]);
 
-  // Step 3: Grounding & Safety Critic Agent
   const tCrit = performance.now();
   const critic = runSafetyCriticAgent(marine, safety, eo, geofence, route, scenario);
   const lockedSafety = {
@@ -219,20 +239,19 @@ export async function executeOrcaPipeline(params: {
       : 'done',
     critic.overrideReason ??
       (critic.imblCriticalFlagged
-        ? `Critical IMBL proximity (${geofence.nearestImblDistanceKm} km) flagged for immediate course alert.`
+        ? `Critical IMBL proximity (${geofence.nearestImblDistanceKm} km) flagged for course alert.`
         : critic.cloudFallbackFlagged
-          ? `Optical cloud occlusion (${eo.cloudCoverPct}%) flagged with microwave fallback.`
+          ? `Optical Chl-a pixel masked/unavailable — displaying verified SST & OSF models only.`
           : `All ${critic.auditChecks.length} grounding checks passed; verdict locked at ${critic.finalVerdict}.`),
     Math.max(8, Math.round(performance.now() - tCrit)),
   );
 
-  // Step 4: Gemini Synthesizer Agent
   steps.push(
     makeStep(
       'synthesizer',
       'Gemini Synthesizer',
       'running',
-      `Synthesizing grounded operational brief in ${planner.effectiveLanguage.toUpperCase()}…`,
+      `Synthesizing strictly grounded brief in ${planner.effectiveLanguage.toUpperCase()}…`,
     ),
   );
   callbacks.onTraceUpdate([...steps]);
@@ -257,7 +276,7 @@ export async function executeOrcaPipeline(params: {
       'synthesizer',
       'Gemini Synthesizer',
       'done',
-      'Grounded synthesis complete with deterministic safety verdict preserved.',
+      'Grounded synthesis complete with exact provenance & locked safety verdict.',
       Math.round(performance.now() - tSynth),
     );
   } catch (err) {
@@ -276,7 +295,11 @@ export async function executeOrcaPipeline(params: {
     id: `art_${Date.now()}`,
     title: planner.visualDirectives.artifactTitle,
     subtitle: planner.visualDirectives.artifactSubtitle,
+    availableTabs: planner.visualDirectives.availableTabs,
     preferredTab: planner.visualDirectives.preferredTab,
+    defaultOsfParam: planner.visualDirectives.defaultOsfParam,
+    defaultWmsOverlay: planner.visualDirectives.defaultWmsOverlay,
+    showRoute: planner.visualDirectives.showRoute ?? false,
     harbor: planner.harbor,
     vessel,
     scenario,
@@ -305,7 +328,7 @@ export async function executeOrcaPipeline(params: {
     route,
     critic,
     visualDirectives: planner.visualDirectives,
-    artifact,
+    artifact: planner.visualDirectives.needsArtifact ? artifact : undefined,
     trace: steps,
   };
 

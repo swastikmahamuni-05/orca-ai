@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as maplibregl from 'maplibre-gl';
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
-import { Box, Compass, Pause, Play, RotateCcw } from 'lucide-react';
+import { Box, ChevronDown, ChevronUp, Layers, Pause, Play, RotateCcw } from 'lucide-react';
 import { INDIAN_HARBORS } from '../../data/harbors';
 import { IMBL_SEGMENTS, MARINE_PROTECTED_AREAS } from '../../data/maritimeZones';
-import { ArtifactBundle, ThemeMode } from '../../data/types';
+import { ArtifactBundle, ThemeMode, WmsOverlayId } from '../../data/types';
+import { SamudraColorScaleBar } from '../charts/OceanChartPrimitives';
 
 maplibregl.setWorkerUrl(maplibreWorkerUrl);
 
@@ -14,6 +15,115 @@ interface OceanMapTabProps {
   active: boolean;
   onSelectHarbor?: (harborName: string) => void;
 }
+
+const WMS_OVERLAYS: Array<{
+  id: WmsOverlayId;
+  label: string;
+  provider?: 'incois' | 'gibs';
+  layers?: string;
+}> = [
+  { id: 'off', label: 'Off' },
+  {
+    id: 'incois_pfz',
+    label: 'Fishing Zones',
+    provider: 'incois',
+    layers: 'PFZ_Automation:pfzlines',
+  },
+  {
+    id: 'incois_chl',
+    label: 'Plankton (INCOIS)',
+    provider: 'incois',
+    layers: 'PFZ-TUNA-SST-CHL:chl',
+  },
+  {
+    id: 'incois_sst',
+    label: 'Water Temp',
+    provider: 'incois',
+    layers: 'PFZ-TUNA-SST-CHL:sst',
+  },
+  {
+    id: 'incois_bathymetry',
+    label: 'Sea Depth',
+    provider: 'incois',
+    layers: 'PFZ_Bathymetry:bathymetry',
+  },
+  {
+    id: 'incois_landing',
+    label: 'Landing Ports',
+    provider: 'incois',
+    layers: 'PFZ_LandingCentres:LandingCenters_29Apr2024',
+  },
+  {
+    id: 'gibs_sst',
+    label: 'Water Temp (NASA 1km)',
+    provider: 'gibs',
+    layers: 'GHRSST_L4_MUR_Sea_Surface_Temperature',
+  },
+  {
+    id: 'gibs_chl',
+    label: 'Plankton (NASA)',
+    provider: 'gibs',
+    layers: 'VIIRS_NOAA20_Chlorophyll_a',
+  },
+];
+
+const OVERLAY_LEGENDS: Partial<
+  Record<
+    WmsOverlayId,
+    { title: string; stops: Array<{ color: string; label: string }> }
+  >
+> = {
+  incois_chl: {
+    title: 'INCOIS Chlorophyll-a (mg/m³)',
+    stops: [
+      { color: '#1D4ED8', label: '0.05' },
+      { color: '#0891B2', label: '0.2' },
+      { color: '#059669', label: '0.5' },
+      { color: '#CA8A04', label: '1.5' },
+      { color: '#DC2626', label: '5.0+' },
+    ],
+  },
+  incois_sst: {
+    title: 'INCOIS Sea Surface Temp (°C)',
+    stops: [
+      { color: '#1E40AF', label: '24°C' },
+      { color: '#0284C7', label: '26°C' },
+      { color: '#10B981', label: '28°C' },
+      { color: '#F59E0B', label: '30°C' },
+      { color: '#DC2626', label: '32°C+' },
+    ],
+  },
+  incois_bathymetry: {
+    title: 'INCOIS Shelf Bathymetry Depth (m)',
+    stops: [
+      { color: '#7DD3FC', label: '0–20m' },
+      { color: '#0284C7', label: '50m' },
+      { color: '#1D4ED8', label: '200m' },
+      { color: '#1E3A8A', label: '1000m' },
+      { color: '#0F172A', label: '2000m+' },
+    ],
+  },
+  gibs_sst: {
+    title: 'NASA MUR 1km Sea Surface Temp (°C)',
+    stops: [
+      { color: '#1E40AF', label: '24°C' },
+      { color: '#0284C7', label: '26°C' },
+      { color: '#10B981', label: '28°C' },
+      { color: '#F59E0B', label: '30°C' },
+      { color: '#DC2626', label: '32°C+' },
+    ],
+  },
+  gibs_chl: {
+    title: 'NASA VIIRS Ocean Color Chl-a (mg/m³)',
+    stops: [
+      { color: '#1E3A8A', label: '0.03' },
+      { color: '#0284C7', label: '0.15' },
+      { color: '#10B981', label: '0.5' },
+      { color: '#EAB308', label: '2.0' },
+      { color: '#EF4444', label: '10+' },
+    ],
+  },
+};
 
 const LIGHT_STYLE = 'https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json';
 const DARK_STYLE = 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json';
@@ -71,6 +181,8 @@ function buildPfzGeoJson(artifact: ArtifactBundle) {
         id: z.id,
         rank: z.rank,
         name: z.name,
+        isOfficial: z.isOfficialPfzAdvisory ? 1 : 0,
+        advisoryNote: z.advisoryStatusNote ?? '',
         sstC: z.sstC,
         chl: z.chlorophyllMgM3,
         distKm: z.distanceKm,
@@ -79,8 +191,27 @@ function buildPfzGeoJson(artifact: ArtifactBundle) {
         species: z.targetSpecies.join(', '),
         confidence: z.confidencePct,
         hazardOverlap: z.hazardOverlap ? 1 : 0,
+        sensorSource: z.sensorSource,
       },
       geometry: { type: 'Point' as const, coordinates: [z.lon, z.lat] },
+    })),
+  };
+}
+
+function buildCyclonesGeoJson(artifact: ArtifactBundle) {
+  const storms = artifact.marine.activeCyclones ?? [];
+  return {
+    type: 'FeatureCollection' as const,
+    features: storms.map((c) => ({
+      type: 'Feature' as const,
+      properties: {
+        id: c.id,
+        name: c.name,
+        alertLevel: c.alertLevel,
+        distanceKm: c.distanceKm,
+        description: c.description,
+      },
+      geometry: { type: 'Point' as const, coordinates: [c.lon, c.lat] },
     })),
   };
 }
@@ -121,17 +252,80 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
   const [is3dTilt, setIs3dTilt] = useState(false);
   const [isReplaying, setIsReplaying] = useState(false);
   const [replayProgress, setReplayProgress] = useState(0);
+  const [layersOpen, setLayersOpen] = useState(false);
+  const [wmsOverlay, setWmsOverlay] = useState<WmsOverlayId>(
+    artifact.defaultWmsOverlay ?? 'incois_pfz',
+  );
+  const wmsOverlayRef = useRef<WmsOverlayId>(wmsOverlay);
 
   artifactRef.current = artifact;
   themeRef.current = theme;
+  wmsOverlayRef.current = wmsOverlay;
+
+  const findOceanBeforeLayerId = (map: maplibregl.Map): string | undefined => {
+    const layers = map.getStyle()?.layers ?? [];
+    const waterIdx = layers.findIndex((l) => l.id === 'water_shadow' || l.id === 'water');
+    const searchFrom = waterIdx >= 0 ? layers.slice(waterIdx + 1) : layers;
+    const target = searchFrom.find(
+      (l) =>
+        l.type === 'symbol' ||
+        l.id.startsWith('aeroway') ||
+        l.id.startsWith('tunnel_') ||
+        l.id.startsWith('road_') ||
+        l.id.startsWith('building') ||
+        l.id.startsWith('waterway_label') ||
+        l.id.startsWith('place_'),
+    );
+    if (target) return target.id;
+    return map.getLayer('orca-mpa-fill') ? 'orca-mpa-fill' : undefined;
+  };
+
+  const syncWmsRasterOverlay = (map: maplibregl.Map, overlayId: WmsOverlayId) => {
+    if (map.getLayer('orca-wms-layer')) {
+      map.removeLayer('orca-wms-layer');
+    }
+    if (map.getSource('orca-wms-source')) {
+      map.removeSource('orca-wms-source');
+    }
+
+    const cfg = WMS_OVERLAYS.find((o) => o.id === overlayId);
+    if (!cfg || cfg.id === 'off' || !cfg.provider || !cfg.layers) return;
+
+    const tileUrl = `${window.location.origin}/api/eo/wms?provider=${encodeURIComponent(
+      cfg.provider,
+    )}&layers=${encodeURIComponent(cfg.layers)}&width=512&bbox={bbox-epsg-3857}`;
+
+    map.addSource('orca-wms-source', {
+      type: 'raster',
+      tiles: [tileUrl],
+      tileSize: 512,
+      minzoom: 3,
+      maxzoom: 10,
+    });
+
+    const beforeLayerId = findOceanBeforeLayerId(map);
+    map.addLayer(
+      {
+        id: 'orca-wms-layer',
+        type: 'raster',
+        source: 'orca-wms-source',
+        paint: {
+          'raster-opacity': overlayId === 'incois_pfz' || overlayId === 'incois_landing' ? 0.9 : 0.62,
+          'raster-resampling': 'linear',
+          'raster-fade-duration': 140,
+        },
+      },
+      beforeLayerId,
+    );
+  };
 
   const syncDataLayers = (map: maplibregl.Map) => {
     const art = artifactRef.current;
     const isDark = themeRef.current === 'dark';
 
-    const coral = isDark ? '#F08A6C' : '#E87A5D';
-    const cerulean = isDark ? '#38BDF8' : '#1982C4';
-    const emerald = isDark ? '#34D399' : '#0F8B6D';
+    const coral = isDark ? '#F08A6C' : '#D95D39';
+    const cerulean = isDark ? '#38BDF8' : '#0273B6';
+    const emerald = isDark ? '#34D399' : '#0B7A5F';
     const amber = isDark ? '#FBBF24' : '#D97706';
 
     const ensureSource = (id: string, data: Parameters<maplibregl.GeoJSONSource['setData']>[0]) => {
@@ -148,6 +342,7 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
     ensureSource('orca-route', buildRouteGeoJson(art));
     ensureSource('orca-harbors', buildHarborsGeoJson(art.harbor.id));
     ensureSource('orca-pfz', buildPfzGeoJson(art));
+    ensureSource('orca-cyclones', buildCyclonesGeoJson(art));
     ensureSource(
       'orca-vessel',
       buildVesselPointGeoJson(art.route.waypoints[0] ?? [art.harbor.lon, art.harbor.lat]),
@@ -188,6 +383,8 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
       });
     }
 
+    const showRoute = Boolean(art.showRoute);
+
     if (!map.getLayer('orca-route-line')) {
       map.addLayer({
         id: 'orca-route-line',
@@ -196,6 +393,7 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
         layout: {
           'line-cap': 'round',
           'line-join': 'round',
+          visibility: showRoute ? 'visible' : 'none',
         },
         paint: {
           'line-color': art.route.routeBlockedByHazard ? '#EF4444' : cerulean,
@@ -204,6 +402,7 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
         },
       });
     } else {
+      map.setLayoutProperty('orca-route-line', 'visibility', showRoute ? 'visible' : 'none');
       map.setPaintProperty(
         'orca-route-line',
         'line-color',
@@ -226,6 +425,21 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
       });
     }
 
+    if (!map.getLayer('orca-cyclones-circle')) {
+      map.addLayer({
+        id: 'orca-cyclones-circle',
+        type: 'circle',
+        source: 'orca-cyclones',
+        paint: {
+          'circle-radius': 12,
+          'circle-color': '#DC2626',
+          'circle-stroke-width': 3,
+          'circle-stroke-color': '#FEF2F2',
+          'circle-opacity': 0.9,
+        },
+      });
+    }
+
     if (!map.getLayer('orca-harbors-circle')) {
       map.addLayer({
         id: 'orca-harbors-circle',
@@ -233,7 +447,7 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
         source: 'orca-harbors',
         paint: {
           'circle-radius': ['case', ['==', ['get', 'active'], 1], 8.5, 5.5],
-          'circle-color': ['case', ['==', ['get', 'active'], 1], cerulean, '#162A4C'],
+          'circle-color': ['case', ['==', ['get', 'active'], 1], cerulean, '#0F223E'],
           'circle-stroke-width': 2,
           'circle-stroke-color': '#ffffff',
         },
@@ -245,6 +459,9 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
         id: 'orca-vessel-dot',
         type: 'circle',
         source: 'orca-vessel',
+        layout: {
+          visibility: showRoute ? 'visible' : 'none',
+        },
         paint: {
           'circle-radius': 7,
           'circle-color': coral,
@@ -252,18 +469,24 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
           'circle-stroke-color': '#ffffff',
         },
       });
+    } else {
+      map.setLayoutProperty('orca-vessel-dot', 'visibility', showRoute ? 'visible' : 'none');
     }
+
+    syncWmsRasterOverlay(map, wmsOverlayRef.current);
   };
 
   const fitToActiveArtifact = (map: maplibregl.Map, art: ArtifactBundle) => {
     const bounds = new maplibregl.LngLatBounds();
     bounds.extend([art.harbor.lon, art.harbor.lat]);
     art.eo.pfzZones.forEach((z) => bounds.extend([z.lon, z.lat]));
-    art.route.waypoints.forEach((pt) => bounds.extend(pt));
+    if (art.showRoute) {
+      art.route.waypoints.forEach((pt) => bounds.extend(pt));
+    }
     if (art.geofence.driftPoint) {
       bounds.extend([art.geofence.driftPoint.lon, art.geofence.driftPoint.lat]);
     }
-    map.fitBounds(bounds, { padding: 72, maxZoom: 10.2, duration: 750 });
+    map.fitBounds(bounds, { padding: 72, maxZoom: 10.2, duration: 600 });
   };
 
   // Initialize ONE persistent MapLibre instance
@@ -289,8 +512,37 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
       fitToActiveArtifact(map, artifactRef.current);
     });
 
-    // Clickable PFZ popup
+    // Clickable EO Shelf Sample / PFZ popup
     map.on('click', 'orca-pfz-circle', (e: maplibregl.MapLayerMouseEvent) => {
+      const f = e.features?.[0];
+      if (!f || !f.properties || f.geometry.type !== 'Point') return;
+      const coords = f.geometry.coordinates as [number, number];
+      const p = f.properties;
+      const sstText =
+        p.sstC !== null && p.sstC !== undefined && p.sstC !== 'null'
+          ? `${Number(p.sstC).toFixed(1)}°C`
+          : 'Unavailable';
+      const chlText =
+        p.chl !== null && p.chl !== undefined && p.chl !== 'null'
+          ? `${Number(p.chl).toFixed(2)} mg/m³`
+          : 'Masked / Null';
+      const title = p.isOfficial === 1 ? `INCOIS PFZ #${p.rank}: ${p.name}` : `Shelf EO Sample #${p.rank}: ${p.name}`;
+      new maplibregl.Popup({ offset: 14 })
+        .setLngLat(coords)
+        .setHTML(
+          `<div style="font-size:12px;line-height:1.45;min-width:215px">
+            <div style="font-weight:600;margin-bottom:4px">${title}</div>
+            <div>SST: <strong>${sstText}</strong> · Chl-a: <strong>${chlText}</strong></div>
+            <div>Range: <strong>${p.distKm} km (${p.distNm} NM)</strong> ${p.bearing}</div>
+            <div>Source: ${p.sensorSource}</div>
+            ${p.advisoryNote ? `<div style="opacity:0.75;margin-top:3px">${p.advisoryNote}</div>` : ''}
+          </div>`,
+        )
+        .addTo(map);
+    });
+
+    // Clickable Cyclone popup
+    map.on('click', 'orca-cyclones-circle', (e: maplibregl.MapLayerMouseEvent) => {
       const f = e.features?.[0];
       if (!f || !f.properties || f.geometry.type !== 'Point') return;
       const coords = f.geometry.coordinates as [number, number];
@@ -298,12 +550,10 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
       new maplibregl.Popup({ offset: 14 })
         .setLngLat(coords)
         .setHTML(
-          `<div style="font-size:12px;line-height:1.45;min-width:190px">
-            <div style="font-weight:600;margin-bottom:4px">PFZ #${p.rank}: ${p.name}</div>
-            <div>SST: <strong>${p.sstC}°C</strong> · Chl-a: <strong>${p.chl} mg/m³</strong></div>
-            <div>Range: <strong>${p.distKm} km (${p.distNm} NM)</strong> ${p.bearing}</div>
-            <div>Species: ${p.species}</div>
-            <div style="opacity:0.75;margin-top:3px">EO Confidence: ${p.confidence}%</div>
+          `<div style="font-size:12px;line-height:1.45;max-width:220px">
+            <div style="font-weight:600;color:#DC2626">${p.alertLevel} Cyclone: ${p.name}</div>
+            <div style="margin-top:3px">${p.distanceKm} km from harbor</div>
+            <div style="opacity:0.8;margin-top:2px">${p.description}</div>
           </div>`,
         )
         .addTo(map);
@@ -345,14 +595,16 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
         .addTo(map);
     });
 
-    ['orca-pfz-circle', 'orca-harbors-circle', 'orca-mpa-fill'].forEach((layer) => {
-      map.on('mouseenter', layer, () => {
-        map.getCanvas().style.cursor = 'pointer';
-      });
-      map.on('mouseleave', layer, () => {
-        map.getCanvas().style.cursor = '';
-      });
-    });
+    ['orca-pfz-circle', 'orca-harbors-circle', 'orca-mpa-fill', 'orca-cyclones-circle'].forEach(
+      (layer) => {
+        map.on('mouseenter', layer, () => {
+          map.getCanvas().style.cursor = 'pointer';
+        });
+        map.on('mouseleave', layer, () => {
+          map.getCanvas().style.cursor = '';
+        });
+      },
+    );
 
     mapRef.current = map;
 
@@ -380,8 +632,12 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
     }
   }, [theme]);
 
-  // Update GeoJSON data whenever active artifact changes
+  // Update GeoJSON data & default WMS overlay whenever active artifact changes
   useEffect(() => {
+    const nextOverlay = artifact.defaultWmsOverlay ?? 'incois_pfz';
+    setWmsOverlay(nextOverlay);
+    wmsOverlayRef.current = nextOverlay;
+
     const map = mapRef.current;
     if (!map) return;
     setIsReplaying(false);
@@ -393,6 +649,13 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
       fitToActiveArtifact(map, artifact);
     }
   }, [artifact]);
+
+  // Update live WMS raster overlay when toggled
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !map.isStyleLoaded()) return;
+    syncWmsRasterOverlay(map, wmsOverlay);
+  }, [wmsOverlay]);
 
   // Ensure crisp resize when switching back to Map tab
   useEffect(() => {
@@ -477,51 +740,109 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
     if (mapRef.current) fitToActiveArtifact(mapRef.current, artifact);
   };
 
+  const activeLegend = OVERLAY_LEGENDS[wmsOverlay];
+  const activeOverlayLabel =
+    WMS_OVERLAYS.find((o) => o.id === wmsOverlay)?.label ?? 'Off';
+
+  const showRoute = Boolean(artifact.showRoute);
+
   return (
     <div className="relative w-full h-full">
       <div ref={containerRef} className="w-full h-full" />
 
-      {/* Clean Legend HUD (Top-Left, solid translucent over WebGL) */}
-      <div className="orca-webgl-hud absolute top-3 left-3 rounded-xl px-3 py-2 text-[11px] text-[var(--orca-ink)] space-y-1 pointer-events-auto">
-        <div className="font-semibold flex items-center gap-1.5">
-          <Compass className="w-3.5 h-3.5 text-[var(--orca-cerulean)]" />
-          <span>{artifact.harbor.name} · A* Corridor</span>
+      {/* Minimalist Top-Left Interactive Layer Control */}
+      <div className="absolute top-3 left-3 z-10 max-w-[calc(100%-64px)] space-y-2 pointer-events-auto">
+        <div className="orca-webgl-hud rounded-xl px-3 py-2 text-[11px] text-[var(--orca-ink)] flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setLayersOpen((o) => !o)}
+            className="inline-flex items-center gap-1.5 font-medium cursor-pointer hover:text-[var(--orca-cerulean)] transition-colors whitespace-nowrap"
+          >
+            <Layers className="w-3.5 h-3.5 text-[var(--orca-cerulean)]" />
+            <span>Overlay: {activeOverlayLabel}</span>
+            {layersOpen ? (
+              <ChevronUp className="w-3 h-3 text-[var(--orca-muted)]" />
+            ) : (
+              <ChevronDown className="w-3 h-3 text-[var(--orca-muted)]" />
+            )}
+          </button>
+
+          <span aria-hidden="true" className="text-[var(--orca-muted)] hidden sm:inline">·</span>
+
+          <div className="hidden sm:flex items-center gap-2.5 text-[10.5px] text-[var(--orca-muted)]">
+            {showRoute && (
+              <span className="inline-flex items-center gap-1">
+                <span className="w-2.5 border-t-2 border-[#0273B6] dark:border-[#38BDF8]" />
+                Safe Route
+              </span>
+            )}
+            <span className="inline-flex items-center gap-1">
+              <span className="w-2.5 border-t-2 border-dashed border-[#D95D39]" />
+              Sea Border
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <span className="w-2 h-2 rounded-sm bg-amber-500/60" />
+              Protected Area
+            </span>
+          </div>
         </div>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] text-[var(--orca-muted)]">
-          <span className="inline-flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-[#0F8B6D] dark:bg-[#34D399]" />
-            PFZ
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="w-3 border-t-2 border-dashed border-[#E87A5D]" />
-            IMBL
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="w-2 h-2 rounded-sm bg-amber-500/60" />
-            MPA
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="w-3 border-t-2 border-[#1982C4] dark:border-[#38BDF8]" />
-            A* Route
-          </span>
-        </div>
+
+        {layersOpen && (
+          <div className="orca-webgl-hud rounded-xl p-2.5 text-[11px] space-y-2 max-w-[360px]">
+            <div className="flex flex-wrap gap-1">
+              {WMS_OVERLAYS.map((ov) => {
+                const activeOv = wmsOverlay === ov.id;
+                return (
+                  <button
+                    key={ov.id}
+                    type="button"
+                    onClick={() => {
+                      setWmsOverlay(ov.id);
+                      setLayersOpen(false);
+                    }}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer whitespace-nowrap ${
+                      activeOv
+                        ? 'bg-[var(--orca-cerulean)] text-white'
+                        : 'text-[var(--orca-muted)] hover:text-[var(--orca-ink)] hover:bg-[var(--orca-cerulean-soft)]'
+                    }`}
+                  >
+                    {ov.label}
+                  </button>
+                );
+              })}
+            </div>
+            {activeLegend && (
+              <div className="pt-1.5 border-t border-[var(--orca-glass-border)]">
+                <SamudraColorScaleBar title={activeLegend.title} stops={activeLegend.stops} />
+              </div>
+            )}
+          </div>
+        )}
+
+        {!layersOpen && activeLegend && (
+          <div className="orca-webgl-hud rounded-xl px-3 py-1.5 max-w-[260px]">
+            <SamudraColorScaleBar title={activeLegend.title} stops={activeLegend.stops} />
+          </div>
+        )}
       </div>
 
       {/* Bottom Interactive Control Dock */}
-      <div className="orca-webgl-hud absolute bottom-4 left-1/2 -translate-x-1/2 rounded-2xl px-3.5 py-2 flex items-center gap-2.5 max-w-[94%] z-10">
-        <button
-          type="button"
-          onClick={handleReplayToggle}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-[var(--orca-cerulean)] text-white hover:brightness-110 transition cursor-pointer whitespace-nowrap"
-        >
-          {isReplaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-          <span>{isReplaying ? 'Pause' : 'Replay Route'}</span>
-        </button>
+      <div className="orca-webgl-hud absolute bottom-4 left-1/2 -translate-x-1/2 rounded-xl px-3 py-1.5 flex items-center gap-2 max-w-[94%] z-10">
+        {showRoute && (
+          <button
+            type="button"
+            onClick={handleReplayToggle}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--orca-cerulean)] text-white hover:brightness-110 transition cursor-pointer whitespace-nowrap"
+          >
+            {isReplaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+            <span>{isReplaying ? 'Pause' : 'Replay'}</span>
+          </button>
+        )}
 
         <button
           type="button"
           onClick={handleToggleTilt}
-          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer whitespace-nowrap ${
+          className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer whitespace-nowrap ${
             is3dTilt
               ? 'bg-[var(--orca-ink)] text-[var(--orca-canvas)]'
               : 'text-[var(--orca-ink)] hover:bg-[var(--orca-cerulean-soft)]'
@@ -534,18 +855,22 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
         <button
           type="button"
           onClick={handleRecenter}
-          title="Recenter map to route"
-          className="p-1.5 rounded-xl text-[var(--orca-muted)] hover:text-[var(--orca-ink)] hover:bg-[var(--orca-cerulean-soft)] transition cursor-pointer"
+          title="Recenter map"
+          className="p-1.5 rounded-lg text-[var(--orca-muted)] hover:text-[var(--orca-ink)] hover:bg-[var(--orca-cerulean-soft)] transition cursor-pointer"
         >
           <RotateCcw className="w-3.5 h-3.5" />
         </button>
 
         <div className="hidden sm:flex items-center gap-2 pl-2 border-l border-[var(--orca-glass-border)] text-[11px] font-mono-data text-[var(--orca-muted)] whitespace-nowrap">
-          <span>{artifact.route.distanceKm} km</span>
-          <span>·</span>
-          <span>{artifact.route.etaHours}h ETA</span>
-          <span>·</span>
-          <span>IMBL {artifact.geofence.nearestImblDistanceKm} km</span>
+          {showRoute && (
+            <>
+              <span>{artifact.route.distanceKm} km</span>
+              <span>·</span>
+              <span>{artifact.route.etaHours}h</span>
+              <span>·</span>
+            </>
+          )}
+          <span>Border {artifact.geofence.nearestImblDistanceKm} km</span>
         </div>
       </div>
     </div>

@@ -23,10 +23,29 @@ export type DemoScenarioId =
 
 export type SafetyVerdict = 'SAFE' | 'CAUTION' | 'UNSAFE';
 
-export type ArtifactTabId = 'map' | 'sea3d' | 'water3d';
+export type ArtifactTabId =
+  | 'osf_graphs'
+  | 'map'
+  | 'sea3d'
+  | 'water3d'
+  | 'route_profile'
+  | 'sst_anomaly';
+
+export type OsfParameterId = 'waves' | 'wind' | 'currents' | 'sst' | 'tides';
+
+export type WmsOverlayId =
+  | 'off'
+  | 'incois_pfz'
+  | 'incois_chl'
+  | 'incois_sst'
+  | 'incois_bathymetry'
+  | 'incois_landing'
+  | 'gibs_sst'
+  | 'gibs_chl';
 
 export type QueryIntent =
   | 'conceptual'
+  | 'fishery_info'
   | 'safety_tomorrow'
   | 'pfz_advisory'
   | 'tides_weather'
@@ -99,6 +118,7 @@ export interface LanguageConfig {
 export interface HourlyMarinePoint {
   timeIso: string;
   hourLabel: string;
+  dayHourLabel: string;
   waveHeightM: number;
   wavePeriodS: number;
   waveDirectionDeg: number;
@@ -106,20 +126,74 @@ export interface HourlyMarinePoint {
   windSpeedKmh: number;
   windGustKmh: number;
   windDirectionDeg: number;
+  currentSpeedMs: number | null;
+  currentDirectionDeg: number | null;
+  sstC: number | null;
+  cloudCoverPct: number | null;
   tideHeightM: number;
   weatherCode: number;
   precipitationProb: number;
   thunderstormRisk: boolean;
+  waveSource?: 'incois-ww3' | 'open-meteo' | 'demo-override' | 'unavailable';
+}
+
+export interface IncoisOsfTimelinePoint {
+  timeUtcIso: string;
+  waveHeightM: number | null;
+  swellHeightM: number | null;
+  swellPeriodS: number | null;
+  wavePeriodS: number | null;
+  waveDirectionDeg: number | null;
+  windSpeedKmh: number | null;
+  windDirectionDeg: number | null;
+  currentSpeedMs: number | null;
+  currentDirectionDeg: number | null;
+  sstC: number | null;
+}
+
+export interface IncoisOsfBundle {
+  harborId: string;
+  fetchedAtIso: string;
+  datasets: {
+    ww3Dataset: string | null;
+    currentsDataset: string | null;
+    sstDataset: string | null;
+    windsDataset: string | null;
+  };
+  gridCoordinates: {
+    ww3: [number, number] | null;
+    currents: [number, number] | null;
+    sst: [number, number] | null;
+  };
+  coverage: {
+    hasWaveForecast: boolean;
+    hasCurrentForecast: boolean;
+    hasSstForecast: boolean;
+  };
+  timeline: IncoisOsfTimelinePoint[];
+}
+
+export interface CycloneFeature {
+  id: string;
+  name: string;
+  alertLevel: string;
+  lat: number;
+  lon: number;
+  distanceKm: number;
+  description: string;
 }
 
 export interface MarineForecastResult {
   harborId: string;
   harborName: string;
-  source: 'open-meteo-live' | 'climatology-fallback' | 'scenario-override';
+  source: 'incois-thredds+open-meteo' | 'open-meteo-live' | 'unavailable' | 'scenario-override';
   fetchedAtIso: string;
   timezone: string;
   current: HourlyMarinePoint;
   hourly24h: HourlyMarinePoint[];
+  hourly120h: HourlyMarinePoint[];
+  incoisOsf: IncoisOsfBundle | null;
+  tideSourceNote: string;
   tomorrowMorningWindow: {
     label: string;
     maxWaveM: number;
@@ -132,6 +206,8 @@ export interface MarineForecastResult {
   nextLowTide: { time: string; heightM: number };
   lightningAlert: boolean;
   cycloneAdvisory: string | null;
+  activeCyclones?: CycloneFeature[];
+  imdBulletinTitle?: string;
 }
 
 export interface SafetyAssessment {
@@ -153,20 +229,24 @@ export interface PFZZone {
   id: string;
   rank: 1 | 2 | 3;
   name: string;
+  isOfficialPfzAdvisory?: boolean;
+  advisoryStatusNote?: string;
   lat: number;
   lon: number;
   distanceKm: number;
   distanceNm: number;
   bearingDeg: number;
   bearingCompass: string;
-  sstC: number;
-  sstGradientCPer10Km: number;
-  chlorophyllMgM3: number;
+  sstC: number | null;
+  sstGradientCPer10Km: number | null;
+  chlorophyllMgM3: number | null;
+  currentSpeedMs?: number | null;
+  currentDirDeg?: number | null;
   depthM: number;
   confidencePct: number;
   targetSpecies: string[];
   sensorSource: string;
-  cloudCoverPct: number;
+  cloudCoverPct: number | null;
   hazardOverlap: boolean;
   hazardNote: string | null;
 }
@@ -177,26 +257,47 @@ export interface CausalAnomalyPoint {
   currentSstC: number;
   baselineSstC: number;
   sstAnomalyC: number;
-  currentChl: number;
-  baselineChl: number;
-  chlAnomalyPct: number;
+  currentChl: number | null;
+  baselineChl: number | null;
+  chlAnomalyPct: number | null;
+}
+
+export interface EoLiveProvenance {
+  mode: 'live-verified' | 'unavailable';
+  upstreamSources: string[];
+  incoisSstSampleC: number | null;
+  incoisChlSampleMgM3: number | null;
+  incoisThreddsSstC: number | null;
+  incoisThreddsCurrentMs: number | null;
+  openMeteoSstC: number | null;
+  openMeteoCurrentMs: number | null;
+  mosdacOnline: boolean;
+  missingOfficialFeeds?: string[];
 }
 
 export interface EoOceanResult {
   harborId: string;
   satellitePassIso: string;
-  cloudCoverPct: number;
+  cloudCoverPct: number | null;
   opticalDegraded: boolean;
+  officialPfzStatus?: {
+    wfsAvailable: boolean;
+    wmsOverlayAvailable: boolean;
+    reason: string;
+  };
   sensorFallbackNote: string | null;
   pfzZones: PFZZone[];
   causalSeries30d: CausalAnomalyPoint[];
   causalSummary: {
-    meanSstAnomalyC: number;
-    meanChlChangePct: number;
-    upwellingIndex: 'Suppressed' | 'Normal' | 'Enhanced';
+    meanSstAnomalyC: number | null;
+    meanChlChangePct: number | null;
+    chlSeriesAvailable?: boolean;
+    chlAvailabilityNote?: string;
+    upwellingIndex: 'Suppressed' | 'Normal' | 'Enhanced' | 'Unknown';
     primaryDriver: string;
     ecologicalMechanism: string;
   };
+  liveProvenance?: EoLiveProvenance;
 }
 
 export interface ImblSegment {
@@ -263,10 +364,14 @@ export interface AStarRouteResult {
 
 export interface VisualDirectives {
   needsInlineChart: boolean;
-  chartType: 'none' | 'sea_state' | 'causal_anomaly';
+  chartType: 'none' | 'samudra_osf' | 'causal_sst' | 'route_exposure';
+  defaultOsfParam: OsfParameterId;
   needsArtifact: boolean;
   autoOpenArtifact: boolean;
+  availableTabs: ArtifactTabId[];
   preferredTab: ArtifactTabId;
+  defaultWmsOverlay?: WmsOverlayId;
+  showRoute?: boolean;
   artifactTitle: string;
   artifactSubtitle: string;
 }
@@ -309,7 +414,11 @@ export interface ArtifactBundle {
   id: string;
   title: string;
   subtitle: string;
+  availableTabs: ArtifactTabId[];
   preferredTab: ArtifactTabId;
+  defaultOsfParam: OsfParameterId;
+  defaultWmsOverlay?: WmsOverlayId;
+  showRoute?: boolean;
   harbor: Harbor;
   vessel: VesselClass;
   scenario: DemoScenarioId;

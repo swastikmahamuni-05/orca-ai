@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import { ChevronDown, ChevronUp, HelpCircle } from 'lucide-react';
 import { ArtifactBundle, ThemeMode } from '../../data/types';
 
 interface WaterColumn3DTabProps {
@@ -34,20 +34,24 @@ export const WaterColumn3DTab: React.FC<WaterColumn3DTabProps> = ({
 }) => {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const [dockCollapsed, setDockCollapsed] = useState(false);
+  const [showHelp, setShowHelp] = useState(false);
 
   const primaryPfz = artifact.eo.pfzZones[0];
+  const safeSstC = primaryPfz?.sstC ?? artifact.marine.current.sstC ?? artifact.harbor.baselineSstC;
+  const safeChl = primaryPfz?.chlorophyllMgM3 ?? 0.35;
+
   const stateRef = useRef({
-    sstC: primaryPfz.sstC,
-    chl: primaryPfz.chlorophyllMgM3,
-    sstAnomalyC: artifact.eo.causalSummary.meanSstAnomalyC,
+    sstC: safeSstC,
+    chl: safeChl,
+    sstAnomalyC: artifact.eo.causalSummary.meanSstAnomalyC ?? 0,
     shelfDepthM: artifact.harbor.shelfDepthM,
     theme,
     active,
   });
 
-  stateRef.current.sstC = primaryPfz.sstC;
-  stateRef.current.chl = primaryPfz.chlorophyllMgM3;
-  stateRef.current.sstAnomalyC = artifact.eo.causalSummary.meanSstAnomalyC;
+  stateRef.current.sstC = safeSstC;
+  stateRef.current.chl = safeChl;
+  stateRef.current.sstAnomalyC = artifact.eo.causalSummary.meanSstAnomalyC ?? 0;
   stateRef.current.shelfDepthM = artifact.harbor.shelfDepthM;
   stateRef.current.theme = theme;
   stateRef.current.active = active;
@@ -363,31 +367,66 @@ export const WaterColumn3DTab: React.FC<WaterColumn3DTabProps> = ({
     h.keyLight.intensity = dark ? 1.7 : 2.1;
     h.hemiLight.color.setHex(dark ? 0x38bdf8 : 0xdff2fc);
 
-    const warmRatio = Math.min(1, Math.max(0, (primaryPfz.sstC - 27) / 3.2));
+    const warmRatio = Math.min(1, Math.max(0, (safeSstC - 27) / 3.2));
     h.sstLayerMat.color.setHex(warmRatio > 0.5 ? 0xe87a5d : 0x38bdf8);
-    h.chlLayerMat.opacity = Math.min(0.52, Math.max(0.18, primaryPfz.chlorophyllMgM3 * 0.24));
-  }, [theme, primaryPfz.sstC, primaryPfz.chlorophyllMgM3]);
+    h.chlLayerMat.opacity =
+      primaryPfz?.chlorophyllMgM3 !== null && primaryPfz?.chlorophyllMgM3 !== undefined
+        ? Math.min(0.52, Math.max(0.18, safeChl * 0.24))
+        : 0.14;
+  }, [theme, safeSstC, safeChl, primaryPfz?.chlorophyllMgM3]);
+
+  const sstLabel =
+    primaryPfz?.sstC !== null && primaryPfz?.sstC !== undefined
+      ? `${primaryPfz.sstC.toFixed(1)}°C`
+      : artifact.marine.current.sstC !== null
+        ? `${artifact.marine.current.sstC.toFixed(1)}°C`
+        : 'N/A';
+
+  const chlLabel =
+    primaryPfz?.chlorophyllMgM3 !== null && primaryPfz?.chlorophyllMgM3 !== undefined
+      ? `${primaryPfz.chlorophyllMgM3.toFixed(2)} mg/m³`
+      : 'Unavailable (Cloudy)';
+
+  const anomLabel =
+    artifact.eo.causalSummary.meanSstAnomalyC !== null
+      ? `${artifact.eo.causalSummary.meanSstAnomalyC >= 0 ? '+' : ''}${artifact.eo.causalSummary.meanSstAnomalyC.toFixed(2)}°C vs avg`
+      : 'No baseline diff';
 
   return (
     <div className="relative w-full h-full overflow-hidden">
       <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
 
       {/* Top-Left Water-Column Telemetry */}
-      <div className="orca-webgl-hud absolute top-3 left-3 rounded-xl px-3 py-2 text-[11px] text-[var(--orca-ink)]">
-        <div className="font-semibold">
-          {artifact.harbor.name} Shelf Cross-Section ({artifact.harbor.basin})
+      <div className="orca-webgl-hud absolute top-3 left-3 max-w-[320px] rounded-xl px-3 py-2 text-[11px] text-[var(--orca-ink)]">
+        <div className="flex items-center justify-between gap-2 font-semibold">
+          <span>
+            {artifact.harbor.name} Sea Cross-Section ({artifact.harbor.basin})
+          </span>
+          <button
+            type="button"
+            onClick={() => setShowHelp((s) => !s)}
+            aria-label="Explain ocean layers"
+            className="p-0.5 rounded text-[var(--orca-muted)] hover:text-[var(--orca-cerulean)] transition cursor-pointer"
+          >
+            <HelpCircle className="w-3.5 h-3.5" />
+          </button>
         </div>
-        <div className="font-mono-data text-[var(--orca-muted)] mt-0.5 flex items-center gap-2">
-          <span>SST {primaryPfz.sstC.toFixed(1)}°C</span>
+        <div className="font-mono-data text-[var(--orca-muted)] mt-0.5 flex flex-wrap items-center gap-2">
+          <span>Water Temp {sstLabel}</span>
           <span>·</span>
-          <span>Chl-a {primaryPfz.chlorophyllMgM3.toFixed(2)} mg/m³</span>
+          <span>Plankton {chlLabel}</span>
           <span>·</span>
-          <span>Depth {primaryPfz.depthM}m</span>
+          <span>Depth {primaryPfz?.depthM ?? artifact.harbor.shelfDepthM}m</span>
         </div>
+        {showHelp && (
+          <div className="mt-1.5 pt-1.5 border-t border-[var(--orca-glass-border)] text-[10.5px] leading-snug text-[var(--orca-body)]">
+            Side view from coast to deeper shelf. Green band marks sunlit plankton (fish food); coral dots show likely coastal fish depth.
+          </div>
+        )}
       </div>
 
       {/* Collapsible Bottom Stratification Legend */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-[92%] max-w-[520px] flex flex-col items-center z-10">
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-[92%] max-w-[540px] flex flex-col items-center z-10">
         <button
           type="button"
           onClick={() => setDockCollapsed((c) => !c)}
@@ -401,19 +440,19 @@ export const WaterColumn3DTab: React.FC<WaterColumn3DTabProps> = ({
           <div className="orca-webgl-hud w-full rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--orca-ink)]">
             <span className="inline-flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-sm bg-[#E87A5D]" />
-              Surface SST (+{artifact.eo.causalSummary.meanSstAnomalyC}°C)
+              Warm Surface ({anomLabel})
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-sm bg-[#10B981]" />
-              Chl-a Bloom Band
+              {primaryPfz?.chlorophyllMgM3 !== null ? 'Sunlit Plankton Zone' : 'Sunlit Zone (Cloud Masked)'}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-[#F08A6C]" />
-              Pelagic Shoal ({primaryPfz.targetSpecies[0]})
+              Fish School ({primaryPfz?.targetSpecies[0] ?? artifact.harbor.targetSpecies[0]})
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-sm bg-[#3B4D63]" />
-              Shelf Bathymetry
+              Seafloor Slope
             </span>
           </div>
         )}

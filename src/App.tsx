@@ -111,11 +111,12 @@ export default function App() {
         setSessionHarborId(result.resolvedHarborId);
       }
 
-      // On-Demand Generative UI: Only auto-open canvas if user requested spatial route / 3D sim
+      // Open Artifact Canvas automatically on desktop when query includes forecast/map/route
       if (result.assistantMessage.artifact) {
         setActiveArtifact(result.assistantMessage.artifact);
         setActiveTab(result.assistantMessage.artifact.preferredTab);
-        if (result.shouldAutoOpenArtifact) {
+        const isDesktop = typeof window !== 'undefined' && window.innerWidth >= 1024;
+        if (result.shouldAutoOpenArtifact && isDesktop) {
           setCanvasOpen(true);
         }
       }
@@ -166,16 +167,21 @@ export default function App() {
               ? 'rameswaram'
               : 'kochi'),
       );
-      const marine = await fetchMarineForecast(defaultHarbor, scenario);
+      const [marine, eo] = await Promise.all([
+        fetchMarineForecast(defaultHarbor, scenario),
+        analyzeOceanEO(defaultHarbor, scenario),
+      ]);
       const safety = evaluateDeterministicSafety(marine, vessel, scenario);
-      const eo = analyzeOceanEO(defaultHarbor, scenario);
       const geofence = evaluateGeofence(defaultHarbor, eo.pfzZones, scenario);
       const route = computeSafeAStarRoute(defaultHarbor, eo.pfzZones[0], vessel, marine, scenario);
       packArtifact = {
         id: `offline_${Date.now()}`,
         title: `${defaultHarbor.name} Offline Trip Pack`,
         subtitle: 'Generated directly from live ORCA tools',
-        preferredTab: 'map',
+        availableTabs: ['osf_graphs', 'map', 'route_profile'],
+        preferredTab: 'osf_graphs',
+        defaultOsfParam: 'waves',
+        defaultWmsOverlay: 'incois_pfz',
         harbor: defaultHarbor,
         vessel,
         scenario,
@@ -257,6 +263,7 @@ export default function App() {
         vesselId={vesselId}
         scenario={scenario}
         hasMessages={hasMessages}
+        activeHarborName={activeHarborName}
         onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
         onLanguageChange={setLanguage}
         onVesselChange={setVesselId}
@@ -313,6 +320,7 @@ export default function App() {
           artifact={activeArtifact}
           activeTab={activeTab}
           theme={theme}
+          language={language}
           onTabChange={setActiveTab}
           onClose={() => setCanvasOpen(false)}
         />

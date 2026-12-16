@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { ChevronDown, ChevronUp, Pause, Play } from 'lucide-react';
+import { ChevronDown, ChevronUp, HelpCircle, Pause, Play } from 'lucide-react';
 import { ArtifactBundle, ThemeMode, VesselClass } from '../../data/types';
 
 interface SeaState3DTabProps {
@@ -212,6 +212,7 @@ export const SeaState3DTab: React.FC<SeaState3DTabProps> = ({ artifact, theme, a
   const [hourIndex, setHourIndex] = useState(0);
   const [playing24h, setPlaying24h] = useState(false);
   const [dockCollapsed, setDockCollapsed] = useState(false);
+  const [showHelp, setShowHelp] = useState(false);
 
   const stateRef = useRef({
     waveHeightM: artifact.marine.current.waveHeightM,
@@ -521,19 +522,34 @@ export const SeaState3DTab: React.FC<SeaState3DTabProps> = ({ artifact, theme, a
       <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
 
       {/* Minimal Top-Left Spec Readout */}
-      <div className="orca-webgl-hud absolute top-3 left-3 rounded-xl px-3 py-2 text-[11px] text-[var(--orca-ink)]">
-        <div className="font-semibold">
-          {artifact.vessel.name} · {artifact.harbor.name}
+      <div className="orca-webgl-hud absolute top-3 left-3 max-w-[300px] rounded-xl px-3 py-2 text-[11px] text-[var(--orca-ink)]">
+        <div className="flex items-center justify-between gap-2 font-semibold">
+          <span>
+            {artifact.vessel.name} · {artifact.harbor.name}
+          </span>
+          <button
+            type="button"
+            onClick={() => setShowHelp((s) => !s)}
+            aria-label="Explain 3D wave simulation"
+            className="p-0.5 rounded text-[var(--orca-muted)] hover:text-[var(--orca-cerulean)] transition cursor-pointer"
+          >
+            <HelpCircle className="w-3.5 h-3.5" />
+          </button>
         </div>
         <div className="font-mono-data text-[var(--orca-muted)] mt-0.5 flex items-center gap-2">
           <span className={exceedsLimit ? 'text-rose-500 font-semibold' : ''}>
-            Hs {selectedPt.waveHeightM.toFixed(2)}m
+            Waves {selectedPt.waveHeightM.toFixed(2)}m
           </span>
           <span>·</span>
-          <span>Tp {selectedPt.wavePeriodS.toFixed(1)}s</span>
+          <span>Every {selectedPt.wavePeriodS.toFixed(1)}s</span>
           <span>·</span>
           <span>Wind {selectedPt.windSpeedKmh.toFixed(0)} km/h</span>
         </div>
+        {showHelp && (
+          <div className="mt-1.5 pt-1.5 border-t border-[var(--orca-glass-border)] text-[10.5px] leading-snug text-[var(--orca-body)]">
+            Shows how your {artifact.vessel.lengthM}m boat pitches and rolls in forecast waves. Safe limit for this hull is {artifact.vessel.maxSafeWaveM}m.
+          </div>
+        )}
       </div>
 
       {/* Collapsible Unified Bottom Control Dock */}

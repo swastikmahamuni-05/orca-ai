@@ -118,7 +118,7 @@ export const Composer: React.FC<ComposerProps> = ({
 
   return (
     <div
-      className={`orca-glass rounded-[22px] transition-all duration-200 orca-spring focus-within:ring-2 focus-within:ring-[var(--orca-cerulean)]/35 ${
+      className={`orca-glass rounded-2xl transition-all duration-150 orca-spring focus-within:ring-2 focus-within:ring-[var(--orca-cerulean)]/35 ${
         centered ? 'p-3.5 sm:p-4' : 'p-2.5 sm:p-3'
       }`}
     >
@@ -135,15 +135,18 @@ export const Composer: React.FC<ComposerProps> = ({
       />
       <div className="flex items-center justify-between gap-2 pt-2 px-1">
         <div className="flex items-center gap-2 text-[11.5px] text-[var(--orca-muted)] truncate">
-          <span className="truncate">{vessel.shortName}</span>
+          <span className="truncate font-medium text-[var(--orca-body)]">{vessel.shortName}</span>
           {activeHarborName && (
             <>
               <span aria-hidden="true">·</span>
               <span className="truncate">{activeHarborName}</span>
             </>
           )}
-          <span aria-hidden="true">·</span>
-          <span className="font-mono-data">{langCfg.speechLocale}</span>
+          {isListening && (
+            <span className="font-mono-data text-[var(--orca-coral)] font-medium">
+              · Listening…
+            </span>
+          )}
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
@@ -158,7 +161,7 @@ export const Composer: React.FC<ComposerProps> = ({
                   : `Voice input (${langCfg.speechLocale})`
               }
               aria-label={isListening ? 'Stop voice input' : 'Start voice input'}
-              className={`h-9 w-9 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+              className={`h-9 w-9 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
                 isListening
                   ? 'bg-[var(--orca-coral)] text-white'
                   : 'text-[var(--orca-muted)] hover:text-[var(--orca-ink)] hover:bg-[var(--orca-cerulean-soft)]'
@@ -172,7 +175,7 @@ export const Composer: React.FC<ComposerProps> = ({
             onClick={handleSend}
             disabled={disabled || !value.trim()}
             aria-label="Send query"
-            className="h-9 px-3.5 rounded-full flex items-center justify-center gap-1.5 text-sm font-medium text-white bg-[var(--orca-cerulean)] hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-150 cursor-pointer"
+            className="h-9 px-3.5 rounded-lg flex items-center justify-center gap-1.5 text-sm font-medium text-white bg-[var(--orca-cerulean)] hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-150 cursor-pointer"
           >
             <ArrowUp className="w-4 h-4" />
           </button>

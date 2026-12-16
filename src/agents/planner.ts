@@ -5,9 +5,11 @@ import {
   DemoScenarioId,
   Harbor,
   LanguageCode,
+  OsfParameterId,
   PlannerOutput,
   QueryIntent,
   VisualDirectives,
+  WmsOverlayId,
 } from '../data/types';
 
 function resolveHarbor(
@@ -23,7 +25,6 @@ function resolveHarbor(
     }
   }
 
-  // Regional hints
   if (lower.includes('kerala') || lower.includes('arabian')) {
     return { harbor: getHarborById('kochi'), source: 'query' };
   }
@@ -42,8 +43,8 @@ function resolveHarbor(
   if (lower.includes('karnataka')) {
     return { harbor: getHarborById('mangalore'), source: 'query' };
   }
-  if (lower.includes('maharashtra') || lower.includes('konkan')) {
-    return { harbor: getHarborById('mumbai'), source: 'query' };
+  if (lower.includes('maharashtra') || lower.includes('konkan') || lower.includes('kokan')) {
+    return { harbor: getHarborById('ratnagiri'), source: 'query' };
   }
   if (lower.includes('sri lanka') || lower.includes('palk') || lower.includes('mannar')) {
     return { harbor: getHarborById('rameswaram'), source: 'query' };
@@ -66,93 +67,224 @@ function resolveHarbor(
   return { harbor: getHarborById('kochi'), source: 'default' };
 }
 
+function detectRequestedOsfParam(q: string): OsfParameterId {
+  if (/\b(tide|tides|tidal|high tide|low tide)\b/i.test(q)) return 'tides';
+  if (/\b(current|currents|drift|flow)\b/i.test(q)) return 'currents';
+  if (/\b(wind|winds|gust|gusts|squall|breeze)\b/i.test(q)) return 'wind';
+  if (/\b(sst|sea surface temp|temperature|thermal|warm)\b/i.test(q)) return 'sst';
+  return 'waves';
+}
+
 function classifyIntent(
   query: string,
   harborFromQuery: boolean,
-): { intent: QueryIntent; isConceptual: boolean; wants3dSea: boolean; wantsWater3d: boolean; wantsSpatialAutoOpen: boolean } {
+  harborSource: PlannerOutput['harborSource'],
+): {
+  intent: QueryIntent;
+  isConceptual: boolean;
+  wants3dSea: boolean;
+  wantsWater3d: boolean;
+  wantsRoute: boolean;
+  wantsMap: boolean;
+  wantsChartsOrForecast: boolean;
+  wantsVisualOrSim: boolean;
+  requestedParam: OsfParameterId;
+} {
   const q = query.toLowerCase().trim();
+  const requestedParam = detectRequestedOsfParam(q);
+
+  const isGreetingOrMeta =
+    /^(hi|hello|hey|namaste|vanakkam|help|menu|features|capabilities)\b/i.test(q) ||
+    (!harborFromQuery &&
+      /\b(which harbo[u]?rs?|list.*harbo[u]?rs?|supported harbo[u]?rs?|what ports|which ports|list.*ports|what features|what can you do|how can you help|capabilities|what do you support)\b/i.test(
+        q,
+      ));
 
   const operationalSignals =
-    /\b(tomorrow|today|now|tonight|morning|forecast|safe to fish|go out|tide|tides|wave|waves|wind|cyclone|lightning|squall|alert|warning|route|a\*|astar|navigate|way|path|imbl|border|mpa|sanctuary|avoid|hazard|geofence|decline|declined|drop|dropped|30 day|30-day|5-year|anomaly|find|show|plot|simulate|3d|near|off|around)\b/i;
+    /\b(tomorrow|today|now|tonight|morning|forecast|safe to fish|go out|tide|tides|wave|waves|swell|current|currents|wind|cyclone|lightning|squall|alert|warning|route|a\*|astar|navigate|way|path|imbl|border|mpa|sanctuary|avoid|hazard|geofence|decline|declined|drop|dropped|30 day|30-day|5-year|5-day|anomaly|find|show|plot|simulate|3d|near|off|around|samudra|osf)\b/i;
 
   const conceptualStarts =
-    /^(how do|how does|how are|what is|what are|explain|why do|define|tell me how|describe how|mechanism of)/i;
+    /^(how do|how does|how are|what is|what are|explain|why do|define|tell me how|describe how|mechanism of|tell me about (ocean|waves|tides|upwelling|monsoon|currents|chlorophyll|plankton|pfz))/i;
 
   const isCausalDecline =
     /(decline|declined|dropping|dropped|less fish|fewer fish|low catch|productivity|why has fish|anomaly|5-year|30-day|warming|heatwave)/i.test(
       q,
     );
 
-  // Conceptual query detection: educational ocean-science question without operational location/forecast intent
+  // Never silently fall back to Kochi telemetry when no harbor was mentioned and no session harbor exists (outside demo scenarios),
+  // and always handle greetings, harbor/feature list questions, and general marine-science questions without inventing harbor graphs.
   if (
-    !isCausalDecline &&
-    !harborFromQuery &&
-    conceptualStarts.test(q) &&
-    !operationalSignals.test(q)
+    isGreetingOrMeta ||
+    harborSource === 'default' ||
+    (!isCausalDecline && !harborFromQuery && conceptualStarts.test(q) && !operationalSignals.test(q)) ||
+    (!isCausalDecline &&
+      !harborFromQuery &&
+      /(how do satellites|how does satellite|what is a pfz|what is imbl|how does upwelling|how are pfz|what is chlorophyll)/i.test(
+        q,
+      ))
   ) {
     return {
       intent: 'conceptual',
       isConceptual: true,
       wants3dSea: false,
       wantsWater3d: false,
-      wantsSpatialAutoOpen: false,
+      wantsRoute: false,
+      wantsMap: false,
+      wantsChartsOrForecast: false,
+      wantsVisualOrSim: false,
+      requestedParam,
     };
   }
 
-  // Specific check for classic conceptual prompt: "How do satellites find Potential Fishing Zones?"
+  const wantsRoute = /\b(route|a\*|astar|safest path|navigate|corridor|waypoints|replay)\b/i.test(q);
+  const wants3dSea = /\b(3d wave|3d sea|sea-state sim|vessel sim|pitch|roll|3d sim|3d boat|3d simulation)\b/i.test(q);
+  const wantsWater3d = /\b(water column|water-column|3d ocean|thermocline|bathymetry|cross-section|fish school)\b/i.test(q);
+  const wantsMap = /\b(open map|show map|show on map|map view|pfz map|overlay|wms)\b/i.test(q);
+  const wantsChartsOrForecast =
+    /\b(graph|graphs|chart|charts|plot|canvas|show|forecast|5-day|5 day|30-day|30 day|trend|anomaly|osf|samudra|simulate|simulation|visualize|time series|hourly|history)\b/i.test(
+      q,
+    );
+  const wantsVisualOrSim =
+    wantsRoute || wants3dSea || wantsWater3d || wantsMap || wantsChartsOrForecast;
+
+  if (isCausalDecline) {
+    return {
+      intent: 'causal_decline',
+      isConceptual: false,
+      wants3dSea,
+      wantsWater3d,
+      wantsRoute,
+      wantsMap,
+      wantsChartsOrForecast,
+      wantsVisualOrSim,
+      requestedParam,
+    };
+  }
+  if (wantsRoute) {
+    return {
+      intent: 'safe_route',
+      isConceptual: false,
+      wants3dSea,
+      wantsWater3d,
+      wantsRoute: true,
+      wantsMap,
+      wantsChartsOrForecast,
+      wantsVisualOrSim: true,
+      requestedParam,
+    };
+  }
+  if (/\b(cyclone|storm|lightning|thunder|squall|depression|alert|warning)\b/i.test(q)) {
+    return {
+      intent: 'cyclone_alerts',
+      isConceptual: false,
+      wants3dSea,
+      wantsWater3d,
+      wantsRoute,
+      wantsMap,
+      wantsChartsOrForecast,
+      wantsVisualOrSim,
+      requestedParam,
+    };
+  }
+  if (/\b(imbl|border|sri lanka|pakistan|bangladesh|mpa|protected|sanctuary|hazard|geofence|avoid|exclusion)\b/i.test(q)) {
+    return {
+      intent: 'hazards_geofence',
+      isConceptual: false,
+      wants3dSea,
+      wantsWater3d,
+      wantsRoute,
+      wantsMap,
+      wantsChartsOrForecast,
+      wantsVisualOrSim,
+      requestedParam,
+    };
+  }
+  if (/\b(tomorrow|safe to|go fishing|safe|go\/no-go|departure)\b/i.test(q)) {
+    return {
+      intent: 'safety_tomorrow',
+      isConceptual: false,
+      wants3dSea,
+      wantsWater3d,
+      wantsRoute,
+      wantsMap,
+      wantsChartsOrForecast,
+      wantsVisualOrSim,
+      requestedParam,
+    };
+  }
+  if (/\b(tide|tides|weather|wave|swell|wind|current|currents|sea state|sea-state|osf|samudra|5-day)\b/i.test(q)) {
+    return {
+      intent: 'tides_weather',
+      isConceptual: false,
+      wants3dSea,
+      wantsWater3d,
+      wantsRoute,
+      wantsMap,
+      wantsChartsOrForecast,
+      wantsVisualOrSim,
+      requestedParam,
+    };
+  }
+  if (/\b(chlorophyll|sst|water temp|water temperature|sea temp|thermal front|upwelling|bloom)\b/i.test(q)) {
+    return {
+      intent: 'chl_sst_high',
+      isConceptual: false,
+      wants3dSea,
+      wantsWater3d,
+      wantsRoute,
+      wantsMap,
+      wantsChartsOrForecast,
+      wantsVisualOrSim,
+      requestedParam: 'sst',
+    };
+  }
+  if (/\b(pfz|fishing zone|fish zone|best fish|where to fish|potential fishing)\b/i.test(q)) {
+    return {
+      intent: 'pfz_advisory',
+      isConceptual: false,
+      wants3dSea,
+      wantsWater3d,
+      wantsRoute,
+      wantsMap,
+      wantsChartsOrForecast,
+      wantsVisualOrSim,
+      requestedParam: 'sst',
+    };
+  }
   if (
-    !isCausalDecline &&
-    !harborFromQuery &&
-    /(how do satellites|how does satellite|what is a pfz|what is imbl|how does upwelling|how are pfz|what is chlorophyll)/i.test(
+    /\b(fish|fishes|species|mackerel|sardine|pomfret|tuna|prawn|prawns|seer|bangda|surmai|paplet|tarli|bombil|hilsa|crab|squid|season|catch)\b/i.test(
       q,
     )
   ) {
     return {
-      intent: 'conceptual',
-      isConceptual: true,
-      wants3dSea: false,
-      wantsWater3d: false,
-      wantsSpatialAutoOpen: false,
+      intent: 'fishery_info',
+      isConceptual: false,
+      wants3dSea,
+      wantsWater3d,
+      wantsRoute,
+      wantsMap,
+      wantsChartsOrForecast,
+      wantsVisualOrSim,
+      requestedParam: 'sst',
     };
   }
 
-  const wantsRoute = /\b(route|a\*|astar|safest path|navigate|corridor|plot|waypoints|replay)\b/i.test(q);
-  const wants3dSea = /\b(3d wave|3d sea|sea-state sim|vessel sim|pitch|roll|3d sim|3d boat)\b/i.test(q);
-  const wantsWater3d = /\b(water column|water-column|3d ocean|thermocline|bathymetry|cross-section|fish school)\b/i.test(q);
-  const wantsSpatialAutoOpen = wantsRoute || wants3dSea || wantsWater3d || /\b(open map|show map|show on map)\b/i.test(q);
-
-  if (isCausalDecline) {
-    return { intent: 'causal_decline', isConceptual: false, wants3dSea, wantsWater3d, wantsSpatialAutoOpen };
-  }
-  if (wantsRoute) {
-    return { intent: 'safe_route', isConceptual: false, wants3dSea, wantsWater3d, wantsSpatialAutoOpen: true };
-  }
-  if (/\b(cyclone|storm|lightning|thunder|squall|depression|alert|warning)\b/i.test(q)) {
-    return { intent: 'cyclone_alerts', isConceptual: false, wants3dSea, wantsWater3d, wantsSpatialAutoOpen };
-  }
-  if (/\b(imbl|border|sri lanka|pakistan|bangladesh|mpa|protected|sanctuary|hazard|geofence|avoid|exclusion)\b/i.test(q)) {
-    return { intent: 'hazards_geofence', isConceptual: false, wants3dSea, wantsWater3d, wantsSpatialAutoOpen };
-  }
-  if (/\b(tomorrow|safe to|go fishing|safe|go\/no-go|departure)\b/i.test(q)) {
-    return { intent: 'safety_tomorrow', isConceptual: false, wants3dSea, wantsWater3d, wantsSpatialAutoOpen };
-  }
-  if (/\b(tide|tides|weather|wave|swell|wind|sea state|sea-state)\b/i.test(q)) {
-    return { intent: 'tides_weather', isConceptual: false, wants3dSea, wantsWater3d, wantsSpatialAutoOpen };
-  }
-  if (/\b(chlorophyll|sst|thermal front|upwelling|bloom)\b/i.test(q)) {
-    return { intent: 'chl_sst_high', isConceptual: false, wants3dSea, wantsWater3d, wantsSpatialAutoOpen };
-  }
-  if (/\b(pfz|fishing zone|fish zone|best fish|where to fish|catch)\b/i.test(q)) {
-    return { intent: 'pfz_advisory', isConceptual: false, wants3dSea, wantsWater3d, wantsSpatialAutoOpen };
-  }
-
-  return { intent: 'general_operational', isConceptual: false, wants3dSea, wantsWater3d, wantsSpatialAutoOpen };
+  return {
+    intent: 'general_operational',
+    isConceptual: false,
+    wants3dSea,
+    wantsWater3d,
+    wantsRoute,
+    wantsMap,
+    wantsChartsOrForecast,
+    wantsVisualOrSim,
+    requestedParam,
+  };
 }
 
 /**
  * Planner & Language Agent:
- * Resolves Indian harbors with session memory, detects conceptual vs. operational intent,
- * determines language locale, and outputs strict visualDirectives for on-demand generative UI.
+ * Selects harbor, intent, primary OSF parameter, and decides whether a response genuinely needs charts/maps/simulations.
  */
 export function runPlannerAgent(
   query: string,
@@ -165,10 +297,17 @@ export function runPlannerAgent(
     selectedLanguage === 'auto' ? detectedLanguage : selectedLanguage;
 
   const { harbor, source: harborSource } = resolveHarbor(query, sessionHarborId, scenario);
-  const { intent, isConceptual, wants3dSea, wantsWater3d, wantsSpatialAutoOpen } = classifyIntent(
-    query,
-    harborSource === 'query',
-  );
+  const {
+    intent,
+    isConceptual,
+    wants3dSea,
+    wantsWater3d,
+    wantsRoute,
+    wantsMap,
+    wantsChartsOrForecast,
+    wantsVisualOrSim,
+    requestedParam,
+  } = classifyIntent(query, harborSource === 'query', harborSource);
 
   if (isConceptual) {
     return {
@@ -186,71 +325,143 @@ export function runPlannerAgent(
       visualDirectives: {
         needsInlineChart: false,
         chartType: 'none',
+        defaultOsfParam: 'waves',
         needsArtifact: false,
         autoOpenArtifact: false,
+        availableTabs: [],
         preferredTab: 'map',
         artifactTitle: '',
         artifactSubtitle: '',
       },
       reasoningNote:
-        'Classified as conceptual ocean-science inquiry — bypassing operational telemetry & keeping artifact canvas closed.',
+        harborSource === 'default'
+          ? 'No harbor specified or general inquiry — answering directly in text without defaulting to Kochi telemetry.'
+          : 'Classified as general or conceptual marine inquiry — text-only mode, keeping charts and simulations closed.',
     };
   }
 
   let needsInlineChart = false;
   let chartType: VisualDirectives['chartType'] = 'none';
-  let preferredTab: ArtifactTabId = 'map';
-  let artifactTitle = `${harbor.name} Operational Ocean Canvas`;
-  let artifactSubtitle = 'MapLibre PFZ & A* Corridor · 3D Sea-State · 3D Water Column';
+  let defaultOsfParam: OsfParameterId = requestedParam;
+  let availableTabs: ArtifactTabId[] = ['osf_graphs', 'map'];
+  let preferredTab: ArtifactTabId = 'osf_graphs';
+  let defaultWmsOverlay: WmsOverlayId = 'incois_pfz';
+  let artifactTitle = `${harbor.name} Ocean Forecast`;
+  let artifactSubtitle = '5-Day Forecast · Coastal Map';
+  let needsArtifact = true;
+  let autoOpenArtifact = wantsVisualOrSim;
 
   if (intent === 'causal_decline') {
     needsInlineChart = true;
-    chartType = 'causal_anomaly';
-    preferredTab = 'water3d';
-    artifactTitle = `${harbor.name} Ecosystem Anomaly & 3D Water Column`;
-    artifactSubtitle = '30-Day SST/Chl-a Shift · Thermocline Stratification · PFZ Map';
-  } else if (
-    intent === 'safety_tomorrow' ||
-    intent === 'tides_weather' ||
-    intent === 'cyclone_alerts'
-  ) {
+    chartType = 'causal_sst';
+    defaultOsfParam = 'sst';
+    availableTabs = wantsWater3d ? ['sst_anomaly', 'water3d', 'map'] : ['sst_anomaly', 'map'];
+    preferredTab = wantsWater3d ? 'water3d' : 'sst_anomaly';
+    defaultWmsOverlay = 'incois_sst';
+    artifactTitle = `${harbor.name} 30-Day Water Temp Trend`;
+    artifactSubtitle = '30-Day Temperature History · Coastal Map';
+    autoOpenArtifact = true;
+  } else if (intent === 'safety_tomorrow') {
     needsInlineChart = true;
-    chartType = 'sea_state';
-    preferredTab = wantsWater3d ? 'water3d' : intent === 'cyclone_alerts' ? 'map' : 'sea3d';
-    artifactTitle = `${harbor.name} Sea-State Safety & Vessel Sim`;
-    artifactSubtitle = 'Live 24h Wave/Wind Envelope · 3D Scale Vessel · Ocean Map';
-  } else if (intent === 'safe_route') {
-    needsInlineChart = false;
-    chartType = 'none';
+    chartType = 'samudra_osf';
+    defaultOsfParam = requestedParam === 'sst' ? 'waves' : requestedParam;
+    availableTabs = wants3dSea ? ['sea3d', 'osf_graphs', 'map'] : ['osf_graphs', 'map'];
+    preferredTab = wants3dSea ? 'sea3d' : 'osf_graphs';
+    defaultWmsOverlay = 'off';
+    artifactTitle = `${harbor.name} Departure Safety & Forecast`;
+    artifactSubtitle = '5-Day Wave, Wind & Tide Forecast · Map';
+  } else if (intent === 'tides_weather') {
+    needsInlineChart = true;
+    chartType = 'samudra_osf';
+    availableTabs = wants3dSea ? ['sea3d', 'osf_graphs', 'map'] : ['osf_graphs', 'map'];
+    preferredTab = wants3dSea ? 'sea3d' : 'osf_graphs';
+    defaultWmsOverlay = 'off';
+    artifactTitle = `${harbor.name} 5-Day Ocean Forecast`;
+    artifactSubtitle = 'Waves, Wind, Currents, Water Temp & Tides';
+  } else if (intent === 'cyclone_alerts') {
+    needsInlineChart = true;
+    chartType = 'samudra_osf';
+    defaultOsfParam = 'wind';
+    availableTabs = ['map', 'osf_graphs'];
     preferredTab = 'map';
-    artifactTitle = `${harbor.name} Safe A* Offshore Corridor`;
-    artifactSubtitle = '8-Dir A* Route · IMBL & MPA Buffers · Animated Playback';
-  } else if (intent === 'chl_sst_high') {
-    needsInlineChart = false;
-    chartType = 'none';
-    preferredTab = wants3dSea ? 'sea3d' : 'water3d';
-    artifactTitle = `${harbor.name} SST Fronts & Chlorophyll-a Column`;
-    artifactSubtitle = 'EOS-06 OCM-3 PFZ Ranking · 3D Water Column · Ocean Map';
+    defaultWmsOverlay = 'incois_sst';
+    artifactTitle = `${harbor.name} Storm & Wind Watch`;
+    artifactSubtitle = 'Active Alerts Map · 5-Day Wind & Wave Forecast';
+  } else if (intent === 'safe_route') {
+    needsInlineChart = true;
+    chartType = 'route_exposure';
+    availableTabs = ['map', 'route_profile', 'osf_graphs'];
+    preferredTab = 'map';
+    defaultWmsOverlay = 'incois_pfz';
+    artifactTitle = `${harbor.name} Safe Offshore Route`;
+    artifactSubtitle = 'Avoids Hazards & Sea Borders · Leg Exposure';
+    autoOpenArtifact = true;
   } else if (intent === 'hazards_geofence') {
     needsInlineChart = scenario === 'cyclone_bob';
-    chartType = scenario === 'cyclone_bob' ? 'sea_state' : 'none';
+    chartType = scenario === 'cyclone_bob' ? 'samudra_osf' : 'none';
+    availableTabs = ['map', 'route_profile'];
     preferredTab = 'map';
-    artifactTitle = `${harbor.name} IMBL & MPA Geofence Map`;
-    artifactSubtitle = 'Haversine IMBL Buffers · Protected Sanctuaries · Safe Route';
+    defaultWmsOverlay = 'off';
+    artifactTitle = `${harbor.name} Sea Border & Protected Zones`;
+    artifactSubtitle = 'Border Clearance · Protected Marine Areas';
+  } else if (intent === 'chl_sst_high') {
+    needsInlineChart = true;
+    chartType = 'samudra_osf';
+    defaultOsfParam = 'sst';
+    availableTabs = wantsWater3d ? ['map', 'water3d', 'osf_graphs'] : ['map', 'osf_graphs'];
+    preferredTab = wantsWater3d ? 'water3d' : 'map';
+    defaultWmsOverlay = /\b(chl|chlorophyll|bloom|plankton)\b/i.test(query) ? 'incois_chl' : 'incois_sst';
+    artifactTitle = `${harbor.name} Water Temp & Plankton`;
+    artifactSubtitle = 'Satellite Map Overlays · 5-Day Forecast';
   } else if (intent === 'pfz_advisory') {
     needsInlineChart = false;
     chartType = 'none';
+    defaultOsfParam = 'sst';
+    availableTabs = wantsWater3d ? ['map', 'water3d', 'osf_graphs'] : ['map', 'osf_graphs'];
     preferredTab = wantsWater3d ? 'water3d' : wants3dSea ? 'sea3d' : 'map';
-    artifactTitle = `${harbor.name} Potential Fishing Zones & Route`;
-    artifactSubtitle = 'Top 3 Ranked PFZs · A* Corridor · 3D Water Column';
+    defaultWmsOverlay = 'incois_pfz';
+    artifactTitle = `${harbor.name} Fishing Zones & Map`;
+    artifactSubtitle = 'Live Map Overlays · Water Conditions';
+  } else if (intent === 'fishery_info') {
+    needsInlineChart = false;
+    chartType = 'none';
+    defaultOsfParam = 'sst';
+    needsArtifact = wantsVisualOrSim;
+    availableTabs = wantsWater3d ? ['water3d', 'map', 'sst_anomaly'] : ['map', 'sst_anomaly'];
+    preferredTab = wantsWater3d ? 'water3d' : wants3dSea ? 'sea3d' : wantsChartsOrForecast ? 'sst_anomaly' : 'map';
+    defaultWmsOverlay = 'incois_pfz';
+    artifactTitle = `${harbor.name} Coastal Fishery & Habitat`;
+    artifactSubtitle = 'Fishing Zone Map · 30-Day Water Temp';
   } else {
-    needsInlineChart = true;
-    chartType = 'sea_state';
-    preferredTab = 'map';
+    needsInlineChart = wantsChartsOrForecast;
+    chartType = wantsChartsOrForecast ? 'samudra_osf' : 'none';
+    needsArtifact = wantsVisualOrSim;
+    availableTabs = ['osf_graphs', 'map'];
+    preferredTab = wantsMap ? 'map' : 'osf_graphs';
+    defaultWmsOverlay = 'incois_pfz';
   }
 
-  if (wants3dSea) preferredTab = 'sea3d';
-  if (wantsWater3d) preferredTab = 'water3d';
+  if (wants3dSea && !availableTabs.includes('sea3d')) {
+    availableTabs = [...availableTabs, 'sea3d'];
+    preferredTab = 'sea3d';
+    needsArtifact = true;
+    autoOpenArtifact = true;
+  } else if (wants3dSea) {
+    preferredTab = 'sea3d';
+    needsArtifact = true;
+    autoOpenArtifact = true;
+  }
+
+  if (wantsWater3d && !availableTabs.includes('water3d')) {
+    availableTabs = [...availableTabs, 'water3d'];
+    preferredTab = 'water3d';
+    needsArtifact = true;
+    autoOpenArtifact = true;
+  } else if (wantsWater3d) {
+    preferredTab = 'water3d';
+    needsArtifact = true;
+    autoOpenArtifact = true;
+  }
 
   return {
     intent,
@@ -265,14 +476,18 @@ export function runPlannerAgent(
       geofenceAndRouting: true,
     },
     visualDirectives: {
-      needsInlineChart,
+      needsInlineChart: false,
       chartType,
-      needsArtifact: true,
-      autoOpenArtifact: wantsSpatialAutoOpen,
+      defaultOsfParam,
+      needsArtifact,
+      autoOpenArtifact,
+      availableTabs,
       preferredTab,
+      defaultWmsOverlay,
+      showRoute: intent === 'safe_route' || wantsRoute,
       artifactTitle,
       artifactSubtitle,
     },
-    reasoningNote: `Resolved harbor ${harbor.name} (${harbor.basin}) via ${harborSource}; intent=${intent}; inlineChart=${chartType}; autoOpen=${wantsSpatialAutoOpen}.`,
+    reasoningNote: `Resolved ${harbor.name} (${harbor.basin}) via ${harborSource}; intent=${intent}; artifact=${needsArtifact ? 'attached' : 'none'}; autoOpen=${autoOpenArtifact}.`,
   };
 }
