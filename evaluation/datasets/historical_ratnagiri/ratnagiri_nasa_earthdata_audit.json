@@ -1,0 +1,150 @@
+{
+  "retrieved_at": "2026-12-16T13:41:58Z",
+  "region": "Ratnagiri Coastal Shelf",
+  "bbox": {
+    "west": 72.3,
+    "south": 16.3,
+    "east": 73.5,
+    "north": 17.5
+  },
+  "earthdata_auth": {
+    "status": "AWAITING_CREDENTIALS",
+    "configured": false,
+    "strategy": "none",
+    "authenticated": false,
+    "note": "No EARTHDATA_TOKEN (or optional EARTHDATA_USERNAME/EARTHDATA_PASSWORD or ~/.netrc) found. NASA CMR granule discovery is live; OB_CLOUD NetCDF downloads require EARTHDATA_TOKEN."
+  },
+  "collections": [
+    {
+      "short_name": "VIIRSJ1_L3m_CHL_NRT",
+      "cmr_http_status": 200,
+      "cmr_hits": 30,
+      "daily_selected": 15,
+      "downloaded_ok": 0,
+      "valid_observation_days": 0,
+      "download_statuses": {
+        "AWAITING_CREDENTIALS": 1
+      },
+      "sample_cmr_granules": [
+        {
+          "granule_id": "JPSS1_VIIRS.20261214.L3m.DAY.CHL.chlor_a.9km.NRT.nc",
+          "time_start": "2026-12-14T00:00:00.000Z",
+          "time_end": "2026-12-14T23:59:59.000Z",
+          "granule_size_mb": 4.684463500976562
+        },
+        {
+          "granule_id": "JPSS1_VIIRS.20261213.L3m.DAY.CHL.chlor_a.9km.NRT.nc",
+          "time_start": "2026-12-13T00:00:00.000Z",
+          "time_end": "2026-12-13T23:59:59.000Z",
+          "granule_size_mb": 4.767465591430664
+        },
+        {
+          "granule_id": "JPSS1_VIIRS.20261212.L3m.DAY.CHL.chlor_a.9km.NRT.nc",
+          "time_start": "2026-12-12T00:00:00.000Z",
+          "time_end": "2026-12-12T23:59:59.000Z",
+          "granule_size_mb": 4.55711555480957
+        },
+        {
+          "granule_id": "JPSS1_VIIRS.20261211.L3m.DAY.CHL.chlor_a.9km.NRT.nc",
+          "time_start": "2026-12-11T00:00:00.000Z",
+          "time_end": "2026-12-11T23:59:59.000Z",
+          "granule_size_mb": 4.709896087646484
+        },
+        {
+          "granule_id": "JPSS1_VIIRS.20261210.L3m.DAY.CHL.chlor_a.9km.NRT.nc",
+          "time_start": "2026-12-10T00:00:00.000Z",
+          "time_end": "2026-12-10T23:59:59.000Z",
+          "granule_size_mb": 4.732814788818359
+        }
+      ]
+    },
+    {
+      "short_name": "MODISA_L3m_CHL_NRT",
+      "cmr_http_status": 200,
+      "cmr_hits": 30,
+      "daily_selected": 15,
+      "downloaded_ok": 0,
+      "valid_observation_days": 0,
+      "download_statuses": {
+        "AWAITING_CREDENTIALS": 1
+      },
+      "sample_cmr_granules": [
+        {
+          "granule_id": "AQUA_MODIS.20261214.L3m.DAY.CHL.chlor_a.9km.NRT.nc",
+          "time_start": "2026-12-14T00:00:00.000Z",
+          "time_end": "2026-12-14T23:59:59.000Z",
+          "granule_size_mb": 2.137080192565918
+        },
+        {
+          "granule_id": "AQUA_MODIS.20261213.L3m.DAY.CHL.chlor_a.9km.NRT.nc",
+          "time_start": "2026-12-13T00:00:00.000Z",
+          "time_end": "2026-12-13T23:59:59.000Z",
+          "granule_size_mb": 2.23914623260498
+        },
+        {
+          "granule_id": "AQUA_MODIS.20261212.L3m.DAY.CHL.chlor_a.9km.NRT.nc",
+          "time_start": "2026-12-12T00:00:00.000Z",
+          "time_end": "2026-12-12T23:59:59.000Z",
+          "granule_size_mb": 2.252640724182129
+        },
+        {
+          "granule_id": "AQUA_MODIS.20261211.L3m.DAY.CHL.chlor_a.9km.NRT.nc",
+          "time_start": "2026-12-11T00:00:00.000Z",
+          "time_end": "2026-12-11T23:59:59.000Z",
+          "granule_size_mb": 2.189816474914551
+        },
+        {
+          "granule_id": "AQUA_MODIS.20261210.L3m.DAY.CHL.chlor_a.9km.NRT.nc",
+          "time_start": "2026-12-10T00:00:00.000Z",
+          "time_end": "2026-12-10T23:59:59.000Z",
+          "granule_size_mb": 2.286749839782715
+        }
+      ]
+    },
+    {
+      "short_name": "PACE_OCI_L3M_BGC_NRT",
+      "cmr_http_status": 200,
+      "cmr_hits": 30,
+      "daily_selected": 15,
+      "downloaded_ok": 0,
+      "valid_observation_days": 0,
+      "download_statuses": {
+        "AWAITING_CREDENTIALS": 1
+      },
+      "sample_cmr_granules": [
+        {
+          "granule_id": "PACE_OCI.20261215.L3m.DAY.BGC.V3_2.0p1deg.NRT.nc",
+          "time_start": "2026-12-15T00:00:00.000Z",
+          "time_end": "2026-12-15T23:59:59.000Z",
+          "granule_size_mb": 8.473411560058594
+        },
+        {
+          "granule_id": "PACE_OCI.20261214.L3m.DAY.BGC.V3_2.0p1deg.NRT.nc",
+          "time_start": "2026-12-14T00:00:00.000Z",
+          "time_end": "2026-12-14T23:59:59.000Z",
+          "granule_size_mb": 8.733969688415527
+        },
+        {
+          "granule_id": "PACE_OCI.20261213.L3m.DAY.BGC.V3_2.0p1deg.NRT.nc",
+          "time_start": "2026-12-13T00:00:00.000Z",
+          "time_end": "2026-12-13T23:59:59.000Z",
+          "granule_size_mb": 8.862186431884766
+        },
+        {
+          "granule_id": "PACE_OCI.20261212.L3m.DAY.BGC.V3_2.0p1deg.NRT.nc",
+          "time_start": "2026-12-12T00:00:00.000Z",
+          "time_end": "2026-12-12T23:59:59.000Z",
+          "granule_size_mb": 8.435137748718262
+        },
+        {
+          "granule_id": "PACE_OCI.20261211.L3m.DAY.BGC.V3_2.0p1deg.NRT.nc",
+          "time_start": "2026-12-11T00:00:00.000Z",
+          "time_end": "2026-12-11T23:59:59.000Z",
+          "granule_size_mb": 8.730365753173828
+        }
+      ]
+    }
+  ],
+  "extracted_observations_count": 0,
+  "extracted_observations": []
+}

@@ -1,0 +1,39 @@
+{
+  "executed_at": "2026-12-16T15:30:14.793Z",
+  "node_version": "v24.18.0",
+  "platform": "win32",
+  "safety_robustness": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0
+  },
+  "astar_closure_tests": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "synthesizer_guard_tests": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "live_gemini_tested": false
+  },
+  "historical_backtest": {
+    "total": 3240,
+    "passed": 3240,
+    "failed": 0,
+    "false_safe_count": 0
+  },
+  "automated_eval_original_v1": {
+    "total_tests": 2405,
+    "passed": 2321,
+    "failed": 84,
+    "false_safe_count": 0
+  },
+  "automated_eval_corrected_v2": {
+    "total_tests": 2405,
+    "passed": 2405,
+    "failed": 0,
+    "false_safe_count": 0
+  }
+}

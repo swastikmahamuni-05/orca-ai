@@ -1,0 +1,215 @@
+{
+  "model_id": "ORCA_MODEL_D_MARINE_RISK_RESEARCH_V1",
+  "trained_at": "2026-12-16T13:43:40.335964+00:00",
+  "experimental_only": true,
+  "deterministic_safety_override_allowed": false,
+  "region": "Ratnagiri Offshore & Harbor (16.9297N, 73.0273E)",
+  "forecast_horizon_hours": 6,
+  "target_definition": "Country Craft 8m threshold exceedance at t+6h (wave > 1.2m OR wind > 28 km/h OR gust > 36 km/h)",
+  "split_sizes": {
+    "train_hours": 17130,
+    "val_hours": 4320,
+    "holdout_test_hours": 4002
+  },
+  "hyperparameters": {
+    "ridge_alpha": 0.5,
+    "logistic_l2": 0.002,
+    "decision_threshold": 0.4,
+    "features": [
+      "wave_height",
+      "wave_period",
+      "swell_wave_height",
+      "wave_diff3",
+      "wind_speed_10m",
+      "wind_gusts_10m",
+      "wind_diff3",
+      "ocean_current_velocity",
+      "surface_pressure",
+      "pressure_diff6",
+      "precipitation",
+      "current_risk_t",
+      "max_limit_ratio_t",
+      "sin_hour",
+      "cos_hour",
+      "sin_doy",
+      "cos_doy"
+    ]
+  },
+  "weights": {
+    "wave_ridge_weights": [
+      1.27987,
+      0.710819,
+      -0.001171,
+      -0.012165,
+      0.02114,
+      -0.01643,
+      0.016037,
+      0.01605,
+      6.8e-05,
+      -0.018241,
+      0.000637,
+      0.005566,
+      0.001515,
+      0.058611,
+      -0.006718,
+      -0.00328,
+      -0.004027,
+      -0.001918
+    ],
+    "risk_logistic_weights": [
+      0.391073,
+      1.672106,
+      -0.292666,
+      1.283686,
+      0.200111,
+      0.053141,
+      -0.221946,
+      0.068577,
+      0.038743,
+      0.026591,
+      0.419144,
+      0.140979,
+      0.656266,
+      0.457932,
+      0.763971,
+      -0.608543,
+      0.125566,
+      -0.678789
+    ]
+  },
+  "validation_metrics": {
+    "rows": 4320,
+    "wave_6h_regression": {
+      "persistence_baseline": {
+        "mae_m": 0.0651,
+        "rmse_m": 0.0895
+      },
+      "ridge_model": {
+        "mae_m": 0.0594,
+        "rmse_m": 0.0814
+      }
+    },
+    "risk_6h_classification": {
+      "persistence_baseline": {
+        "precision": 0.5596,
+        "recall": 0.5571,
+        "f1": 0.5583,
+        "brier_score": 0.2699,
+        "ece_10bin": 0.2699,
+        "positive_rate_true": 0.3063,
+        "tp": 737,
+        "fp": 580,
+        "fn": 586,
+        "tn": 2417
+      },
+      "logistic_l2_model": {
+        "precision": 0.7084,
+        "recall": 0.7143,
+        "f1": 0.7113,
+        "brier_score": 0.1155,
+        "ece_10bin": 0.035,
+        "positive_rate_true": 0.3063,
+        "tp": 945,
+        "fp": 389,
+        "fn": 378,
+        "tn": 2608
+      },
+      "seasonal_generalization": {
+        "monsoon_jjas": {
+          "precision": 0.8894,
+          "recall": 0.9966,
+          "f1": 0.94,
+          "brier_score": 0.0612,
+          "ece_10bin": 0.0508,
+          "positive_rate_true": 0.8292,
+          "tp": 595,
+          "fp": 74,
+          "fn": 2,
+          "tn": 49
+        },
+        "non_monsoon": {
+          "precision": 0.5263,
+          "recall": 0.4821,
+          "f1": 0.5032,
+          "brier_score": 0.1264,
+          "ece_10bin": 0.0371,
+          "positive_rate_true": 0.2017,
+          "tp": 350,
+          "fp": 315,
+          "fn": 376,
+          "tn": 2559
+        }
+      }
+    }
+  },
+  "holdout_test_metrics": {
+    "rows": 4002,
+    "wave_6h_regression": {
+      "persistence_baseline": {
+        "mae_m": 0.0637,
+        "rmse_m": 0.0916
+      },
+      "ridge_model": {
+        "mae_m": 0.0634,
+        "rmse_m": 0.092
+      }
+    },
+    "risk_6h_classification": {
+      "persistence_baseline": {
+        "precision": 0.9414,
+        "recall": 0.9444,
+        "f1": 0.9429,
+        "brier_score": 0.054,
+        "ece_10bin": 0.054,
+        "positive_rate_true": 0.4718,
+        "tp": 1783,
+        "fp": 111,
+        "fn": 105,
+        "tn": 2003
+      },
+      "logistic_l2_model": {
+        "precision": 0.931,
+        "recall": 0.9439,
+        "f1": 0.9374,
+        "brier_score": 0.0445,
+        "ece_10bin": 0.0231,
+        "positive_rate_true": 0.4718,
+        "tp": 1782,
+        "fp": 132,
+        "fn": 106,
+        "tn": 1982
+      },
+      "seasonal_generalization": {
+        "monsoon_jjas": {
+          "precision": 0.9409,
+          "recall": 0.977,
+          "f1": 0.9586,
+          "brier_score": 0.0465,
+          "ece_10bin": 0.0169,
+          "positive_rate_true": 0.8352,
+          "tp": 1782,
+          "fp": 112,
+          "fn": 42,
+          "tn": 248
+        },
+        "non_monsoon": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "brier_score": 0.042,
+          "ece_10bin": 0.0419,
+          "positive_rate_true": 0.0352,
+          "tp": 0,
+          "fp": 20,
+          "fn": 64,
+          "tn": 1734
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Trained exclusively on Ratnagiri Open-Meteo historical data; geographic generalization to East Coast / Palk Bay is NOT validated.",
+    "Does not account for tropical cyclone advisories or localized convective lightning not captured in ERA5 hourly wind/wave reanalysis.",
+    "Strictly research-only: NEVER allowed to override deterministic safetyEngine.ts UNSAFE verdicts."
+  ]
+}

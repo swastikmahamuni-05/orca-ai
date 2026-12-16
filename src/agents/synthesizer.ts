@@ -9,8 +9,14 @@ import {
   MarineForecastResult,
   PlannerOutput,
   SafetyAssessment,
+  SynthesizerRunMeta,
   VesselClass,
 } from '../data/types';
+import {
+  buildDeterministicFallbackBrief,
+  extractLockedVerdict,
+  verifyAndGuardSynthesisOutput,
+} from './synthesisGuard';
 
 export interface SynthesisPayload {
   userQuery: string;
@@ -23,7 +29,12 @@ export interface SynthesisPayload {
   groundedData: Record<string, unknown> | null;
 }
 
-export async function runGeminiSynthesizer(params: {
+export interface SynthesizerDetailedOutput {
+  text: string;
+  meta: SynthesizerRunMeta;
+}
+
+export async function runGeminiSynthesizerDetailed(params: {
   userQuery: string;
   planner: PlannerOutput;
   vessel: VesselClass;
@@ -34,7 +45,7 @@ export async function runGeminiSynthesizer(params: {
   geofence?: GeofenceResult;
   route?: AStarRouteResult;
   critic?: CriticAudit;
-}): Promise<string> {
+}): Promise<SynthesizerDetailedOutput> {
   const {
     userQuery,
     planner,
@@ -77,7 +88,10 @@ export async function runGeminiSynthesizer(params: {
   const includeSafety =
     Boolean(critic?.safetyOverrideApplied) ||
     Boolean(critic?.imblCriticalFlagged) ||
+    critic?.finalVerdict === 'UNSAFE' ||
+    critic?.finalVerdict === 'CAUTION' ||
     safety?.verdict === 'UNSAFE' ||
+    safety?.verdict === 'CAUTION' ||
     planner.intent === 'safety_tomorrow' ||
     planner.intent === 'cyclone_alerts' ||
     planner.intent === 'tides_weather' ||
@@ -180,6 +194,9 @@ export async function runGeminiSynthesizer(params: {
                 estimatedFuelLiters: route.estimatedFuelLiters,
                 avoidedZones: route.avoidedZones,
                 routeBlockedByHazard: route.routeBlockedByHazard,
+                isFallbackRoute: Boolean(route.isFallbackRoute),
+                reachedDestination: route.reachedDestination ?? true,
+                fallbackReason: route.fallbackReason ?? null,
               }
             : null,
         criticAudit: critic
@@ -203,27 +220,94 @@ export async function runGeminiSynthesizer(params: {
     groundedData,
   };
 
-  const res = await fetch('/api/synthesize', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
+  const lockedVerdict = extractLockedVerdict(groundedData);
 
-  if (!res.ok) {
-    let errText = `Gemini synthesis server returned HTTP ${res.status}`;
-    try {
-      const errJson = await res.json();
-      if (errJson?.error) errText = errJson.error;
-    } catch {
-      // ignore json parse failure
+  try {
+    const res = await fetch('/api/synthesize', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    if (!res.ok) {
+      return {
+        text: buildDeterministicFallbackBrief({
+          groundedData,
+          isConceptual: planner.isConceptual,
+          reasonTag: `HTTP_${res.status}`,
+          languageName: langCfg.nativeLabel,
+        }),
+        meta: {
+          language: langCfg.nativeLabel,
+          languageCode: planner.effectiveLanguage,
+          guardTriggered: true,
+          fallbackUsed: true,
+          credentialMissing: false,
+          guardReasons: [`HTTP_${res.status}`],
+          lockedVerdict,
+        },
+      };
     }
-    throw new Error(errText);
-  }
 
-  const data = await res.json();
-  if (!data?.text || typeof data.text !== 'string') {
-    throw new Error('Empty synthesis response received from server.');
-  }
+    const data = await res.json();
+    const clientGuarded = verifyAndGuardSynthesisOutput({
+      rawText: data?.text,
+      groundedData,
+      isConceptual: planner.isConceptual,
+      languageName: langCfg.nativeLabel,
+      fallbackReasonIfEmpty: 'CLIENT_EMPTY_OR_MALFORMED_RESPONSE',
+    });
 
-  return data.text;
+    const serverGuardTriggered = Boolean(data?.guardTriggered);
+    const serverFallbackUsed = Boolean(data?.fallbackUsed);
+    const serverReasons = Array.isArray(data?.guardReasons) ? (data.guardReasons as string[]) : [];
+
+    return {
+      text: clientGuarded.text,
+      meta: {
+        language: langCfg.nativeLabel,
+        languageCode: planner.effectiveLanguage,
+        guardTriggered: serverGuardTriggered || clientGuarded.guardTriggered,
+        fallbackUsed: serverFallbackUsed || clientGuarded.fallbackUsed,
+        credentialMissing: Boolean(data?.credentialMissing),
+        guardReasons: Array.from(new Set([...serverReasons, ...clientGuarded.guardReasons])),
+        lockedVerdict: clientGuarded.lockedVerdict ?? lockedVerdict,
+      },
+    };
+  } catch (err: unknown) {
+    const reasonTag = err instanceof Error ? err.message.slice(0, 60) : 'SYNTHESIS_NETWORK_ERROR';
+    return {
+      text: buildDeterministicFallbackBrief({
+        groundedData,
+        isConceptual: planner.isConceptual,
+        reasonTag,
+        languageName: langCfg.nativeLabel,
+      }),
+      meta: {
+        language: langCfg.nativeLabel,
+        languageCode: planner.effectiveLanguage,
+        guardTriggered: true,
+        fallbackUsed: true,
+        credentialMissing: false,
+        guardReasons: [reasonTag],
+        lockedVerdict,
+      },
+    };
+  }
+}
+
+export async function runGeminiSynthesizer(params: {
+  userQuery: string;
+  planner: PlannerOutput;
+  vessel: VesselClass;
+  recentMessages: ChatMessage[];
+  marine?: MarineForecastResult;
+  safety?: SafetyAssessment;
+  eo?: EoOceanResult;
+  geofence?: GeofenceResult;
+  route?: AStarRouteResult;
+  critic?: CriticAudit;
+}): Promise<string> {
+  const out = await runGeminiSynthesizerDetailed(params);
+  return out.text;
 }

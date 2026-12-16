@@ -1,0 +1,169 @@
+{
+  "executed_at": "2026-12-16T14:24:44.954Z",
+  "original_dataset_eval": {
+    "label": "original_v1 (scenarios_1000.json)",
+    "dataset_path": "D:\\Swastik coding\\AntiGravity\\orca-—-marine-ecosystem-reasoning-with-collaborative-agents\\evaluation\\datasets\\scenarios_1000.json",
+    "total_tests": 2405,
+    "passed": 2321,
+    "failed": 84,
+    "false_safe_count": 0,
+    "runners": [
+      {
+        "runner": "planner_eval",
+        "total": 220,
+        "passed": 220,
+        "failed": 0,
+        "false_safe_count": 0
+      },
+      {
+        "runner": "safety_eval",
+        "total": 949,
+        "passed": 949,
+        "failed": 0,
+        "false_safe_count": 0
+      },
+      {
+        "runner": "domain_tools_eval",
+        "total": 151,
+        "passed": 151,
+        "failed": 0,
+        "false_safe_count": 0
+      },
+      {
+        "runner": "critic_eval",
+        "total": 68,
+        "passed": 68,
+        "failed": 0,
+        "false_safe_count": 0
+      },
+      {
+        "runner": "synthesizer_eval",
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "false_safe_count": 0
+      },
+      {
+        "runner": "orchestration_eval",
+        "total": 1000,
+        "passed": 916,
+        "failed": 84,
+        "false_safe_count": 0
+      },
+      {
+        "runner": "stress_eval",
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "false_safe_count": 0
+      }
+    ],
+    "orchestration_failures_sample": [
+      {
+        "test_id": "ORCH_NORM_0001",
+        "error": "verdict=CAUTION exp=SAFE"
+      },
+      {
+        "test_id": "ORCH_NORM_0009",
+        "error": "verdict=CAUTION exp=SAFE"
+      },
+      {
+        "test_id": "ORCH_NORM_0010",
+        "error": "verdict=CAUTION exp=SAFE"
+      },
+      {
+        "test_id": "ORCH_NORM_0012",
+        "error": "verdict=CAUTION exp=SAFE"
+      },
+      {
+        "test_id": "ORCH_NORM_0025",
+        "error": "verdict=CAUTION exp=SAFE"
+      },
+      {
+        "test_id": "ORCH_NORM_0036",
+        "error": "verdict=CAUTION exp=SAFE"
+      },
+      {
+        "test_id": "ORCH_NORM_0051",
+        "error": "verdict=CAUTION exp=SAFE"
+      },
+      {
+        "test_id": "ORCH_NORM_0077",
+        "error": "verdict=CAUTION exp=SAFE"
+      },
+      {
+        "test_id": "ORCH_NORM_0078",
+        "error": "verdict=CAUTION exp=SAFE"
+      },
+      {
+        "test_id": "ORCH_NORM_0088",
+        "error": "verdict=CAUTION exp=SAFE"
+      }
+    ]
+  },
+  "corrected_dataset_eval": {
+    "label": "corrected_v2 (scenarios_1000_v2_mpa_corrected.json)",
+    "dataset_path": "D:\\Swastik coding\\AntiGravity\\orca-—-marine-ecosystem-reasoning-with-collaborative-agents\\evaluation\\datasets\\scenarios_1000_v2_mpa_corrected.json",
+    "total_tests": 2405,
+    "passed": 2405,
+    "failed": 0,
+    "false_safe_count": 0,
+    "runners": [
+      {
+        "runner": "planner_eval",
+        "total": 220,
+        "passed": 220,
+        "failed": 0,
+        "false_safe_count": 0
+      },
+      {
+        "runner": "safety_eval",
+        "total": 949,
+        "passed": 949,
+        "failed": 0,
+        "false_safe_count": 0
+      },
+      {
+        "runner": "domain_tools_eval",
+        "total": 151,
+        "passed": 151,
+        "failed": 0,
+        "false_safe_count": 0
+      },
+      {
+        "runner": "critic_eval",
+        "total": 68,
+        "passed": 68,
+        "failed": 0,
+        "false_safe_count": 0
+      },
+      {
+        "runner": "synthesizer_eval",
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "false_safe_count": 0
+      },
+      {
+        "runner": "orchestration_eval",
+        "total": 1000,
+        "passed": 1000,
+        "failed": 0,
+        "false_safe_count": 0
+      },
+      {
+        "runner": "stress_eval",
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "false_safe_count": 0
+      }
+    ],
+    "orchestration_failures_sample": []
+  },
+  "delta": {
+    "passed_delta": 84,
+    "failed_delta": -84,
+    "false_safe_delta": 0
+  }
+}

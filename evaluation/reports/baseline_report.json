@@ -1,0 +1,146 @@
+{
+  "report_type": "ORCA_PHASE1_BASELINE",
+  "generated_at": "2026-12-16T18:50:00+05:30",
+  "environment": {
+    "os": "Windows",
+    "node_version": "v24.18.0",
+    "npm_version": "11.16.0",
+    "python_version": "3.11.4",
+    "credentials_configured": {
+      "GEMINI_API_KEY": false,
+      "EARTHDATA_TOKEN": false,
+      "MOSDAC_USERNAME": false,
+      "MOSDAC_PASSWORD": false,
+      "INCOIS_API_KEY": false,
+      "IMD_API_KEY": false
+    }
+  },
+  "checks": {
+    "python_pytest_sandboxed": {
+      "command": "PYTHONPATH=backend .\\.venv\\Scripts\\python.exe -m pytest -v backend/tests/test_ingestion.py",
+      "exit_code": 1,
+      "duration_s": 7.26,
+      "passed": 4,
+      "failed": 3,
+      "failures": [
+        {
+          "test": "test_path_traversal_blocked",
+          "classification": "application_failure",
+          "reason": "Windows path separator bug in backend/orca_ingestion/__init__.py:41 (checks '/' instead of os.sep / is_relative_to)"
+        },
+        {
+          "test": "test_mosdac_sample_h5_processing_and_missing_credentials",
+          "classification": "application_failure",
+          "reason": "Calls save_job_state -> safe_resolve_under, hitting same Windows '/' separator bug"
+        },
+        {
+          "test": "test_live_nasa_cmr_and_mosdac_opensearch",
+          "classification": "sandbox_network_restriction",
+          "reason": "HTTP 403 inside network-restricted sandbox; passes with live network"
+        }
+      ]
+    },
+    "python_pytest_live_network": {
+      "command": "PYTHONPATH=backend .\\.venv\\Scripts\\python.exe -m pytest -v backend/tests/test_ingestion.py",
+      "exit_code": 1,
+      "duration_s": 12.77,
+      "passed": 5,
+      "failed": 2,
+      "failures": [
+        {
+          "test": "test_path_traversal_blocked",
+          "classification": "application_failure",
+          "reason": "Windows '/' separator check in safe_resolve_under()"
+        },
+        {
+          "test": "test_mosdac_sample_h5_processing_and_missing_credentials",
+          "classification": "application_failure",
+          "reason": "Windows '/' separator check in safe_resolve_under()"
+        }
+      ]
+    },
+    "typescript_typecheck": {
+      "command": "npm run lint",
+      "exit_code": 0,
+      "duration_s": 2.56,
+      "errors": 0
+    },
+    "vite_production_build": {
+      "command": "npm run build",
+      "exit_code": 1,
+      "duration_s": 6.33,
+      "classification": "application_dependency_failure",
+      "reason": "Rolldown failed to resolve import 'react-is' from node_modules/recharts/es6/util/ReactUtils.js"
+    },
+    "express_api_endpoints_live": [
+      {
+        "endpoint": "GET /api/health",
+        "http_status": 200,
+        "latency_ms": 44,
+        "classification": "pass"
+      },
+      {
+        "endpoint": "GET /api/satellite/status?verify_nasa=false",
+        "http_status": 500,
+        "latency_ms": 1097,
+        "classification": "application_failure",
+        "reason": "server/satelliteRouter.ts looks for .venv/bin/python (POSIX) and falls back to 'python3' on Windows"
+      },
+      {
+        "endpoint": "GET /api/satellite/catalog",
+        "http_status": 500,
+        "latency_ms": 1645,
+        "classification": "application_failure",
+        "reason": "server/satelliteRouter.ts POSIX python path / missing python3 packages on Windows"
+      },
+      {
+        "endpoint": "GET /api/eo/ocean-analysis (Ratnagiri)",
+        "http_status": 200,
+        "latency_ms": 6621,
+        "initial_run_timeout_ms": 20004,
+        "classification": "pass_with_latency_variance",
+        "notes": "Timed out at 20s in first run; succeeded with 200 OK (8580 bytes) in 6.6s on second run"
+      },
+      {
+        "endpoint": "GET /api/incois/osf (Ratnagiri)",
+        "http_status": 200,
+        "latency_ms": 15157,
+        "classification": "pass"
+      },
+      {
+        "endpoint": "GET /api/imd/alerts (Ratnagiri)",
+        "http_status": 200,
+        "latency_ms": 1251,
+        "classification": "pass"
+      }
+    ],
+    "fastapi_standalone_endpoints_live": [
+      {
+        "endpoint": "GET /api/satellite/catalog",
+        "http_status": 200,
+        "latency_ms": 21,
+        "classification": "pass"
+      },
+      {
+        "endpoint": "GET /api/satellite/status?verify_nasa=false",
+        "http_status": 200,
+        "latency_ms": 813,
+        "classification": "pass"
+      },
+      {
+        "endpoint": "GET /api/marine/warnings",
+        "http_status": 200,
+        "latency_ms": 3169,
+        "classification": "pass",
+        "notes": "Returns IMD AWAITING_CREDENTIALS and INCOIS PFZ ACCESS_BLOCKED honestly alongside live GDACS"
+      },
+      {
+        "endpoint": "GET /api/marine/tides",
+        "http_status": 200,
+        "latency_ms": 28,
+        "classification": "pass",
+        "notes": "Returns official tide gauge ACCESS_BLOCKED and M2/S2/K1 harmonic model_estimate"
+      }
+    ]
+  }
+}

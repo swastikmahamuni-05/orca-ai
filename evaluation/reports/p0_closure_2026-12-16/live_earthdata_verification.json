@@ -1,0 +1,199 @@
+{
+  "auth": {
+    "status": "LIVE_VALIDATED",
+    "configured": true,
+    "strategy": "environment_token",
+    "authenticated": true,
+    "http_status": 206,
+    "note": "Validated EARTHDATA_TOKEN end-to-end against NASA Earthdata Login & OB_CLOUD."
+  },
+  "granule_meta": {
+    "granule_id": "JPSS1_VIIRS.20261214.L3m.DAY.CHL.chlor_a.9km.NRT.nc",
+    "concept_id": "G4458083272-OB_CLOUD",
+    "collection_concept_id": "C3396928934-OB_CLOUD",
+    "short_name": "VIIRSJ1_L3m_CHL_NRT",
+    "time_start": "2026-12-14T00:00:00.000Z",
+    "time_end": "2026-12-14T23:59:59.000Z",
+    "granule_size_mb": 4.684463500976562,
+    "download_url": "https://obdaac-tea.earthdatacloud.nasa.gov/ob-cumulus-prod-public/JPSS1_VIIRS.20261214.L3m.DAY.CHL.chlor_a.9km.NRT.nc"
+  },
+  "download": {
+    "status": "LIVE_VALIDATED",
+    "http_status": 200,
+    "cached": false,
+    "file_path": "D:\\Swastik coding\\AntiGravity\\orca-\u2014-marine-ecosystem-reasoning-with-collaborative-agents\\data\\granules\\nasa\\JPSS1_VIIRS.20261214.L3m.DAY.CHL.chlor_a.9km.NRT.nc",
+    "bytes": 4912016,
+    "content_type": "application/x-netcdf",
+    "auth_used": "earthdata_token_bearer"
+  },
+  "extraction_summary": {
+    "source": "NASA Earthdata (JPSS-1 VIIRS)",
+    "product_id": "JPSS1_VIIRS.20261214.L3m.DAY.CHL.chlor_a.9km.NRT.nc",
+    "granule_id": "JPSS1_VIIRS.20261214.L3m.DAY.CHL.chlor_a.9km.NRT.nc",
+    "observation_timestamp": "2026-12-14T00:00:00.222Z",
+    "retrieval_timestamp": "2026-12-16T14:30:52Z",
+    "latitude": 16.9,
+    "longitude": 72.9,
+    "parameter": "chlor_a",
+    "value": 1.4739,
+    "min_value": 0.283,
+    "max_value": 4.6332,
+    "median_value": 0.7302,
+    "units": "mg m^-3",
+    "quality_flags": {
+      "valid_pixels": 46,
+      "total_pixels": 196,
+      "missing_data_pct": 76.53,
+      "fill_value": null,
+      "valid_min": 0.0010000000474974513,
+      "valid_max": 100.0,
+      "l2_flags_present": false,
+      "cloud_masked": false,
+      "notes": [
+        "L3m grid subset lat=[16.3,17.5] lon=[72.3,73.5]",
+        "Variables present: chlor_a, palette"
+      ]
+    },
+    "processing_version": "R2022.0.2",
+    "data_status": "official_observation",
+    "local_file_path": "D:\\Swastik coding\\AntiGravity\\orca-\u2014-marine-ecosystem-reasoning-with-collaborative-agents\\data\\granules\\nasa\\JPSS1_VIIRS.20261214.L3m.DAY.CHL.chlor_a.9km.NRT.nc",
+    "extra": {
+      "root_dimensions": {
+        "lat": 2160,
+        "lon": 4320,
+        "rgb": 3,
+        "eightbitcolor": 256
+      },
+      "root_variables": [
+        "chlor_a",
+        "palette"
+      ],
+      "subset_shape": [
+        14,
+        14
+      ],
+      "grid_samples": [
+        {
+          "latitude": 17.4583,
+          "longitude": 72.375,
+          "chlor_a": 0.4724
+        },
+        {
+          "latitude": 17.4583,
+          "longitude": 72.4583,
+          "chlor_a": 0.5218
+        },
+        {
+          "latitude": 17.4583,
+          "longitude": 72.7083,
+          "chlor_a": 1.1538
+        },
+        {
+          "latitude": 17.4583,
+          "longitude": 72.7917,
+          "chlor_a": 1.1921
+        },
+        {
+          "latitude": 17.375,
+          "longitude": 72.375,
+          "chlor_a": 0.4549
+        },
+        {
+          "latitude": 17.375,
+          "longitude": 72.4583,
+          "chlor_a": 0.5248
+        },
+        {
+          "latitude": 17.375,
+          "longitude": 72.5417,
+          "chlor_a": 0.64
+        },
+        {
+          "latitude": 17.375,
+          "longitude": 72.625,
+          "chlor_a": 0.7603
+        },
+        {
+          "latitude": 17.2917,
+          "longitude": 72.375,
+          "chlor_a": 0.3733
+        },
+        {
+          "latitude": 17.2917,
+          "longitude": 72.4583,
+          "chlor_a": 0.501
+        },
+        {
+          "latitude": 17.2917,
+          "longitude": 72.5417,
+          "chlor_a": 0.6193
+        },
+        {
+          "latitude": 17.2917,
+          "longitude": 72.625,
+          "chlor_a": 0.7658
+        },
+        {
+          "latitude": 17.2083,
+          "longitude": 72.375,
+          "chlor_a": 0.3719
+        },
+        {
+          "latitude": 17.2083,
+          "longitude": 72.5417,
+          "chlor_a": 0.442
+        },
+        {
+          "latitude": 17.2083,
+          "longitude": 72.625,
+          "chlor_a": 0.3895
+        },
+        {
+          "latitude": 17.2083,
+          "longitude": 72.7083,
+          "chlor_a": 0.4305
+        },
+        {
+          "latitude": 17.2083,
+          "longitude": 72.7917,
+          "chlor_a": 0.7001
+        },
+        {
+          "latitude": 17.2083,
+          "longitude": 72.875,
+          "chlor_a": 1.2651
+        },
+        {
+          "latitude": 17.2083,
+          "longitude": 72.9583,
+          "chlor_a": 1.3559
+        },
+        {
+          "latitude": 17.125,
+          "longitude": 72.375,
+          "chlor_a": 0.3927
+        },
+        {
+          "latitude": 17.125,
+          "longitude": 72.4583,
+          "chlor_a": 0.3932
+        },
+        {
+          "latitude": 17.125,
+          "longitude": 72.625,
+          "chlor_a": 0.3689
+        },
+        {
+          "latitude": 17.125,
+          "longitude": 72.7083,
+          "chlor_a": 0.3857
+        },
+        {
+          "latitude": 17.125,
+          "longitude": 72.7917,
+          "chlor_a": 0.3603
+        }
+      ]
+    }
+  }
+}

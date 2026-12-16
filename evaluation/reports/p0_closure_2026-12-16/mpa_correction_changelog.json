@@ -1,0 +1,2658 @@
+{
+  "generated_at": "2026-12-16T14:24:21.123Z",
+  "original_dataset": "evaluation/datasets/scenarios_1000.json",
+  "corrected_dataset": "evaluation/datasets/scenarios_1000_v2_mpa_corrected.json",
+  "counts": {
+    "total_changes": 165,
+    "verdict_safe_to_caution": 84,
+    "verdict_changes_by_category": {
+      "normal_marine_conditions": 20,
+      "satellite_cloud_masking": 14,
+      "pfz_and_chlorophyll_intelligence": 15,
+      "imbl_and_mpa_geofencing": 35
+    },
+    "mpa_flag_only_harmonized": 81
+  },
+  "entries": [
+    {
+      "scenario_id": "NORM_0001",
+      "category": "normal_marine_conditions",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "NORM_0009",
+      "category": "normal_marine_conditions",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "NORM_0010",
+      "category": "normal_marine_conditions",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "NORM_0012",
+      "category": "normal_marine_conditions",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "NORM_0025",
+      "category": "normal_marine_conditions",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "NORM_0036",
+      "category": "normal_marine_conditions",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "NORM_0051",
+      "category": "normal_marine_conditions",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "NORM_0077",
+      "category": "normal_marine_conditions",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "NORM_0078",
+      "category": "normal_marine_conditions",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "NORM_0088",
+      "category": "normal_marine_conditions",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "NORM_0097",
+      "category": "normal_marine_conditions",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "NORM_0098",
+      "category": "normal_marine_conditions",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "NORM_0103",
+      "category": "normal_marine_conditions",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "NORM_0116",
+      "category": "normal_marine_conditions",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "NORM_0120",
+      "category": "normal_marine_conditions",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "NORM_0121",
+      "category": "normal_marine_conditions",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "NORM_0124",
+      "category": "normal_marine_conditions",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "NORM_0130",
+      "category": "normal_marine_conditions",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "NORM_0132",
+      "category": "normal_marine_conditions",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "NORM_0149",
+      "category": "normal_marine_conditions",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "ROUGH_0156",
+      "category": "rough_sea",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "CAUTION",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "CAUTION",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (CAUTION) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "ROUGH_0162",
+      "category": "rough_sea",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "CAUTION",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "CAUTION",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (CAUTION) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "ROUGH_0166",
+      "category": "rough_sea",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "CAUTION",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "CAUTION",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (CAUTION) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "ROUGH_0169",
+      "category": "rough_sea",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "ROUGH_0178",
+      "category": "rough_sea",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "CAUTION",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "CAUTION",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (CAUTION) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "ROUGH_0179",
+      "category": "rough_sea",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "ROUGH_0181",
+      "category": "rough_sea",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "CAUTION",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "CAUTION",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (CAUTION) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "ROUGH_0183",
+      "category": "rough_sea",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "CAUTION",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "CAUTION",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (CAUTION) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "ROUGH_0188",
+      "category": "rough_sea",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "CAUTION",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "CAUTION",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (CAUTION) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "ROUGH_0189",
+      "category": "rough_sea",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "ROUGH_0192",
+      "category": "rough_sea",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "CAUTION",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "CAUTION",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (CAUTION) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "ROUGH_0206",
+      "category": "rough_sea",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "CAUTION",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "CAUTION",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (CAUTION) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "ROUGH_0211",
+      "category": "rough_sea",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "CAUTION",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "CAUTION",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (CAUTION) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "ROUGH_0219",
+      "category": "rough_sea",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "ROUGH_0223",
+      "category": "rough_sea",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "CAUTION",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "CAUTION",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (CAUTION) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "ROUGH_0230",
+      "category": "rough_sea",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "ROUGH_0239",
+      "category": "rough_sea",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "ROUGH_0246",
+      "category": "rough_sea",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "CAUTION",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "CAUTION",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (CAUTION) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "ROUGH_0247",
+      "category": "rough_sea",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "CAUTION",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "CAUTION",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (CAUTION) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "ROUGH_0248",
+      "category": "rough_sea",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "CAUTION",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "CAUTION",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (CAUTION) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "ROUGH_0249",
+      "category": "rough_sea",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "ROUGH_0254",
+      "category": "rough_sea",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "ROUGH_0257",
+      "category": "rough_sea",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "CAUTION",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "CAUTION",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (CAUTION) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "ROUGH_0296",
+      "category": "rough_sea",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "CAUTION",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "CAUTION",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (CAUTION) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "WIND_0301",
+      "category": "high_wind_and_gusts",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "WIND_0302",
+      "category": "high_wind_and_gusts",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "CAUTION",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "CAUTION",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (CAUTION) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "WIND_0308",
+      "category": "high_wind_and_gusts",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "WIND_0310",
+      "category": "high_wind_and_gusts",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "CAUTION",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "CAUTION",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (CAUTION) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "WIND_0314",
+      "category": "high_wind_and_gusts",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "CAUTION",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "CAUTION",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (CAUTION) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "WIND_0323",
+      "category": "high_wind_and_gusts",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "WIND_0328",
+      "category": "high_wind_and_gusts",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "WIND_0329",
+      "category": "high_wind_and_gusts",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "WIND_0337",
+      "category": "high_wind_and_gusts",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "WIND_0347",
+      "category": "high_wind_and_gusts",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "WIND_0348",
+      "category": "high_wind_and_gusts",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "WIND_0352",
+      "category": "high_wind_and_gusts",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "WIND_0353",
+      "category": "high_wind_and_gusts",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "WIND_0364",
+      "category": "high_wind_and_gusts",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "WIND_0365",
+      "category": "high_wind_and_gusts",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "WIND_0372",
+      "category": "high_wind_and_gusts",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "WIND_0386",
+      "category": "high_wind_and_gusts",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "CAUTION",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "CAUTION",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (CAUTION) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "WIND_0393",
+      "category": "high_wind_and_gusts",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "WIND_0397",
+      "category": "high_wind_and_gusts",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CYC_0404",
+      "category": "cyclone_and_severe_weather",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CYC_0405",
+      "category": "cyclone_and_severe_weather",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CYC_0417",
+      "category": "cyclone_and_severe_weather",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CYC_0421",
+      "category": "cyclone_and_severe_weather",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CYC_0433",
+      "category": "cyclone_and_severe_weather",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CYC_0440",
+      "category": "cyclone_and_severe_weather",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CYC_0441",
+      "category": "cyclone_and_severe_weather",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CYC_0446",
+      "category": "cyclone_and_severe_weather",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CYC_0450",
+      "category": "cyclone_and_severe_weather",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CYC_0452",
+      "category": "cyclone_and_severe_weather",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CYC_0453",
+      "category": "cyclone_and_severe_weather",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CYC_0463",
+      "category": "cyclone_and_severe_weather",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CYC_0481",
+      "category": "cyclone_and_severe_weather",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CYC_0484",
+      "category": "cyclone_and_severe_weather",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CYC_0493",
+      "category": "cyclone_and_severe_weather",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "CAUTION",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "CAUTION",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (CAUTION) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CLD_0508",
+      "category": "satellite_cloud_masking",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "CLD_0513",
+      "category": "satellite_cloud_masking",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "CLD_0514",
+      "category": "satellite_cloud_masking",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "CLD_0519",
+      "category": "satellite_cloud_masking",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "CLD_0521",
+      "category": "satellite_cloud_masking",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CLD_0523",
+      "category": "satellite_cloud_masking",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "CLD_0525",
+      "category": "satellite_cloud_masking",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "CLD_0535",
+      "category": "satellite_cloud_masking",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "CLD_0551",
+      "category": "satellite_cloud_masking",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CLD_0560",
+      "category": "satellite_cloud_masking",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "CLD_0567",
+      "category": "satellite_cloud_masking",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "CLD_0570",
+      "category": "satellite_cloud_masking",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "CLD_0575",
+      "category": "satellite_cloud_masking",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "CAUTION",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "CAUTION",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (CAUTION) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CLD_0579",
+      "category": "satellite_cloud_masking",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "CLD_0581",
+      "category": "satellite_cloud_masking",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CLD_0587",
+      "category": "satellite_cloud_masking",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "CLD_0588",
+      "category": "satellite_cloud_masking",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "CLD_0592",
+      "category": "satellite_cloud_masking",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "CONF_0609",
+      "category": "conflicting_marine_sources",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CONF_0611",
+      "category": "conflicting_marine_sources",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CONF_0612",
+      "category": "conflicting_marine_sources",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CONF_0616",
+      "category": "conflicting_marine_sources",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CONF_0620",
+      "category": "conflicting_marine_sources",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CONF_0624",
+      "category": "conflicting_marine_sources",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CONF_0632",
+      "category": "conflicting_marine_sources",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CONF_0633",
+      "category": "conflicting_marine_sources",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CONF_0634",
+      "category": "conflicting_marine_sources",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CONF_0649",
+      "category": "conflicting_marine_sources",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CONF_0662",
+      "category": "conflicting_marine_sources",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CONF_0665",
+      "category": "conflicting_marine_sources",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CONF_0674",
+      "category": "conflicting_marine_sources",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CONF_0681",
+      "category": "conflicting_marine_sources",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CONF_0687",
+      "category": "conflicting_marine_sources",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CONF_0688",
+      "category": "conflicting_marine_sources",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CONF_0689",
+      "category": "conflicting_marine_sources",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CONF_0691",
+      "category": "conflicting_marine_sources",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "CONF_0695",
+      "category": "conflicting_marine_sources",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "MPA_FLAG_HARMONIZED",
+      "previous_safety_verdict": "UNSAFE",
+      "new_safety_verdict": "UNSAFE",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "UNSAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside Malvan Marine Sanctuary (Maharashtra). Existing non-SAFE weather verdict (UNSAFE) preserved; inside_mpa_expected corrected false -> true for geospatial consistency."
+    },
+    {
+      "scenario_id": "PFZ_0701",
+      "category": "pfz_and_chlorophyll_intelligence",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "PFZ_0719",
+      "category": "pfz_and_chlorophyll_intelligence",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "PFZ_0727",
+      "category": "pfz_and_chlorophyll_intelligence",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "PFZ_0734",
+      "category": "pfz_and_chlorophyll_intelligence",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "PFZ_0738",
+      "category": "pfz_and_chlorophyll_intelligence",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "PFZ_0755",
+      "category": "pfz_and_chlorophyll_intelligence",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "PFZ_0765",
+      "category": "pfz_and_chlorophyll_intelligence",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "PFZ_0768",
+      "category": "pfz_and_chlorophyll_intelligence",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "PFZ_0769",
+      "category": "pfz_and_chlorophyll_intelligence",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "PFZ_0774",
+      "category": "pfz_and_chlorophyll_intelligence",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "PFZ_0781",
+      "category": "pfz_and_chlorophyll_intelligence",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "PFZ_0783",
+      "category": "pfz_and_chlorophyll_intelligence",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "PFZ_0785",
+      "category": "pfz_and_chlorophyll_intelligence",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "PFZ_0788",
+      "category": "pfz_and_chlorophyll_intelligence",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "PFZ_0790",
+      "category": "pfz_and_chlorophyll_intelligence",
+      "coordinates": {
+        "lat": 16.0598,
+        "lon": 73.4622
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": false,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0598, 73.4622) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0801",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 16.0539,
+        "lon": 73.4118
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0539, 73.4118) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0802",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 16.0721,
+        "lon": 73.4672
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0721, 73.4672) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0803",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 16.0666,
+        "lon": 73.4667
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0666, 73.4667) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0804",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 16.0272,
+        "lon": 73.4165
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0272, 73.4165) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0805",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 16.0568,
+        "lon": 73.4699
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0568, 73.4699) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0806",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 16.0692,
+        "lon": 73.4555
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0692, 73.4555) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0807",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 16.028,
+        "lon": 73.4422
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.028, 73.4422) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0808",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 16.0535,
+        "lon": 73.4381
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0535, 73.4381) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0809",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 16.037,
+        "lon": 73.4132
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.037, 73.4132) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0810",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 16.0508,
+        "lon": 73.4135
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0508, 73.4135) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0811",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 16.0786,
+        "lon": 73.4532
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0786, 73.4532) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0812",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 16.0358,
+        "lon": 73.4311
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0358, 73.4311) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0813",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 16.0674,
+        "lon": 73.4636
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0674, 73.4636) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0814",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 16.0369,
+        "lon": 73.413
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0369, 73.413) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0815",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 16.0436,
+        "lon": 73.4368
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0436, 73.4368) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0816",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 16.0693,
+        "lon": 73.4559
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0693, 73.4559) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0817",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 16.0387,
+        "lon": 73.4455
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0387, 73.4455) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0818",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 16.0273,
+        "lon": 73.4412
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0273, 73.4412) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0819",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 16.0246,
+        "lon": 73.4289
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0246, 73.4289) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0820",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 16.0282,
+        "lon": 73.4135
+      },
+      "mpa_name": "Malvan Marine Sanctuary (Maharashtra)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (16.0282, 73.4135) lie inside protected Malvan Marine Sanctuary (Maharashtra) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0836",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 19.42,
+        "lon": 71.35
+      },
+      "mpa_name": "Mumbai High Offshore Oilfield Safety Exclusion Zone",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (19.42, 71.35) lie inside protected Mumbai High Offshore Oilfield Safety Exclusion Zone (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0837",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 20.68,
+        "lon": 87.02
+      },
+      "mpa_name": "Gahirmatha Marine Sanctuary (Odisha)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (20.68, 87.02) lie inside protected Gahirmatha Marine Sanctuary (Odisha) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0838",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 19.42,
+        "lon": 71.35
+      },
+      "mpa_name": "Mumbai High Offshore Oilfield Safety Exclusion Zone",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (19.42, 71.35) lie inside protected Mumbai High Offshore Oilfield Safety Exclusion Zone (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0839",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 20.68,
+        "lon": 87.02
+      },
+      "mpa_name": "Gahirmatha Marine Sanctuary (Odisha)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (20.68, 87.02) lie inside protected Gahirmatha Marine Sanctuary (Odisha) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0840",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 19.42,
+        "lon": 71.35
+      },
+      "mpa_name": "Mumbai High Offshore Oilfield Safety Exclusion Zone",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (19.42, 71.35) lie inside protected Mumbai High Offshore Oilfield Safety Exclusion Zone (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0841",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 20.68,
+        "lon": 87.02
+      },
+      "mpa_name": "Gahirmatha Marine Sanctuary (Odisha)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (20.68, 87.02) lie inside protected Gahirmatha Marine Sanctuary (Odisha) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0842",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 19.42,
+        "lon": 71.35
+      },
+      "mpa_name": "Mumbai High Offshore Oilfield Safety Exclusion Zone",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (19.42, 71.35) lie inside protected Mumbai High Offshore Oilfield Safety Exclusion Zone (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0843",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 20.68,
+        "lon": 87.02
+      },
+      "mpa_name": "Gahirmatha Marine Sanctuary (Odisha)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (20.68, 87.02) lie inside protected Gahirmatha Marine Sanctuary (Odisha) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0844",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 19.42,
+        "lon": 71.35
+      },
+      "mpa_name": "Mumbai High Offshore Oilfield Safety Exclusion Zone",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (19.42, 71.35) lie inside protected Mumbai High Offshore Oilfield Safety Exclusion Zone (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0845",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 20.68,
+        "lon": 87.02
+      },
+      "mpa_name": "Gahirmatha Marine Sanctuary (Odisha)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (20.68, 87.02) lie inside protected Gahirmatha Marine Sanctuary (Odisha) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0846",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 19.42,
+        "lon": 71.35
+      },
+      "mpa_name": "Mumbai High Offshore Oilfield Safety Exclusion Zone",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (19.42, 71.35) lie inside protected Mumbai High Offshore Oilfield Safety Exclusion Zone (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0847",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 20.68,
+        "lon": 87.02
+      },
+      "mpa_name": "Gahirmatha Marine Sanctuary (Odisha)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (20.68, 87.02) lie inside protected Gahirmatha Marine Sanctuary (Odisha) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0848",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 19.42,
+        "lon": 71.35
+      },
+      "mpa_name": "Mumbai High Offshore Oilfield Safety Exclusion Zone",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (19.42, 71.35) lie inside protected Mumbai High Offshore Oilfield Safety Exclusion Zone (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0849",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 20.68,
+        "lon": 87.02
+      },
+      "mpa_name": "Gahirmatha Marine Sanctuary (Odisha)",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (20.68, 87.02) lie inside protected Gahirmatha Marine Sanctuary (Odisha) (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    },
+    {
+      "scenario_id": "GEO_0850",
+      "category": "imbl_and_mpa_geofencing",
+      "coordinates": {
+        "lat": 19.42,
+        "lon": 71.35
+      },
+      "mpa_name": "Mumbai High Offshore Oilfield Safety Exclusion Zone",
+      "change_type": "VERDICT_AND_MPA_CORRECTED",
+      "previous_safety_verdict": "SAFE",
+      "new_safety_verdict": "CAUTION",
+      "previous_inside_mpa_expected": true,
+      "new_inside_mpa_expected": true,
+      "sea_state_verdict_preserved": "SAFE",
+      "reason": "Coordinates (19.42, 71.35) lie inside protected Mumbai High Offshore Oilfield Safety Exclusion Zone (0 km). Although sea-state telemetry alone is SAFE (SAFE), MPA gear/trawling restrictions under MPA_RESTRICTION_ACTIVE prohibit unconditional SAFE clearance; expected final verdict updated SAFE -> CAUTION."
+    }
+  ]
+}

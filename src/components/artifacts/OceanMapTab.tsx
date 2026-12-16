@@ -256,6 +256,7 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
   const [wmsOverlay, setWmsOverlay] = useState<WmsOverlayId>(
     artifact.defaultWmsOverlay ?? 'incois_pfz',
   );
+  const [wmsError, setWmsError] = useState<string | null>(null);
   const wmsOverlayRef = useRef<WmsOverlayId>(wmsOverlay);
 
   artifactRef.current = artifact;
@@ -281,6 +282,7 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
   };
 
   const syncWmsRasterOverlay = (map: maplibregl.Map, overlayId: WmsOverlayId) => {
+    setWmsError(null);
     if (map.getLayer('orca-wms-layer')) {
       map.removeLayer('orca-wms-layer');
     }
@@ -290,6 +292,10 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
 
     const cfg = WMS_OVERLAYS.find((o) => o.id === overlayId);
     if (!cfg || cfg.id === 'off' || !cfg.provider || !cfg.layers) return;
+
+    if (overlayId === 'gibs_chl' && artifactRef.current.eo.opticalDegraded) {
+      setWmsError('Note: Coast may be partially cloud-masked; missing pixels preserved honestly.');
+    }
 
     const tileUrl = `${window.location.origin}/api/eo/wms?provider=${encodeURIComponent(
       cfg.provider,
@@ -384,6 +390,12 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
     }
 
     const showRoute = Boolean(art.showRoute);
+    const routeColor = art.route.isFallbackRoute
+      ? '#F59E0B'
+      : art.route.routeBlockedByHazard
+        ? '#EF4444'
+        : cerulean;
+    const routeDash = art.route.isFallbackRoute ? [4, 3] : [1, 0];
 
     if (!map.getLayer('orca-route-line')) {
       map.addLayer({
@@ -396,18 +408,16 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
           visibility: showRoute ? 'visible' : 'none',
         },
         paint: {
-          'line-color': art.route.routeBlockedByHazard ? '#EF4444' : cerulean,
+          'line-color': routeColor,
           'line-width': 3.5,
           'line-opacity': 0.92,
+          'line-dasharray': routeDash,
         },
       });
     } else {
       map.setLayoutProperty('orca-route-line', 'visibility', showRoute ? 'visible' : 'none');
-      map.setPaintProperty(
-        'orca-route-line',
-        'line-color',
-        art.route.routeBlockedByHazard ? '#EF4444' : cerulean,
-      );
+      map.setPaintProperty('orca-route-line', 'line-color', routeColor);
+      map.setPaintProperty('orca-route-line', 'line-dasharray', routeDash);
     }
 
     if (!map.getLayer('orca-pfz-circle')) {
@@ -510,6 +520,13 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
     map.on('style.load', () => {
       syncDataLayers(map);
       fitToActiveArtifact(map, artifactRef.current);
+    });
+
+    map.on('error', (ev: { sourceId?: string; error?: { message?: string } }) => {
+      if (ev?.sourceId === 'orca-wms-source') {
+        const label = WMS_OVERLAYS.find((o) => o.id === wmsOverlayRef.current)?.label ?? 'Overlay';
+        setWmsError(`${label} raster layer unavailable from upstream provider.`);
+      }
     });
 
     // Clickable EO Shelf Sample / PFZ popup
@@ -741,8 +758,14 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
   };
 
   const activeLegend = OVERLAY_LEGENDS[wmsOverlay];
-  const activeOverlayLabel =
-    WMS_OVERLAYS.find((o) => o.id === wmsOverlay)?.label ?? 'Off';
+  const activeOverlayCfg = WMS_OVERLAYS.find((o) => o.id === wmsOverlay);
+  const activeOverlayLabel = activeOverlayCfg?.label ?? 'Off';
+  const overlayAttribution =
+    activeOverlayCfg?.provider === 'incois'
+      ? 'Source: INCOIS GeoServer WMS'
+      : activeOverlayCfg?.provider === 'gibs'
+        ? 'Source: NASA GIBS Worldview WMS'
+        : 'Base maritime geography';
 
   const showRoute = Boolean(artifact.showRoute);
 
@@ -772,20 +795,61 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
           <div className="hidden sm:flex items-center gap-2.5 text-[10.5px] text-[var(--orca-muted)]">
             {showRoute && (
               <span className="inline-flex items-center gap-1">
-                <span className="w-2.5 border-t-2 border-[#0273B6] dark:border-[#38BDF8]" />
-                Safe Route
+                <span
+                  className={`w-2.5 border-t-2 ${
+                    artifact.route.isFallbackRoute
+                      ? 'border-dashed border-amber-500'
+                      : artifact.route.routeBlockedByHazard
+                        ? 'border-rose-500'
+                        : 'border-[#0273B6] dark:border-[#38BDF8]'
+                  }`}
+                />
+                {artifact.route.isFallbackRoute
+                  ? 'Unverified Fallback'
+                  : artifact.route.routeBlockedByHazard
+                    ? 'Hazard Blocked'
+                    : 'Verified A* Route'}
               </span>
             )}
             <span className="inline-flex items-center gap-1">
               <span className="w-2.5 border-t-2 border-dashed border-[#D95D39]" />
-              Sea Border
+              Sea Border (IMBL)
             </span>
             <span className="inline-flex items-center gap-1">
               <span className="w-2 h-2 rounded-sm bg-amber-500/60" />
-              Protected Area
+              Protected Area (MPA)
             </span>
           </div>
         </div>
+
+        {/* Source Attribution & Route/Layer Status Notices */}
+        <div className="orca-webgl-hud rounded-lg px-2.5 py-1 text-[10px] font-mono-data text-[var(--orca-muted)] inline-block">
+          {overlayAttribution}
+        </div>
+
+        {wmsError && (
+          <div className="rounded-lg border border-amber-500/40 bg-amber-950/90 text-amber-100 px-2.5 py-1.5 text-[11px] max-w-[340px]">
+            {wmsError}
+          </div>
+        )}
+
+        {showRoute && (artifact.route.isFallbackRoute || artifact.route.routeBlockedByHazard) && (
+          <div className="rounded-lg border border-rose-500/50 bg-rose-950/90 text-rose-100 px-2.5 py-1.5 text-[11px] max-w-[360px]">
+            <strong>
+              {artifact.route.isFallbackRoute
+                ? 'UNVERIFIED FALLBACK ROUTE:'
+                : 'ROUTE SUSPENDED / HAZARD BLOCKED:'}
+            </strong>{' '}
+            {artifact.route.fallbackReason ??
+              'Hazard or cyclone overlap prevents clearing safe passage.'}
+          </div>
+        )}
+
+        {showRoute && (
+          <div className="orca-webgl-hud rounded-lg px-2.5 py-1 text-[10px] text-[var(--orca-muted)] max-w-[360px]">
+            Disclaimer: Route avoids currently encoded IMBL/MPA polygons only; verify official NOTAMs/Sagar Vani advisories before departure.
+          </div>
+        )}
 
         {layersOpen && (
           <div className="orca-webgl-hud rounded-xl p-2.5 text-[11px] space-y-2 max-w-[360px]">

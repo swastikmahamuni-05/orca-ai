@@ -160,7 +160,20 @@ export const ArtifactCanvas: React.FC<ArtifactCanvasProps> = ({
           <div className="relative flex-1 min-h-0 w-full">
             {/* 1. SAMUDRA Ocean State Forecast (5-Day Multi-Parameter Interactive View) */}
             {resolvedTab === 'osf_graphs' && (
-              <div className="absolute inset-0 overflow-y-auto orca-scroll p-4 sm:p-5 z-10 bg-[var(--orca-canvas)]">
+              <div className="absolute inset-0 overflow-y-auto orca-scroll p-4 sm:p-5 z-10 bg-[var(--orca-canvas)] space-y-3">
+                <div className="rounded-xl border border-[var(--orca-glass-border)] bg-[var(--orca-seafoam)]/55 dark:bg-[#0B172A]/80 px-3.5 py-2.5 text-[11px] flex flex-wrap items-center justify-between gap-2">
+                  <div className="font-mono-data text-[var(--orca-ink)]">
+                    <strong>Oceanographic Provenance:</strong>{' '}
+                    {artifact.marine.source === 'historical-replay'
+                      ? `HISTORICAL REPLAY (${artifact.marine.historicalReplayDate ?? 'Stored Archive'}) · Open-Meteo ERA5 Reanalysis (NOT buoy observations)`
+                      : artifact.marine.source === 'scenario-override'
+                        ? 'DEMO SCENARIO OVERRIDE (Synthetic wave/wind test)'
+                        : 'Open-Meteo Marine & ERA5 (Model Estimate — NOT direct buoy measurements)'}
+                  </div>
+                  <div className="font-mono-data text-[var(--orca-muted)]">
+                    Tides: MODEL ESTIMATE (Astronomical Harmonics) · Forecast Ref: {artifact.marine.fetchedAtIso.slice(0, 16)}
+                  </div>
+                </div>
                 <SamudraOsfChart
                   key={`${artifact.id}-${artifact.defaultOsfParam}`}
                   marine={artifact.marine}
@@ -191,7 +204,15 @@ export const ArtifactCanvas: React.FC<ArtifactCanvasProps> = ({
 
             {/* 3. 30-Day Verified SST & Ocean Color */}
             {resolvedTab === 'sst_anomaly' && (
-              <div className="absolute inset-0 overflow-y-auto orca-scroll p-4 sm:p-5 z-10 bg-[var(--orca-canvas)]">
+              <div className="absolute inset-0 overflow-y-auto orca-scroll p-4 sm:p-5 z-10 bg-[var(--orca-canvas)] space-y-3">
+                <div className="rounded-xl border border-[var(--orca-glass-border)] bg-[var(--orca-seafoam)]/55 dark:bg-[#0B172A]/80 px-3.5 py-2.5 text-[11px] space-y-1">
+                  <div className="font-mono-data text-[var(--orca-ink)]">
+                    <strong>Earth Observation Provenance:</strong> NASA VIIRS / MODIS L3m Chlorophyll-a (cloud-masked days preserved as explicit gaps, zero interpolation) + Open-Meteo ERA5 SST baseline.
+                  </div>
+                  <div className="text-[var(--orca-muted)]">
+                    Scientific note: Chlorophyll-a indicates phytoplankton biomass and ocean fronts — it does <strong>not</strong> prove fish presence or fishing success without independent catch/CPUE validation.
+                  </div>
+                </div>
                 <CausalAnomalyChart
                   eo={artifact.eo}
                   harbor={artifact.harbor}

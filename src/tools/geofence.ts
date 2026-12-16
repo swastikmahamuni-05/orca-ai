@@ -102,8 +102,41 @@ export function evaluateGeofence(
 ): GeofenceResult {
   // Reference coordinates: in Palk Bay IMBL Drift scenario, evaluate active boat position 2.1 km from IMBL
   const isImblDrift = scenario === 'imbl_palk_bay';
-  const refLon = isImblDrift ? 79.403 : pfzZones[0]?.lon ?? harbor.lon;
-  const refLat = isImblDrift ? 9.318 : pfzZones[0]?.lat ?? harbor.lat;
+  const rawLon = isImblDrift ? 79.403 : pfzZones[0]?.lon ?? harbor.lon;
+  const rawLat = isImblDrift ? 9.318 : pfzZones[0]?.lat ?? harbor.lat;
+
+  const coordsValid =
+    typeof rawLat === 'number' &&
+    typeof rawLon === 'number' &&
+    Number.isFinite(rawLat) &&
+    Number.isFinite(rawLon) &&
+    rawLat >= -90 &&
+    rawLat <= 90 &&
+    rawLon >= -180 &&
+    rawLon <= 180;
+
+  if (!coordsValid) {
+    return {
+      nearestImblName: IMBL_SEGMENTS[0].name,
+      nearestImblDistanceKm: 0,
+      nearestImblPoint: IMBL_SEGMENTS[0].coordinates[0],
+      nearestMpaName: MARINE_PROTECTED_AREAS[0].name,
+      nearestMpaDistanceKm: 0,
+      insideMpa: false,
+      alerts: [
+        {
+          zoneName: 'Coordinate Validation',
+          zoneType: 'IMBL',
+          distanceKm: 0,
+          severity: 'CRITICAL',
+          message: `Invalid coordinates rejected (lat=${String(rawLat)}, lon=${String(rawLon)}). Valid bounds: lat [-90, 90], lon [-180, 180].`,
+        },
+      ],
+    };
+  }
+
+  const refLon = rawLon;
+  const refLat = rawLat;
 
   let nearestImblName = IMBL_SEGMENTS[0].name;
   let nearestImblDistanceKm = Infinity;
@@ -185,8 +218,8 @@ export function evaluateGeofence(
       message: insideMpa
         ? `Inside restricted ${nearestMpaName}. Trawling & mechanized gear prohibited.`
         : `Near ${nearestMpaName} (${nearestMpaDistanceKm.toFixed(
-            1,
-          )} km). Route must skirt sanctuary boundary.`,
+          1,
+        )} km). Route must skirt sanctuary boundary.`,
     });
   } else {
     alerts.push({
@@ -210,10 +243,10 @@ export function evaluateGeofence(
     alerts,
     driftPoint: isImblDrift
       ? {
-          lat: refLat,
-          lon: refLon,
-          label: 'Active Vessel Drift — 2.1 km W of IMBL',
-        }
+        lat: refLat,
+        lon: refLon,
+        label: 'Active Vessel Drift — 2.1 km W of IMBL',
+      }
       : undefined,
   };
 }

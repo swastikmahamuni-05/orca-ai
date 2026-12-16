@@ -1,0 +1,31 @@
+{
+  "model_id": "ORCA_MODEL_B_CHLOROPHYLL_FORECAST",
+  "evaluated_at": "2026-12-16T13:43:13.682449+00:00",
+  "status": "FEASIBILITY_ONLY_INSUFFICIENT_DATA",
+  "earthdata_auth_status": "AWAITING_CREDENTIALS",
+  "available_extracted_observations": 0,
+  "valid_cloud_free_days": 0,
+  "minimum_required_days": 30,
+  "blocker": "EARTHDATA_TOKEN is not configured in environment, so OB_CLOUD NetCDF granules (MODISA_L3m_CHL_NRT, VIIRSJ1_L3m_CHL_NRT, PACE_OCI_L3M_BGC_NRT) returned AWAITING_CREDENTIALS. Refusing to train on fabricated chlorophyll values.",
+  "feature_pipeline_spec": {
+    "lags": [
+      "chlor_a_lag1",
+      "chlor_a_lag3",
+      "chlor_a_7d_rolling_mean"
+    ],
+    "oceanographic_covariates": [
+      "sst_c",
+      "sst_anomaly_c",
+      "wind_speed_kmh",
+      "ekman_upwelling_proxy",
+      "current_speed_ms",
+      "cloud_cover_pct"
+    ],
+    "validation_strategy": "Chronological split (train / val / holdout) on gap-preserved cloud-masked daily series without linear interpolation leakage.",
+    "planned_baselines": [
+      "Persistence (Chl_t+1 = Chl_t)",
+      "Ridge Regression",
+      "Gradient Boosted Trees"
+    ]
+  }
+}

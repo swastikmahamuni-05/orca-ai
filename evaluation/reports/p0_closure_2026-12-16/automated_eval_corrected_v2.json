@@ -1,0 +1,57 @@
+{
+  "total_tests": 2405,
+  "passed": 2405,
+  "failed": 0,
+  "false_safe_count": 0,
+  "runners": [
+    {
+      "runner": "planner_eval",
+      "total": 220,
+      "passed": 220,
+      "failed": 0,
+      "false_safe_count": 0
+    },
+    {
+      "runner": "safety_eval",
+      "total": 949,
+      "passed": 949,
+      "failed": 0,
+      "false_safe_count": 0
+    },
+    {
+      "runner": "domain_tools_eval",
+      "total": 151,
+      "passed": 151,
+      "failed": 0,
+      "false_safe_count": 0
+    },
+    {
+      "runner": "critic_eval",
+      "total": 68,
+      "passed": 68,
+      "failed": 0,
+      "false_safe_count": 0
+    },
+    {
+      "runner": "synthesizer_eval",
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "false_safe_count": 0
+    },
+    {
+      "runner": "orchestration_eval",
+      "total": 1000,
+      "passed": 1000,
+      "failed": 0,
+      "false_safe_count": 0
+    },
+    {
+      "runner": "stress_eval",
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "false_safe_count": 0
+    }
+  ]
+}

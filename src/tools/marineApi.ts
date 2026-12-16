@@ -181,7 +181,65 @@ function applyScenarioOverrides(
 export async function fetchMarineForecast(
   harbor: Harbor,
   scenario: DemoScenarioId,
+  historicalReplayDate = '2026-12-14',
 ): Promise<MarineForecastResult> {
+  if (scenario === 'historical_replay') {
+    const res = await fetch(
+      `/api/demo/historical-replay?harborId=${encodeURIComponent(harbor.id)}&date=${encodeURIComponent(historicalReplayDate)}`,
+    );
+    if (!res.ok) {
+      const errJson = (await res.json().catch(() => ({}))) as { error?: string };
+      return {
+        harborId: harbor.id,
+        harborName: harbor.name,
+        source: 'unavailable',
+        fetchedAtIso: new Date().toISOString(),
+        timezone: 'Asia/Kolkata',
+        current: {
+          timeIso: new Date().toISOString().slice(0, 16),
+          hourLabel: '--:--',
+          dayHourLabel: 'Unavailable',
+          waveHeightM: Number.NaN,
+          wavePeriodS: 0,
+          waveDirectionDeg: 0,
+          swellHeightM: 0,
+          windSpeedKmh: Number.NaN,
+          windGustKmh: Number.NaN,
+          windDirectionDeg: 0,
+          currentSpeedMs: null,
+          currentDirectionDeg: null,
+          sstC: null,
+          cloudCoverPct: null,
+          tideHeightM: 0,
+          weatherCode: 0,
+          precipitationProb: 0,
+          thunderstormRisk: false,
+          waveSource: 'unavailable',
+        },
+        hourly24h: [],
+        hourly120h: [],
+        incoisOsf: null,
+        tideSourceNote:
+          errJson?.error ??
+          `Historical replay archive unavailable for ${harbor.name} (archive covers Ratnagiri only).`,
+        tomorrowMorningWindow: {
+          label: 'Unavailable',
+          maxWaveM: Number.NaN,
+          maxWindKmh: Number.NaN,
+          maxGustKmh: Number.NaN,
+          avgPeriodS: 0,
+          thunderstormHours: 0,
+        },
+        nextHighTide: { time: '--:--', heightM: 0 },
+        nextLowTide: { time: '--:--', heightM: 0 },
+        lightningAlert: false,
+        cycloneAdvisory: null,
+      };
+    }
+    const payload = (await res.json()) as { marine: MarineForecastResult };
+    return payload.marine;
+  }
+
   const offshoreKm = 14;
   const bearingRad = toRad(harbor.offshoreBearingDeg);
   const offshoreLat = harbor.lat + (offshoreKm / 111.32) * Math.cos(bearingRad);
@@ -299,15 +357,23 @@ export async function fetchMarineForecast(
         const precip = Number(wJson?.hourly?.precipitation_probability?.[i] ?? 0);
         const cloud = Number(wJson?.hourly?.cloud_cover?.[i]);
 
-        // Prioritize verified INCOIS THREDDS WaveWatch-III / Currents / SST when within ±100 min window
+        // Prioritize verified INCOIS THREDDS WaveWatch-III when aligned; use conservative max if sources conflict (>= 0.5m)
         const hasIncoisWave = incoisPt?.waveHeightM !== null && incoisPt?.waveHeightM !== undefined;
         if (hasIncoisWave) usedIncoisWw3 = true;
 
-        const waveHeightM = hasIncoisWave
-          ? incoisPt!.waveHeightM!
-          : Number.isFinite(omWaveH)
-            ? Number(omWaveH.toFixed(2))
-            : 0;
+        const waveHeightM =
+          hasIncoisWave && Number.isFinite(omWaveH)
+            ? Number(
+                (Math.abs(incoisPt!.waveHeightM! - omWaveH) >= 0.5
+                  ? Math.max(incoisPt!.waveHeightM!, omWaveH)
+                  : incoisPt!.waveHeightM!
+                ).toFixed(2),
+              )
+            : hasIncoisWave
+              ? incoisPt!.waveHeightM!
+              : Number.isFinite(omWaveH)
+                ? Number(omWaveH.toFixed(2))
+                : Number.NaN;
 
         const swellHeightM =
           incoisPt?.swellHeightM !== null && incoisPt?.swellHeightM !== undefined

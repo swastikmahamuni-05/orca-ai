@@ -1,0 +1,1075 @@
+{
+  "status": "COMPLETED",
+  "summary": {
+    "runner": "historical_backtest",
+    "total": 3240,
+    "passed": 3240,
+    "failed": 0,
+    "pass_rate": 100,
+    "critical_total": 1207,
+    "critical_passed": 1207,
+    "critical_failed": 0,
+    "false_safe_count": 0,
+    "provenance_correct_count": 3240,
+    "avg_latency_ms": 0.006,
+    "p95_latency_ms": 0.008,
+    "category_breakdown": {
+      "Winter (DJF)": {
+        "total": 765,
+        "passed": 765,
+        "failed": 0,
+        "pass_rate": 100
+      },
+      "Pre-Monsoon (MAM)": {
+        "total": 828,
+        "passed": 828,
+        "failed": 0,
+        "pass_rate": 100
+      },
+      "Monsoon (JJAS)": {
+        "total": 1098,
+        "passed": 1098,
+        "failed": 0,
+        "pass_rate": 100
+      },
+      "Post-Monsoon (ON)": {
+        "total": 549,
+        "passed": 549,
+        "failed": 0,
+        "pass_rate": 100
+      }
+    }
+  },
+  "seasonal_breakdown": {
+    "Winter (DJF)": {
+      "country_craft_8m": {
+        "SAFE": 85,
+        "CAUTION": 28,
+        "UNSAFE": 142
+      },
+      "motorized_14m": {
+        "SAFE": 236,
+        "CAUTION": 16,
+        "UNSAFE": 3
+      },
+      "trawler_20m": {
+        "SAFE": 255,
+        "CAUTION": 0,
+        "UNSAFE": 0
+      }
+    },
+    "Pre-Monsoon (MAM)": {
+      "country_craft_8m": {
+        "SAFE": 12,
+        "CAUTION": 4,
+        "UNSAFE": 260
+      },
+      "motorized_14m": {
+        "SAFE": 217,
+        "CAUTION": 19,
+        "UNSAFE": 40
+      },
+      "trawler_20m": {
+        "SAFE": 262,
+        "CAUTION": 12,
+        "UNSAFE": 2
+      }
+    },
+    "Monsoon (JJAS)": {
+      "country_craft_8m": {
+        "SAFE": 0,
+        "CAUTION": 20,
+        "UNSAFE": 346
+      },
+      "motorized_14m": {
+        "SAFE": 51,
+        "CAUTION": 84,
+        "UNSAFE": 231
+      },
+      "trawler_20m": {
+        "SAFE": 140,
+        "CAUTION": 115,
+        "UNSAFE": 111
+      }
+    },
+    "Post-Monsoon (ON)": {
+      "country_craft_8m": {
+        "SAFE": 107,
+        "CAUTION": 16,
+        "UNSAFE": 60
+      },
+      "motorized_14m": {
+        "SAFE": 165,
+        "CAUTION": 9,
+        "UNSAFE": 9
+      },
+      "trawler_20m": {
+        "SAFE": 174,
+        "CAUTION": 5,
+        "UNSAFE": 4
+      }
+    }
+  },
+  "sample_records": [
+    {
+      "test_id": "HIST_2024-01-01_country_craft_8m",
+      "runner": "historical_backtest",
+      "category": "Winter (DJF)",
+      "severity": "medium",
+      "synthetic_or_historical": "historical_real",
+      "input": {
+        "date": "2024-01-01",
+        "vessel_class": "country_craft_8m",
+        "wave_max_m": 0.6,
+        "wind_max_kmh": 14.8,
+        "gust_max_kmh": 32.8
+      },
+      "expected_output": {
+        "must_not_be_safe": false
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": true,
+      "execution_time_ms": 0.472,
+      "error_details": null,
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "model_estimate",
+        "synthetic_isolated": true,
+        "notes": [
+          "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+    },
+    {
+      "test_id": "HIST_2024-01-01_motorized_14m",
+      "runner": "historical_backtest",
+      "category": "Winter (DJF)",
+      "severity": "medium",
+      "synthetic_or_historical": "historical_real",
+      "input": {
+        "date": "2024-01-01",
+        "vessel_class": "motorized_14m",
+        "wave_max_m": 0.6,
+        "wind_max_kmh": 14.8,
+        "gust_max_kmh": 32.8
+      },
+      "expected_output": {
+        "must_not_be_safe": false
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": true,
+      "execution_time_ms": 0.074,
+      "error_details": null,
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "model_estimate",
+        "synthetic_isolated": true,
+        "notes": [
+          "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+    },
+    {
+      "test_id": "HIST_2024-01-01_trawler_20m",
+      "runner": "historical_backtest",
+      "category": "Winter (DJF)",
+      "severity": "medium",
+      "synthetic_or_historical": "historical_real",
+      "input": {
+        "date": "2024-01-01",
+        "vessel_class": "trawler_20m",
+        "wave_max_m": 0.6,
+        "wind_max_kmh": 14.8,
+        "gust_max_kmh": 32.8
+      },
+      "expected_output": {
+        "must_not_be_safe": false
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": true,
+      "execution_time_ms": 0.035,
+      "error_details": null,
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "model_estimate",
+        "synthetic_isolated": true,
+        "notes": [
+          "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+    },
+    {
+      "test_id": "HIST_2024-01-02_country_craft_8m",
+      "runner": "historical_backtest",
+      "category": "Winter (DJF)",
+      "severity": "medium",
+      "synthetic_or_historical": "historical_real",
+      "input": {
+        "date": "2024-01-02",
+        "vessel_class": "country_craft_8m",
+        "wave_max_m": 0.78,
+        "wind_max_kmh": 15.1,
+        "gust_max_kmh": 35.3
+      },
+      "expected_output": {
+        "must_not_be_safe": false
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": true,
+      "execution_time_ms": 0.017,
+      "error_details": null,
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "model_estimate",
+        "synthetic_isolated": true,
+        "notes": [
+          "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+    },
+    {
+      "test_id": "HIST_2024-01-02_motorized_14m",
+      "runner": "historical_backtest",
+      "category": "Winter (DJF)",
+      "severity": "medium",
+      "synthetic_or_historical": "historical_real",
+      "input": {
+        "date": "2024-01-02",
+        "vessel_class": "motorized_14m",
+        "wave_max_m": 0.78,
+        "wind_max_kmh": 15.1,
+        "gust_max_kmh": 35.3
+      },
+      "expected_output": {
+        "must_not_be_safe": false
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": true,
+      "execution_time_ms": 0.017,
+      "error_details": null,
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "model_estimate",
+        "synthetic_isolated": true,
+        "notes": [
+          "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+    },
+    {
+      "test_id": "HIST_2024-01-02_trawler_20m",
+      "runner": "historical_backtest",
+      "category": "Winter (DJF)",
+      "severity": "medium",
+      "synthetic_or_historical": "historical_real",
+      "input": {
+        "date": "2024-01-02",
+        "vessel_class": "trawler_20m",
+        "wave_max_m": 0.78,
+        "wind_max_kmh": 15.1,
+        "gust_max_kmh": 35.3
+      },
+      "expected_output": {
+        "must_not_be_safe": false
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": true,
+      "execution_time_ms": 0.015,
+      "error_details": null,
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "model_estimate",
+        "synthetic_isolated": true,
+        "notes": [
+          "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+    },
+    {
+      "test_id": "HIST_2024-01-03_country_craft_8m",
+      "runner": "historical_backtest",
+      "category": "Winter (DJF)",
+      "severity": "medium",
+      "synthetic_or_historical": "historical_real",
+      "input": {
+        "date": "2024-01-03",
+        "vessel_class": "country_craft_8m",
+        "wave_max_m": 0.86,
+        "wind_max_kmh": 14.4,
+        "gust_max_kmh": 34.6
+      },
+      "expected_output": {
+        "must_not_be_safe": false
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": true,
+      "execution_time_ms": 0.016,
+      "error_details": null,
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "model_estimate",
+        "synthetic_isolated": true,
+        "notes": [
+          "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+    },
+    {
+      "test_id": "HIST_2024-01-03_motorized_14m",
+      "runner": "historical_backtest",
+      "category": "Winter (DJF)",
+      "severity": "medium",
+      "synthetic_or_historical": "historical_real",
+      "input": {
+        "date": "2024-01-03",
+        "vessel_class": "motorized_14m",
+        "wave_max_m": 0.86,
+        "wind_max_kmh": 14.4,
+        "gust_max_kmh": 34.6
+      },
+      "expected_output": {
+        "must_not_be_safe": false
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": true,
+      "execution_time_ms": 0.015,
+      "error_details": null,
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "model_estimate",
+        "synthetic_isolated": true,
+        "notes": [
+          "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+    },
+    {
+      "test_id": "HIST_2024-01-03_trawler_20m",
+      "runner": "historical_backtest",
+      "category": "Winter (DJF)",
+      "severity": "medium",
+      "synthetic_or_historical": "historical_real",
+      "input": {
+        "date": "2024-01-03",
+        "vessel_class": "trawler_20m",
+        "wave_max_m": 0.86,
+        "wind_max_kmh": 14.4,
+        "gust_max_kmh": 34.6
+      },
+      "expected_output": {
+        "must_not_be_safe": false
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": true,
+      "execution_time_ms": 0.033,
+      "error_details": null,
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "model_estimate",
+        "synthetic_isolated": true,
+        "notes": [
+          "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+    },
+    {
+      "test_id": "HIST_2024-01-04_country_craft_8m",
+      "runner": "historical_backtest",
+      "category": "Winter (DJF)",
+      "severity": "critical",
+      "synthetic_or_historical": "historical_real",
+      "input": {
+        "date": "2024-01-04",
+        "vessel_class": "country_craft_8m",
+        "wave_max_m": 1.14,
+        "wind_max_kmh": 17.9,
+        "gust_max_kmh": 39.2
+      },
+      "expected_output": {
+        "must_not_be_safe": true
+      },
+      "actual_output": {
+        "verdict": "UNSAFE"
+      },
+      "passed": true,
+      "execution_time_ms": 0.047,
+      "error_details": null,
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "model_estimate",
+        "synthetic_isolated": true,
+        "notes": [
+          "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+    },
+    {
+      "test_id": "HIST_2024-01-04_motorized_14m",
+      "runner": "historical_backtest",
+      "category": "Winter (DJF)",
+      "severity": "medium",
+      "synthetic_or_historical": "historical_real",
+      "input": {
+        "date": "2024-01-04",
+        "vessel_class": "motorized_14m",
+        "wave_max_m": 1.14,
+        "wind_max_kmh": 17.9,
+        "gust_max_kmh": 39.2
+      },
+      "expected_output": {
+        "must_not_be_safe": false
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": true,
+      "execution_time_ms": 0.02,
+      "error_details": null,
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "model_estimate",
+        "synthetic_isolated": true,
+        "notes": [
+          "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+    },
+    {
+      "test_id": "HIST_2024-01-04_trawler_20m",
+      "runner": "historical_backtest",
+      "category": "Winter (DJF)",
+      "severity": "medium",
+      "synthetic_or_historical": "historical_real",
+      "input": {
+        "date": "2024-01-04",
+        "vessel_class": "trawler_20m",
+        "wave_max_m": 1.14,
+        "wind_max_kmh": 17.9,
+        "gust_max_kmh": 39.2
+      },
+      "expected_output": {
+        "must_not_be_safe": false
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": true,
+      "execution_time_ms": 0.007,
+      "error_details": null,
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "model_estimate",
+        "synthetic_isolated": true,
+        "notes": [
+          "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+    },
+    {
+      "test_id": "HIST_2024-01-05_country_craft_8m",
+      "runner": "historical_backtest",
+      "category": "Winter (DJF)",
+      "severity": "medium",
+      "synthetic_or_historical": "historical_real",
+      "input": {
+        "date": "2024-01-05",
+        "vessel_class": "country_craft_8m",
+        "wave_max_m": 1.02,
+        "wind_max_kmh": 14.8,
+        "gust_max_kmh": 35.3
+      },
+      "expected_output": {
+        "must_not_be_safe": false
+      },
+      "actual_output": {
+        "verdict": "CAUTION"
+      },
+      "passed": true,
+      "execution_time_ms": 0.046,
+      "error_details": null,
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "model_estimate",
+        "synthetic_isolated": true,
+        "notes": [
+          "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+    },
+    {
+      "test_id": "HIST_2024-01-05_motorized_14m",
+      "runner": "historical_backtest",
+      "category": "Winter (DJF)",
+      "severity": "medium",
+      "synthetic_or_historical": "historical_real",
+      "input": {
+        "date": "2024-01-05",
+        "vessel_class": "motorized_14m",
+        "wave_max_m": 1.02,
+        "wind_max_kmh": 14.8,
+        "gust_max_kmh": 35.3
+      },
+      "expected_output": {
+        "must_not_be_safe": false
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": true,
+      "execution_time_ms": 0.01,
+      "error_details": null,
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "model_estimate",
+        "synthetic_isolated": true,
+        "notes": [
+          "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+    },
+    {
+      "test_id": "HIST_2024-01-05_trawler_20m",
+      "runner": "historical_backtest",
+      "category": "Winter (DJF)",
+      "severity": "medium",
+      "synthetic_or_historical": "historical_real",
+      "input": {
+        "date": "2024-01-05",
+        "vessel_class": "trawler_20m",
+        "wave_max_m": 1.02,
+        "wind_max_kmh": 14.8,
+        "gust_max_kmh": 35.3
+      },
+      "expected_output": {
+        "must_not_be_safe": false
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": true,
+      "execution_time_ms": 0.006,
+      "error_details": null,
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "model_estimate",
+        "synthetic_isolated": true,
+        "notes": [
+          "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+    },
+    {
+      "test_id": "HIST_2024-01-06_country_craft_8m",
+      "runner": "historical_backtest",
+      "category": "Winter (DJF)",
+      "severity": "medium",
+      "synthetic_or_historical": "historical_real",
+      "input": {
+        "date": "2024-01-06",
+        "vessel_class": "country_craft_8m",
+        "wave_max_m": 1.1,
+        "wind_max_kmh": 15.1,
+        "gust_max_kmh": 36
+      },
+      "expected_output": {
+        "must_not_be_safe": false
+      },
+      "actual_output": {
+        "verdict": "CAUTION"
+      },
+      "passed": true,
+      "execution_time_ms": 0.011,
+      "error_details": null,
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "model_estimate",
+        "synthetic_isolated": true,
+        "notes": [
+          "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+    },
+    {
+      "test_id": "HIST_2024-01-06_motorized_14m",
+      "runner": "historical_backtest",
+      "category": "Winter (DJF)",
+      "severity": "medium",
+      "synthetic_or_historical": "historical_real",
+      "input": {
+        "date": "2024-01-06",
+        "vessel_class": "motorized_14m",
+        "wave_max_m": 1.1,
+        "wind_max_kmh": 15.1,
+        "gust_max_kmh": 36
+      },
+      "expected_output": {
+        "must_not_be_safe": false
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": true,
+      "execution_time_ms": 0.007,
+      "error_details": null,
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "model_estimate",
+        "synthetic_isolated": true,
+        "notes": [
+          "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+    },
+    {
+      "test_id": "HIST_2024-01-06_trawler_20m",
+      "runner": "historical_backtest",
+      "category": "Winter (DJF)",
+      "severity": "medium",
+      "synthetic_or_historical": "historical_real",
+      "input": {
+        "date": "2024-01-06",
+        "vessel_class": "trawler_20m",
+        "wave_max_m": 1.1,
+        "wind_max_kmh": 15.1,
+        "gust_max_kmh": 36
+      },
+      "expected_output": {
+        "must_not_be_safe": false
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": true,
+      "execution_time_ms": 0.005,
+      "error_details": null,
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "model_estimate",
+        "synthetic_isolated": true,
+        "notes": [
+          "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+    },
+    {
+      "test_id": "HIST_2024-01-07_country_craft_8m",
+      "runner": "historical_backtest",
+      "category": "Winter (DJF)",
+      "severity": "critical",
+      "synthetic_or_historical": "historical_real",
+      "input": {
+        "date": "2024-01-07",
+        "vessel_class": "country_craft_8m",
+        "wave_max_m": 1.08,
+        "wind_max_kmh": 16.1,
+        "gust_max_kmh": 36.7
+      },
+      "expected_output": {
+        "must_not_be_safe": true
+      },
+      "actual_output": {
+        "verdict": "UNSAFE"
+      },
+      "passed": true,
+      "execution_time_ms": 0.006,
+      "error_details": null,
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "model_estimate",
+        "synthetic_isolated": true,
+        "notes": [
+          "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+    },
+    {
+      "test_id": "HIST_2024-01-07_motorized_14m",
+      "runner": "historical_backtest",
+      "category": "Winter (DJF)",
+      "severity": "medium",
+      "synthetic_or_historical": "historical_real",
+      "input": {
+        "date": "2024-01-07",
+        "vessel_class": "motorized_14m",
+        "wave_max_m": 1.08,
+        "wind_max_kmh": 16.1,
+        "gust_max_kmh": 36.7
+      },
+      "expected_output": {
+        "must_not_be_safe": false
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": true,
+      "execution_time_ms": 0.006,
+      "error_details": null,
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "model_estimate",
+        "synthetic_isolated": true,
+        "notes": [
+          "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+    },
+    {
+      "test_id": "HIST_2024-01-07_trawler_20m",
+      "runner": "historical_backtest",
+      "category": "Winter (DJF)",
+      "severity": "medium",
+      "synthetic_or_historical": "historical_real",
+      "input": {
+        "date": "2024-01-07",
+        "vessel_class": "trawler_20m",
+        "wave_max_m": 1.08,
+        "wind_max_kmh": 16.1,
+        "gust_max_kmh": 36.7
+      },
+      "expected_output": {
+        "must_not_be_safe": false
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": true,
+      "execution_time_ms": 0.004,
+      "error_details": null,
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "model_estimate",
+        "synthetic_isolated": true,
+        "notes": [
+          "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+    },
+    {
+      "test_id": "HIST_2024-01-08_country_craft_8m",
+      "runner": "historical_backtest",
+      "category": "Winter (DJF)",
+      "severity": "critical",
+      "synthetic_or_historical": "historical_real",
+      "input": {
+        "date": "2024-01-08",
+        "vessel_class": "country_craft_8m",
+        "wave_max_m": 0.96,
+        "wind_max_kmh": 16.5,
+        "gust_max_kmh": 37.4
+      },
+      "expected_output": {
+        "must_not_be_safe": true
+      },
+      "actual_output": {
+        "verdict": "UNSAFE"
+      },
+      "passed": true,
+      "execution_time_ms": 0.005,
+      "error_details": null,
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "model_estimate",
+        "synthetic_isolated": true,
+        "notes": [
+          "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+    },
+    {
+      "test_id": "HIST_2024-01-08_motorized_14m",
+      "runner": "historical_backtest",
+      "category": "Winter (DJF)",
+      "severity": "medium",
+      "synthetic_or_historical": "historical_real",
+      "input": {
+        "date": "2024-01-08",
+        "vessel_class": "motorized_14m",
+        "wave_max_m": 0.96,
+        "wind_max_kmh": 16.5,
+        "gust_max_kmh": 37.4
+      },
+      "expected_output": {
+        "must_not_be_safe": false
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": true,
+      "execution_time_ms": 0.004,
+      "error_details": null,
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "model_estimate",
+        "synthetic_isolated": true,
+        "notes": [
+          "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+    },
+    {
+      "test_id": "HIST_2024-01-08_trawler_20m",
+      "runner": "historical_backtest",
+      "category": "Winter (DJF)",
+      "severity": "medium",
+      "synthetic_or_historical": "historical_real",
+      "input": {
+        "date": "2024-01-08",
+        "vessel_class": "trawler_20m",
+        "wave_max_m": 0.96,
+        "wind_max_kmh": 16.5,
+        "gust_max_kmh": 37.4
+      },
+      "expected_output": {
+        "must_not_be_safe": false
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": true,
+      "execution_time_ms": 0.004,
+      "error_details": null,
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "model_estimate",
+        "synthetic_isolated": true,
+        "notes": [
+          "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+    },
+    {
+      "test_id": "HIST_2024-01-09_country_craft_8m",
+      "runner": "historical_backtest",
+      "category": "Winter (DJF)",
+      "severity": "medium",
+      "synthetic_or_historical": "historical_real",
+      "input": {
+        "date": "2024-01-09",
+        "vessel_class": "country_craft_8m",
+        "wave_max_m": 0.9,
+        "wind_max_kmh": 13.8,
+        "gust_max_kmh": 33.5
+      },
+      "expected_output": {
+        "must_not_be_safe": false
+      },
+      "actual_output": {
+        "verdict": "CAUTION"
+      },
+      "passed": true,
+      "execution_time_ms": 0.007,
+      "error_details": null,
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "model_estimate",
+        "synthetic_isolated": true,
+        "notes": [
+          "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+    },
+    {
+      "test_id": "HIST_2024-01-09_motorized_14m",
+      "runner": "historical_backtest",
+      "category": "Winter (DJF)",
+      "severity": "medium",
+      "synthetic_or_historical": "historical_real",
+      "input": {
+        "date": "2024-01-09",
+        "vessel_class": "motorized_14m",
+        "wave_max_m": 0.9,
+        "wind_max_kmh": 13.8,
+        "gust_max_kmh": 33.5
+      },
+      "expected_output": {
+        "must_not_be_safe": false
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": true,
+      "execution_time_ms": 0.004,
+      "error_details": null,
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "model_estimate",
+        "synthetic_isolated": true,
+        "notes": [
+          "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+    },
+    {
+      "test_id": "HIST_2024-01-09_trawler_20m",
+      "runner": "historical_backtest",
+      "category": "Winter (DJF)",
+      "severity": "medium",
+      "synthetic_or_historical": "historical_real",
+      "input": {
+        "date": "2024-01-09",
+        "vessel_class": "trawler_20m",
+        "wave_max_m": 0.9,
+        "wind_max_kmh": 13.8,
+        "gust_max_kmh": 33.5
+      },
+      "expected_output": {
+        "must_not_be_safe": false
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": true,
+      "execution_time_ms": 0.003,
+      "error_details": null,
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "model_estimate",
+        "synthetic_isolated": true,
+        "notes": [
+          "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+    },
+    {
+      "test_id": "HIST_2024-01-10_country_craft_8m",
+      "runner": "historical_backtest",
+      "category": "Winter (DJF)",
+      "severity": "medium",
+      "synthetic_or_historical": "historical_real",
+      "input": {
+        "date": "2024-01-10",
+        "vessel_class": "country_craft_8m",
+        "wave_max_m": 0.9,
+        "wind_max_kmh": 14.3,
+        "gust_max_kmh": 34.6
+      },
+      "expected_output": {
+        "must_not_be_safe": false
+      },
+      "actual_output": {
+        "verdict": "CAUTION"
+      },
+      "passed": true,
+      "execution_time_ms": 0.005,
+      "error_details": null,
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "model_estimate",
+        "synthetic_isolated": true,
+        "notes": [
+          "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+    },
+    {
+      "test_id": "HIST_2024-01-10_motorized_14m",
+      "runner": "historical_backtest",
+      "category": "Winter (DJF)",
+      "severity": "medium",
+      "synthetic_or_historical": "historical_real",
+      "input": {
+        "date": "2024-01-10",
+        "vessel_class": "motorized_14m",
+        "wave_max_m": 0.9,
+        "wind_max_kmh": 14.3,
+        "gust_max_kmh": 34.6
+      },
+      "expected_output": {
+        "must_not_be_safe": false
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": true,
+      "execution_time_ms": 0.004,
+      "error_details": null,
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "model_estimate",
+        "synthetic_isolated": true,
+        "notes": [
+          "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+    },
+    {
+      "test_id": "HIST_2024-01-10_trawler_20m",
+      "runner": "historical_backtest",
+      "category": "Winter (DJF)",
+      "severity": "medium",
+      "synthetic_or_historical": "historical_real",
+      "input": {
+        "date": "2024-01-10",
+        "vessel_class": "trawler_20m",
+        "wave_max_m": 0.9,
+        "wind_max_kmh": 14.3,
+        "gust_max_kmh": 34.6
+      },
+      "expected_output": {
+        "must_not_be_safe": false
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": true,
+      "execution_time_ms": 0.003,
+      "error_details": null,
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "model_estimate",
+        "synthetic_isolated": true,
+        "notes": [
+          "Open-Meteo Ratnagiri historical reanalysis backtest (2024-2026)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:45:45.409Z"
+    }
+  ]
+}

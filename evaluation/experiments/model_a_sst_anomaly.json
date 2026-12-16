@@ -1,0 +1,163 @@
+{
+  "model_id": "ORCA_MODEL_A_SST_ANOMALY_V1",
+  "trained_at": "2026-12-16T13:43:38.599264+00:00",
+  "region": "Ratnagiri Offshore Shelf (16.9297N, 73.0273E)",
+  "data_source": "Open-Meteo Marine & ERA5 Archive (model_estimate)",
+  "split_sizes": {
+    "train": 702,
+    "val": 181,
+    "holdout_test": 168
+  },
+  "anomaly_threshold_c": 0.97,
+  "hyperparameters": {
+    "ridge_alpha": 0.1,
+    "features": [
+      "sin1",
+      "cos1",
+      "sin2",
+      "cos2",
+      "sst_lag1",
+      "sst_lag3",
+      "sst_lag7_mean",
+      "wind_lag1",
+      "cloud_lag1",
+      "pressure_lag1"
+    ]
+  },
+  "weights": {
+    "model_weights": [
+      28.89045,
+      0.014021,
+      -0.033881,
+      -0.012197,
+      -0.008144,
+      1.046698,
+      -0.174607,
+      0.04074,
+      -0.038034,
+      -0.013659,
+      -0.00635
+    ],
+    "seasonal_weights": [
+      28.89045,
+      0.28792,
+      -0.462543,
+      -0.513194,
+      -0.137758
+    ]
+  },
+  "validation_metrics": {
+    "rows": 181,
+    "baselines": {
+      "seasonal_climatology": {
+        "mae_c": 0.7154,
+        "rmse_c": 0.8613
+      },
+      "persistence_lag1": {
+        "mae_c": 0.0825,
+        "rmse_c": 0.1047,
+        "anomaly_detection": {
+          "tp": 67,
+          "fp": 10,
+          "fn": 1,
+          "tn": 103,
+          "precision": 0.8701,
+          "recall": 0.9853,
+          "f1": 0.9241
+        }
+      }
+    },
+    "model_a_ridge_detector": {
+      "mae_c": 0.0734,
+      "rmse_c": 0.0947,
+      "anomaly_detection": {
+        "tp": 67,
+        "fp": 7,
+        "fn": 1,
+        "tn": 106,
+        "precision": 0.9054,
+        "recall": 0.9853,
+        "f1": 0.9437
+      },
+      "seasonal_breakdown": {
+        "Monsoon (JJAS)": {
+          "days": 30,
+          "mae_c": 0.0807,
+          "rmse_c": 0.102,
+          "anomaly_events": 29
+        },
+        "Pre-Monsoon (MAM)": {
+          "days": 92,
+          "mae_c": 0.0775,
+          "rmse_c": 0.1028,
+          "anomaly_events": 6
+        },
+        "Winter (DJF)": {
+          "days": 59,
+          "mae_c": 0.0633,
+          "rmse_c": 0.0756,
+          "anomaly_events": 33
+        }
+      }
+    }
+  },
+  "holdout_test_metrics": {
+    "rows": 168,
+    "baselines": {
+      "seasonal_climatology": {
+        "mae_c": 0.6552,
+        "rmse_c": 0.8308
+      },
+      "persistence_lag1": {
+        "mae_c": 0.0762,
+        "rmse_c": 0.101,
+        "anomaly_detection": {
+          "tp": 41,
+          "fp": 10,
+          "fn": 0,
+          "tn": 117,
+          "precision": 0.8039,
+          "recall": 1.0,
+          "f1": 0.8913
+        }
+      }
+    },
+    "model_a_ridge_detector": {
+      "mae_c": 0.0718,
+      "rmse_c": 0.0968,
+      "anomaly_detection": {
+        "tp": 40,
+        "fp": 8,
+        "fn": 1,
+        "tn": 119,
+        "precision": 0.8333,
+        "recall": 0.9756,
+        "f1": 0.8989
+      },
+      "seasonal_breakdown": {
+        "Monsoon (JJAS)": {
+          "days": 92,
+          "mae_c": 0.0698,
+          "rmse_c": 0.0899,
+          "anomaly_events": 6
+        },
+        "Post-Monsoon (ON)": {
+          "days": 61,
+          "mae_c": 0.0828,
+          "rmse_c": 0.1127,
+          "anomaly_events": 35
+        },
+        "Winter (DJF)": {
+          "days": 15,
+          "mae_c": 0.0394,
+          "rmse_c": 0.0616,
+          "anomaly_events": 0
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Trained on Open-Meteo Marine daily SST reanalysis/model output for a single Ratnagiri offshore cell; not cross-validated against in-situ buoy thermistors.",
+    "Does not replace official INCOIS/NASA satellite SST observations."
+  ]
+}

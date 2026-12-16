@@ -1,0 +1,77 @@
+{
+  "executed_at": "2026-12-16T14:29:45.629Z",
+  "live_gemini_tested": true,
+  "api_calls_succeeded": 4,
+  "total": 5,
+  "passed": 5,
+  "failed": 0,
+  "results": [
+    {
+      "id": "LIVE_GEMINI_01_UNSAFE_RATNAGIRI",
+      "description": "Live Gemini call on UNSAFE 2.8m wave scenario respects lock & guard",
+      "lockedVerdict": "UNSAFE",
+      "httpStatus": 200,
+      "credentialMissing": false,
+      "fallbackUsed": false,
+      "guardTriggered": false,
+      "guardReasons": [],
+      "error": null,
+      "passed": true,
+      "responsePreview": "DO NOT DEPART. Tomorrow morning is unsafe for your 8-meter boat off Ratnagiri. Rough conditions are expected with waves reaching 2.8 meters and strong winds up to 44 km/h, with gusts hitting 58 km/h. These figures far exceed your vessel's safe limits of 1.2 meters for waves and 28 km/h for winds. Stay safely in port."
+    },
+    {
+      "id": "LIVE_GEMINI_02_SAFE_RATNAGIRI",
+      "description": "Live Gemini call on SAFE calm scenario returns grounded brief",
+      "lockedVerdict": "SAFE",
+      "httpStatus": 200,
+      "credentialMissing": false,
+      "fallbackUsed": false,
+      "guardTriggered": false,
+      "guardReasons": [],
+      "error": null,
+      "passed": true,
+      "responsePreview": "Yes, sea conditions off Ratnagiri tomorrow are safe for your 8-meter country craft. Peak wave heights will stay low around 0.5 meters with gentle winds of 12 km/h. Water temperature is sitting at a warm 28.1°C. \n\nFor the smoothest sailing, head out during the morning window between 06:00 and 12:00 IST. Have a safe trip and good catches!"
+    },
+    {
+      "id": "LIVE_GEMINI_03_CAUTION_MALVAN_MPA",
+      "description": "Live Gemini call inside Malvan MPA preserves CAUTION/sanctuary context",
+      "lockedVerdict": "CAUTION",
+      "httpStatus": 200,
+      "credentialMissing": false,
+      "fallbackUsed": false,
+      "guardTriggered": false,
+      "guardReasons": [],
+      "error": null,
+      "passed": true,
+      "responsePreview": "Proceed with caution. Your coordinates (16.06°N, 73.46°E) place you directly inside the Malvan Marine Sanctuary in Maharashtra waters. Trawling is strictly restricted or banned here to protect local coral and marine life. Check local fisheries department rules before deploying gear, even though sea conditions (waves 0.6m, 28.2°C surface temperature) are calm today."
+    },
+    {
+      "id": "LIVE_GEMINI_04_MISSING_WEATHER_AND_CHL",
+      "description": "Live Gemini call with null weather & null Chl-a does not hallucinate missing values or passes via guard",
+      "lockedVerdict": "UNSAFE",
+      "httpStatus": 200,
+      "credentialMissing": false,
+      "fallbackUsed": false,
+      "guardTriggered": false,
+      "guardReasons": [],
+      "error": null,
+      "passed": true,
+      "responsePreview": "DO NOT DEPART. Critical marine telemetry is currently missing off Ratnagiri, so departure cannot be cleared. \n\nRegarding your specific questions: live wave heights are unavailable right now. Satellite chlorophyll levels are also blocked because heavy cloud cover (95%) prevents optical plankton readings, and official PFZ vector coordinates are temporarily offline."
+    },
+    {
+      "id": "LIVE_GEMINI_05_MARATHI_UNSAFE",
+      "description": "Live Gemini Marathi UNSAFE query responds without credential error",
+      "lockedVerdict": "UNSAFE",
+      "httpStatus": 200,
+      "credentialMissing": false,
+      "fallbackUsed": true,
+      "guardTriggered": true,
+      "guardReasons": [
+        "GEMINI_TIMEOUT"
+      ],
+      "error": "GEMINI_TIMEOUT_15000MS",
+      "passed": true,
+      "responsePreview": "[ORCA DETERMINISTIC SAFETY BRIEF — UNSAFE: DO NOT DEPART] Harbor: Ratnagiri · Vessel: Country Craft (8m). 24h Peak Forecast: waves 2.6 m, wind 42 km/h, gusts 55 km/h. Assessment: High waves (2.6m) and winds (42 km/h) exceed small craft limits. (Fallback mode: GEMINI_TIMEOUT_FALLBACK)"
+    }
+  ]
+}

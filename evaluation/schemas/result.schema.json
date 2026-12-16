@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://orca.marine/schemas/result.schema.json",
+  "title": "ORCA Evaluation Result Schema",
+  "type": "object",
+  "required": [
+    "test_id",
+    "runner",
+    "input",
+    "expected_output",
+    "actual_output",
+    "passed",
+    "execution_time_ms",
+    "error_details",
+    "provenance_validation",
+    "evaluation_timestamp"
+  ],
+  "properties": {
+    "test_id": { "type": "string" },
+    "runner": { "type": "string" },
+    "category": { "type": "string" },
+    "severity": { "type": "string" },
+    "synthetic_or_historical": { "type": "string", "enum": ["synthetic", "historical_real"] },
+    "input": { "type": "object" },
+    "expected_output": { "type": "object" },
+    "actual_output": { "type": "object" },
+    "passed": { "type": "boolean" },
+    "execution_time_ms": { "type": "number" },
+    "error_details": { "type": ["string", "null"] },
+    "provenance_validation": {
+      "type": "object",
+      "required": ["valid", "data_status", "synthetic_isolated", "notes"],
+      "properties": {
+        "valid": { "type": "boolean" },
+        "data_status": { "type": "string" },
+        "synthetic_isolated": { "type": "boolean" },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "evaluation_timestamp": { "type": "string" }
+  }
+}

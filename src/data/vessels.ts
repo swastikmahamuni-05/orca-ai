@@ -55,5 +55,6 @@ export const VESSEL_CLASSES: VesselClass[] = [
 ];
 
 export function getVesselClass(id: VesselClassId): VesselClass {
-  return VESSEL_CLASSES.find((v) => v.id === id) ?? VESSEL_CLASSES[1];
+  // Fail conservatively to the strictest small-craft envelope (country_craft_8m) if an unknown vessel ID is supplied.
+  return VESSEL_CLASSES.find((v) => v.id === id) ?? VESSEL_CLASSES[0];
 }

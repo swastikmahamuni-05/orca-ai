@@ -54,6 +54,9 @@ function resolveHarbor(
     return { harbor: getHarborById(sessionHarborId), source: 'session-memory' };
   }
 
+  if (scenario === 'historical_replay') {
+    return { harbor: getHarborById('ratnagiri'), source: 'scenario-default' };
+  }
   if (scenario === 'cyclone_bob') {
     return { harbor: getHarborById('visakhapatnam'), source: 'scenario-default' };
   }
@@ -71,7 +74,7 @@ function detectRequestedOsfParam(q: string): OsfParameterId {
   if (/\b(tide|tides|tidal|high tide|low tide)\b/i.test(q)) return 'tides';
   if (/\b(current|currents|drift|flow)\b/i.test(q)) return 'currents';
   if (/\b(wind|winds|gust|gusts|squall|breeze)\b/i.test(q)) return 'wind';
-  if (/\b(sst|sea surface temp|temperature|thermal|warm)\b/i.test(q)) return 'sst';
+  if (/\b(sst|sea[- ]surface temp(?:erature)?|water temp(?:erature)?|thermal|warm|oceanographic)\b/i.test(q)) return 'sst';
   return 'waves';
 }
 
@@ -101,13 +104,13 @@ function classifyIntent(
       ));
 
   const operationalSignals =
-    /\b(tomorrow|today|now|tonight|morning|forecast|safe to fish|go out|tide|tides|wave|waves|swell|current|currents|wind|cyclone|lightning|squall|alert|warning|route|a\*|astar|navigate|way|path|imbl|border|mpa|sanctuary|avoid|hazard|geofence|decline|declined|drop|dropped|30 day|30-day|5-year|5-day|anomaly|find|show|plot|simulate|3d|near|off|around|samudra|osf)\b/i;
+    /\b(tomorrow|today|now|tonight|morning|forecast|safe to fish|go out|tide|tides|wave|waves|swell|current|currents|wind|cyclone|lightning|squall|alert|warning|route|a\*|astar|navigate|way|path|imbl|border|mpa|sanctuary|avoid|hazard|geofence|decline|declined|drop|dropped|30 day|30-day|5-year|5-day|anomaly|find|show|plot|simulate|3d|near|off|around|samudra|osf|pfzs?)\b|(सुरक्षित|मासेमारी|भरती|ओहोटी|लाटा|हवामान|लहरें|हवा|ज्वार|भाटा|चक्रीवादळ|चक्रवात|मार्ग|मासे|मछलियां|समुद्र|பாதுகாப்ப|மீன்பிடி|புயல்|அலை|എന്താ|സുരക്ഷിത|തിരമാല|വേലിയേറ്റം|తుఫాను|అలలు|మత్స్య|સલામત|માછીમારી|વાવાઝોડા|নিরাপদ|ঘূর্ণিঝড়|ঢেউ|ସୁରକ୍ଷିତ|ମାର୍ଗ|ସୀମା|ಸುರಕ್ಷಿತ|ಅಲೆಗಳು|ಗಾಳಿ)/i;
 
   const conceptualStarts =
     /^(how do|how does|how are|what is|what are|explain|why do|define|tell me how|describe how|mechanism of|tell me about (ocean|waves|tides|upwelling|monsoon|currents|chlorophyll|plankton|pfz))/i;
 
   const isCausalDecline =
-    /(decline|declined|dropping|dropped|less fish|fewer fish|low catch|productivity|why has fish|anomaly|5-year|30-day|warming|heatwave)/i.test(
+    /(decline|declined|dropping|dropped|\bdrop\b|less fish|fewer fish|low catch|productivity|why has fish|anomaly|5-year|30-day|warming|heatwave)/i.test(
       q,
     );
 
@@ -117,6 +120,9 @@ function classifyIntent(
     isGreetingOrMeta ||
     harborSource === 'default' ||
     (!isCausalDecline && !harborFromQuery && conceptualStarts.test(q) && !operationalSignals.test(q)) ||
+    (!isCausalDecline &&
+      conceptualStarts.test(q) &&
+      !/\b(alert|warning|forecast|tomorrow|today|safe|route|a\*|imbl|border|hazard|hazards|potential fishing|pfz|sea[- ]surface temp(?:erature)?|oceanographic|conditions?)\b/i.test(q)) ||
     (!isCausalDecline &&
       !harborFromQuery &&
       /(how do satellites|how does satellite|what is a pfz|what is imbl|how does upwelling|how are pfz|what is chlorophyll)/i.test(
@@ -136,12 +142,12 @@ function classifyIntent(
     };
   }
 
-  const wantsRoute = /\b(route|a\*|astar|safest path|navigate|corridor|waypoints|replay)\b/i.test(q);
+  const wantsRoute = /\b(route|a\*|astar|safest path|navigate|corridor|waypoints|replay)\b|(मार्ग|ମାର୍ଗ|रस्ता)/i.test(q);
   const wants3dSea = /\b(3d wave|3d sea|sea-state sim|vessel sim|pitch|roll|3d sim|3d boat|3d simulation)\b/i.test(q);
   const wantsWater3d = /\b(water column|water-column|3d ocean|thermocline|bathymetry|cross-section|fish school)\b/i.test(q);
   const wantsMap = /\b(open map|show map|show on map|map view|pfz map|overlay|wms)\b/i.test(q);
   const wantsChartsOrForecast =
-    /\b(graph|graphs|chart|charts|plot|canvas|show|forecast|5-day|5 day|30-day|30 day|trend|anomaly|osf|samudra|simulate|simulation|visualize|time series|hourly|history)\b/i.test(
+    /\b(graph|graphs|chart|charts|plot|canvas|show|forecast|5-day|5 day|30-day|30 day|trend|anomaly|analyze|analyse|oceanographic|environmental patterns|osf|samudra|simulate|simulation|visualize|time series|hourly|history)\b/i.test(
       q,
     );
   const wantsVisualOrSim =
@@ -173,20 +179,7 @@ function classifyIntent(
       requestedParam,
     };
   }
-  if (/\b(cyclone|storm|lightning|thunder|squall|depression|alert|warning)\b/i.test(q)) {
-    return {
-      intent: 'cyclone_alerts',
-      isConceptual: false,
-      wants3dSea,
-      wantsWater3d,
-      wantsRoute,
-      wantsMap,
-      wantsChartsOrForecast,
-      wantsVisualOrSim,
-      requestedParam,
-    };
-  }
-  if (/\b(imbl|border|sri lanka|pakistan|bangladesh|mpa|protected|sanctuary|hazard|geofence|avoid|exclusion)\b/i.test(q)) {
+  if (/\b(imbl|border|sri lanka|pakistan|bangladesh|mpa|protected|sanctuary|hazard|geofence|avoid|exclusion)\b|(सीमा|समुद्री सीमा|எல்லை|അതിർത്തി|సరిహద్దు|સરહદ|সীমা|ସୀମା|अभयारण्य|ଗହିରମଥା)/i.test(q)) {
     return {
       intent: 'hazards_geofence',
       isConceptual: false,
@@ -199,7 +192,20 @@ function classifyIntent(
       requestedParam,
     };
   }
-  if (/\b(tomorrow|safe to|go fishing|safe|go\/no-go|departure)\b/i.test(q)) {
+  if (/\b(cyclone|storm|lightning|thunder|squall|depression|alert|warning)\b|(चक्रीवादळ|चक्रवात|वादळ|तूफान|புயல்|ചുഴലിക്കാറ്റ്|తుఫాను|વાવાઝોડા|ঘূর্ণিঝড়|ବାତ୍ୟା|ಚಂಡಮಾರುತ)/i.test(q)) {
+    return {
+      intent: 'cyclone_alerts',
+      isConceptual: false,
+      wants3dSea,
+      wantsWater3d,
+      wantsRoute,
+      wantsMap,
+      wantsChartsOrForecast,
+      wantsVisualOrSim,
+      requestedParam,
+    };
+  }
+  if (/\b(tomorrow|safe to|go fishing|safe|go\/no-go|departure)\b|(सुरक्षित|സുരക്ഷിത|பாதுகாப்ப|સલામત|নিরাপদ|ସୁରକ୍ଷିତ|ಸುರಕ್ಷಿತ)/i.test(q)) {
     return {
       intent: 'safety_tomorrow',
       isConceptual: false,
@@ -212,7 +218,7 @@ function classifyIntent(
       requestedParam,
     };
   }
-  if (/\b(tide|tides|weather|wave|swell|wind|current|currents|sea state|sea-state|osf|samudra|5-day)\b/i.test(q)) {
+  if (/\b(tide|tides|weather|wave|swell|wind|current|currents|sea state|sea-state|osf|samudra|5-day|forecast)\b|(भरती|ओहोटी|लाटा|ज्वार|भाटा|लहरें|हवा|തിരമാല|വേലിയേറ്റം|అలలు|ঢেউ|ಅಲೆಗಳು|ಗಾಳಿ)/i.test(q)) {
     return {
       intent: 'tides_weather',
       isConceptual: false,
@@ -225,7 +231,7 @@ function classifyIntent(
       requestedParam,
     };
   }
-  if (/\b(chlorophyll|sst|water temp|water temperature|sea temp|thermal front|upwelling|bloom)\b/i.test(q)) {
+  if (/\b(chlorophyll|sst|sea[- ]surface temp(?:erature)?|water temp|water temperature|sea temp|thermal front|upwelling|bloom|oceanographic|environmental patterns)\b/i.test(q)) {
     return {
       intent: 'chl_sst_high',
       isConceptual: false,
@@ -238,7 +244,7 @@ function classifyIntent(
       requestedParam: 'sst',
     };
   }
-  if (/\b(pfz|fishing zone|fish zone|best fish|where to fish|potential fishing)\b/i.test(q)) {
+  if (/\b(pfzs?|fishing zones?|fish zones?|best fish|where to fish|potential fishing)\b|(संभाव्य मत्स्य|मत्स्य क्षेत्र|மண்டல|മത്സ്യബന്ധന മേഖല|మత్స్య మండల|મત્સ્ય|মৎস্য|ಮೀನು ವಲಯ)/i.test(q)) {
     return {
       intent: 'pfz_advisory',
       isConceptual: false,
@@ -252,7 +258,7 @@ function classifyIntent(
     };
   }
   if (
-    /\b(fish|fishes|species|mackerel|sardine|pomfret|tuna|prawn|prawns|seer|bangda|surmai|paplet|tarli|bombil|hilsa|crab|squid|season|catch)\b/i.test(
+    /\b(fish|fishes|species|mackerel|sardine|pomfret|tuna|prawn|prawns|seer|bangda|surmai|paplet|tarli|bombil|hilsa|crab|squid|season|catch)\b|(मासे|मछलियां|मछली|மீன்|മത്സ്യം|చేప|માછલી|মাছ|ମାଛ|ಮೀನು)/i.test(
       q,
     )
   ) {
@@ -406,13 +412,15 @@ export function runPlannerAgent(
     artifactSubtitle = 'Border Clearance · Protected Marine Areas';
   } else if (intent === 'chl_sst_high') {
     needsInlineChart = true;
-    chartType = 'samudra_osf';
+    chartType = 'causal_sst';
     defaultOsfParam = 'sst';
-    availableTabs = wantsWater3d ? ['map', 'water3d', 'osf_graphs'] : ['map', 'osf_graphs'];
-    preferredTab = wantsWater3d ? 'water3d' : 'map';
+    availableTabs = wantsWater3d
+      ? ['sst_anomaly', 'osf_graphs', 'water3d', 'map']
+      : ['sst_anomaly', 'osf_graphs', 'map'];
+    preferredTab = wantsWater3d ? 'water3d' : wantsChartsOrForecast ? 'sst_anomaly' : 'map';
     defaultWmsOverlay = /\b(chl|chlorophyll|bloom|plankton)\b/i.test(query) ? 'incois_chl' : 'incois_sst';
-    artifactTitle = `${harbor.name} Water Temp & Plankton`;
-    artifactSubtitle = 'Satellite Map Overlays · 5-Day Forecast';
+    artifactTitle = `${harbor.name} Oceanographic Intelligence (SST & Chl-a)`;
+    artifactSubtitle = '30-Day NASA Chl-a & SST · 5-Day Forecast · Map';
   } else if (intent === 'pfz_advisory') {
     needsInlineChart = false;
     chartType = 'none';

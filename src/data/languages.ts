@@ -218,9 +218,14 @@ export function getLanguageConfig(code: LanguageCode): LanguageConfig {
 
 /** Detect regional Indian script from user query when language is set to Auto */
 export function detectScriptLanguage(text: string): LanguageCode {
-  if (/[\u0900-\u097F]/.test(text)) {
-    // Distinguish Marathi heuristics vs Hindi
-    if (/(आहे|किनाऱ्या|भरती|मासेमारी|कसे)/.test(text)) return 'mr';
+  if (/[\u0900-\u0963\u0966-\u097F]/.test(text)) {
+    // Distinguish Hindi vs Marathi using distinct particles/verbs first
+    if (/(^|\s)(में|हैं|है|क्या|बताएं|दिखाएं|जांचें|कैसा|कैसी)(\s|\?|$)/.test(text)) {
+      return 'hi';
+    }
+    if (/(आहे|किनाऱ्या|भरती|ओहोटी|मासेमारी|मासे|कसे|येथे|येथून|दाखवा|सांगा|मिळतात|कोकण|कोकणात|मिर्करवाडा|जयगड|मालवण|जवळ|चक्रीवादळ|इशारा|का\?)/.test(text)) {
+      return 'mr';
+    }
     return 'hi';
   }
   if (/[\u0B80-\u0BFF]/.test(text)) return 'ta';

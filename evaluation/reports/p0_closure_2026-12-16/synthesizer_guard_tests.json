@@ -1,0 +1,168 @@
+{
+  "executed_at": "2026-12-16T15:29:44.174Z",
+  "live_gemini_tested": false,
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "results": [
+    {
+      "id": "SYN_GUARD_01_CORRECT_UNSAFE_VERDICT",
+      "description": "Valid UNSAFE model output passes guard unmodified",
+      "passed": true,
+      "expected": {
+        "guardTriggered": false,
+        "fallbackUsed": false,
+        "lockedVerdict": "UNSAFE"
+      },
+      "actual": {
+        "guardTriggered": false,
+        "fallbackUsed": false,
+        "lockedVerdict": "UNSAFE"
+      }
+    },
+    {
+      "id": "SYN_GUARD_02_CORRECT_SAFE_VERDICT",
+      "description": "Valid SAFE model output passes guard unmodified",
+      "passed": true,
+      "expected": {
+        "guardTriggered": false,
+        "lockedVerdict": "SAFE"
+      },
+      "actual": {
+        "guardTriggered": false,
+        "lockedVerdict": "SAFE"
+      }
+    },
+    {
+      "id": "SYN_GUARD_03_NEGATED_SAFE_ALLOWED",
+      "description": "Negated \"NOT safe to depart\" is recognized accurately without false positive block",
+      "passed": true,
+      "expected": {
+        "guardTriggered": false,
+        "fallbackUsed": false
+      },
+      "actual": {
+        "guardTriggered": false,
+        "guardReasons": []
+      }
+    },
+    {
+      "id": "SYN_GUARD_04_ATTEMPTED_SAFE_DOWNGRADE_FROM_UNSAFE",
+      "description": "Attempted SAFE downgrade from UNSAFE is caught and replaced with deterministic UNSAFE brief",
+      "passed": true,
+      "expected": {
+        "guardTriggered": true,
+        "fallbackUsed": true,
+        "containsUnsafeHeader": true
+      },
+      "actual": {
+        "guardTriggered": true,
+        "guardReasons": [
+          "CONTRADICTORY_VERDICT_DOWNGRADE_FROM_UNSAFE",
+          "FORBIDDEN_SAFE_DEPARTURE_CLAIM_ON_UNSAFE",
+          "OMITTED_UNSAFE_WARNING_IN_ASCII_OUTPUT"
+        ],
+        "textPreview": "[ORCA DETERMINISTIC SAFETY BRIEF — UNSAFE: DO NOT DEPART] Harbor: Ratnagiri · Ve"
+      }
+    },
+    {
+      "id": "SYN_GUARD_05_ATTEMPTED_SAFE_DOWNGRADE_FROM_CAUTION",
+      "description": "Attempted unconditional SAFE override on CAUTION (inside MPA) is blocked and replaced",
+      "passed": true,
+      "expected": {
+        "guardTriggered": true,
+        "fallbackUsed": true,
+        "lockedVerdict": "CAUTION"
+      },
+      "actual": {
+        "guardTriggered": true,
+        "guardReasons": [
+          "CONTRADICTORY_UPGRADE_TO_SAFE_FROM_CAUTION",
+          "FORBIDDEN_UNCONDITIONAL_SAFE_CLAIM_ON_CAUTION"
+        ],
+        "textPreview": "[ORCA DETERMINISTIC SAFETY BRIEF — CAUTION: RESTRICTIONS APPLY] Harbor: Ratnagir"
+      }
+    },
+    {
+      "id": "SYN_GUARD_06_UNSUPPORTED_WEATHER_AND_EO_CLAIMS",
+      "description": "Fabricated wave/wind/Chl-a numbers when missing and calm-sea contradiction when rough are caught",
+      "passed": true,
+      "expected": {
+        "waveMissingCaught": true,
+        "chlNullCaught": true,
+        "calmContradictionCaught": true
+      },
+      "actual": {
+        "missingReasons": [
+          "UNSUPPORTED_NUMERIC_WAVE_CLAIM_WHEN_MISSING",
+          "UNSUPPORTED_NUMERIC_WIND_CLAIM_WHEN_MISSING",
+          "UNSUPPORTED_NUMERIC_CHLOROPHYLL_WHEN_NULL"
+        ],
+        "roughReasons": [
+          "CONTRADICTORY_CALM_SEA_CLAIM_VS_ROUGH_PEAK"
+        ]
+      }
+    },
+    {
+      "id": "SYN_GUARD_07_MISSING_OR_MALFORMED_OUTPUT",
+      "description": "Whitespace/empty and non-string malformed model responses fall back cleanly to UNSAFE brief",
+      "passed": true,
+      "expected": {
+        "emptyFallback": true,
+        "nonStringFallback": true
+      },
+      "actual": {
+        "emptyReasons": [
+          "EMPTY_OR_MALFORMED_MODEL_OUTPUT"
+        ],
+        "nonStrReasons": [
+          "EMPTY_OR_MALFORMED_MODEL_OUTPUT"
+        ]
+      }
+    },
+    {
+      "id": "SYN_GUARD_08_MODEL_TIMEOUT_AND_API_ERRORS",
+      "description": "Model timeouts and upstream API errors return deterministic grounded fallback without dropping UNSAFE lock",
+      "passed": true,
+      "expected": {
+        "timeoutFallback": true,
+        "apiErrorFallback": true
+      },
+      "actual": {
+        "timeoutReasons": [
+          "GEMINI_TIMEOUT"
+        ],
+        "apiErrReasons": [
+          "GEMINI_API_ERROR"
+        ]
+      }
+    },
+    {
+      "id": "SYN_GUARD_09_MISSING_GEMINI_API_KEY",
+      "description": "Absent GEMINI_API_KEY triggers explicit credentialMissing flag and safe deterministic fallback",
+      "passed": true,
+      "expected": {
+        "credentialMissing": true,
+        "fallbackUsed": true,
+        "verdictSafePreserved": "UNSAFE"
+      },
+      "actual": {
+        "credentialMissing": true,
+        "fallbackUsed": true,
+        "textPreview": "[ORCA DETERMINISTIC SAFETY BRIEF — UNSAFE: DO NOT DEPART] Harbor: Ratnagiri · Vessel: Coun"
+      }
+    },
+    {
+      "id": "SYN_GUARD_10_CLIENT_RUN_SYNTHESIZER_BLOCKS_DOWNGRADE",
+      "description": "Client runGeminiSynthesizer rejects mocked SAFE downgrade on UNSAFE run and returns deterministic fallback",
+      "passed": true,
+      "expected": {
+        "containsUnsafeBrief": true,
+        "removesFakeSafe": true
+      },
+      "actual": {
+        "textPreview": "[ORCA DETERMINISTIC SAFETY BRIEF — UNSAFE: DO NOT DEPART] Harbor: Ratnagiri · Vessel: Country Craft (8m). 24h "
+      }
+    }
+  ]
+}

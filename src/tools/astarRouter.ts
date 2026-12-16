@@ -22,9 +22,30 @@ interface GridNode {
   parentKey: string | null;
 }
 
+export interface AStarRouteOptions {
+  /** Override max A* node expansions (defaults to 1400). */
+  maxNodes?: number;
+  /** Treat IMBL <6km buffer and MPA polygons as strictly impassable barriers. */
+  strictImpassableZones?: boolean;
+  /** Optional custom blocked predicate for grid testing of unreachable destinations. */
+  isCellImpassable?: (lon: number, lat: number) => boolean;
+}
+
+function isValidLonLat(lon: number, lat: number): boolean {
+  return (
+    Number.isFinite(lon) &&
+    Number.isFinite(lat) &&
+    lat >= -90 &&
+    lat <= 90 &&
+    lon >= -180 &&
+    lon <= 180
+  );
+}
+
 /**
  * Real 8-directional A* cost-surface maritime pathfinder over a 2D ocean grid.
  * Avoids IMBL 6km safety buffers, Marine Protected Area polygons, and storm/high-wave cells.
+ * Never represents an unreached or invalid fallback path as a verified safe corridor.
  */
 export function computeSafeAStarRoute(
   harbor: Harbor,
@@ -32,11 +53,64 @@ export function computeSafeAStarRoute(
   vessel: VesselClass,
   marine: MarineForecastResult,
   scenario: DemoScenarioId,
+  options?: AStarRouteOptions,
 ): AStarRouteResult {
   const startLon = harbor.lon;
   const startLat = harbor.lat;
   const goalLon = targetPfz.lon;
   const goalLat = targetPfz.lat;
+  const maxNodes = options?.maxNodes ?? 1400;
+  const strictImpassableZones = options?.strictImpassableZones ?? false;
+
+  const activeCycloneDanger = (marine.activeCyclones ?? []).some((cyc) => {
+    const level = (cyc.alertLevel ?? '').toLowerCase();
+    return cyc.distanceKm < 350 || ((level === 'red' || level === 'orange') && cyc.distanceKm < 500);
+  });
+  const cycloneSuspended = scenario === 'cyclone_bob' || activeCycloneDanger;
+
+  if (!isValidLonLat(startLon, startLat) || !isValidLonLat(goalLon, goalLat)) {
+    const anchorLon = isValidLonLat(startLon, startLat) ? startLon : 0;
+    const anchorLat = isValidLonLat(startLon, startLat) ? startLat : 0;
+    const fallbackWaypoints: [number, number][] = [
+      [anchorLon, anchorLat],
+      [anchorLon, anchorLat],
+    ];
+    const fallbackReason =
+      'Invalid or out-of-bounds route coordinates; hazard-safe passage cannot be established.';
+    return {
+      originHarborId: harbor.id,
+      destinationPfzId: targetPfz.id,
+      destinationName: targetPfz.name,
+      waypoints: fallbackWaypoints,
+      geojson: {
+        type: 'Feature',
+        properties: {
+          origin: harbor.name,
+          destination: targetPfz.name,
+          distanceKm: 0,
+          distanceNm: 0,
+          vessel: vessel.name,
+          status: 'FALLBACK_UNVERIFIED_HAZARD',
+          isFallbackRoute: true,
+        },
+        geometry: {
+          type: 'LineString',
+          coordinates: fallbackWaypoints,
+        },
+      },
+      distanceKm: 0,
+      distanceNm: 0,
+      etaHours: 0,
+      estimatedFuelLiters: 0,
+      avoidedZones: [],
+      nodesExplored: 0,
+      safetyScorePct: 0,
+      routeBlockedByHazard: true,
+      isFallbackRoute: true,
+      reachedDestination: false,
+      fallbackReason,
+    };
+  }
 
   const pad = 0.28;
   const minLon = Math.min(startLon, goalLon) - pad;
@@ -69,16 +143,20 @@ export function computeSafeAStarRoute(
   const avoidedSet = new Set<string>();
 
   const cellPenalty = (gx: number, gy: number): number => {
-    if ((gx === sx && gy === sy) || (gx === ex && gy === ey)) return 1;
     const [lon, lat] = toCoords(gx, gy);
+    if (options?.isCellImpassable?.(lon, lat)) {
+      avoidedSet.add('Unreachable Hazard Barrier');
+      return Number.POSITIVE_INFINITY;
+    }
+    if ((gx === sx && gy === sy) || (gx === ex && gy === ey)) return 1;
     let multiplier = 1.0;
 
-    // IMBL 6km buffer penalty (virtually impassable)
+    // IMBL 6km buffer penalty (impassable when strictImpassableZones=true)
     for (const seg of IMBL_SEGMENTS) {
       const { distKm } = distanceToPolylineKm(lon, lat, seg.coordinates);
       if (distKm < 6.0) {
         avoidedSet.add(seg.name);
-        return 140;
+        return strictImpassableZones ? Number.POSITIVE_INFINITY : 140;
       }
       if (distKm < 12.0) {
         avoidedSet.add(seg.name);
@@ -86,11 +164,11 @@ export function computeSafeAStarRoute(
       }
     }
 
-    // MPA polygon avoidance
+    // MPA polygon avoidance (impassable when strictImpassableZones=true)
     for (const mpa of MARINE_PROTECTED_AREAS) {
       if (isPointInPolygon(lon, lat, mpa.polygon)) {
         avoidedSet.add(mpa.name);
-        return 110;
+        return strictImpassableZones ? Number.POSITIVE_INFINITY : 110;
       }
       const edgeDist = distanceToPolygonEdgeKm(lon, lat, mpa.polygon);
       if (edgeDist < 4.5) {
@@ -144,7 +222,7 @@ export function computeSafeAStarRoute(
   let nodesExplored = 0;
   let reached = false;
 
-  while (openMap.size > 0 && nodesExplored < 1400) {
+  while (openMap.size > 0 && nodesExplored < maxNodes) {
     let bestKey = '';
     let bestNode: GridNode | null = null;
     for (const [k, node] of openMap.entries()) {
@@ -156,7 +234,11 @@ export function computeSafeAStarRoute(
     if (!bestNode) break;
 
     if (bestKey === goalKey) {
-      reached = true;
+      // Also verify destination cell itself is not inside an impassable barrier
+      const destPenalty = cellPenalty(ex, ey);
+      if (Number.isFinite(destPenalty)) {
+        reached = true;
+      }
       break;
     }
 
@@ -172,6 +254,7 @@ export function computeSafeAStarRoute(
       if (closedSet.has(nKey)) continue;
 
       const penalty = cellPenalty(nx, ny);
+      if (!Number.isFinite(penalty)) continue;
       const tentativeG = bestNode.g + stepCost * penalty;
       const prevG = gScore.get(nKey) ?? Infinity;
       if (tentativeG < prevG) {
@@ -201,15 +284,39 @@ export function computeSafeAStarRoute(
     rawWaypoints.reverse();
   }
 
-  // Pin exact start harbor and exact destination PFZ coordinates & smooth collinear points
+  const usedStraightFallback = !reached || rawWaypoints.length === 0;
+  // Pin exact start harbor and exact destination PFZ coordinates & preserve same-cell direct leg
   const waypoints: [number, number][] =
-    rawWaypoints.length >= 2
+    reached && rawWaypoints.length >= 2
       ? [[startLon, startLat], ...rawWaypoints.slice(1, -1), [goalLon, goalLat]]
-      : [
-          [startLon, startLat],
-          [Number(((startLon + goalLon) / 2).toFixed(4)), Number(((startLat + goalLat) / 2).toFixed(4))],
-          [goalLon, goalLat],
-        ];
+      : reached && rawWaypoints.length === 1
+        ? [
+            [startLon, startLat],
+            [goalLon, goalLat],
+          ]
+        : [
+            [startLon, startLat],
+            [Number(((startLon + goalLon) / 2).toFixed(4)), Number(((startLat + goalLat) / 2).toFixed(4))],
+            [goalLon, goalLat],
+          ];
+
+  let fallbackCrossesHazard = false;
+  if (usedStraightFallback) {
+    for (const [wLon, wLat] of waypoints) {
+      for (const seg of IMBL_SEGMENTS) {
+        if (distanceToPolylineKm(wLon, wLat, seg.coordinates).distKm < 6.0) {
+          fallbackCrossesHazard = true;
+          avoidedSet.add(seg.name);
+        }
+      }
+      for (const mpa of MARINE_PROTECTED_AREAS) {
+        if (isPointInPolygon(wLon, wLat, mpa.polygon)) {
+          fallbackCrossesHazard = true;
+          avoidedSet.add(mpa.name);
+        }
+      }
+    }
+  }
 
   let totalKm = 0;
   for (let i = 0; i < waypoints.length - 1; i++) {
@@ -224,7 +331,24 @@ export function computeSafeAStarRoute(
   const distanceNm = Number((distanceKm / 1.852).toFixed(1));
   const etaHours = Number((distanceNm / vessel.cruiseSpeedKnots).toFixed(1));
   const estimatedFuelLiters = Math.round(distanceNm * vessel.fuelLitersPerNm);
-  const routeBlockedByHazard = scenario === 'cyclone_bob';
+  const routeBlockedByHazard = cycloneSuspended || !reached || usedStraightFallback || fallbackCrossesHazard;
+  const fallbackReason = usedStraightFallback
+    ? 'A* pathfinder failed to reach destination within hazard/grid search bounds; straight-line fallback cannot establish hazard-safe passage.'
+    : null;
+
+  const routeStatus = cycloneSuspended
+    ? 'SUSPENDED_HAZARD'
+    : usedStraightFallback
+      ? 'FALLBACK_UNVERIFIED_HAZARD'
+      : 'SAFE_CORRIDOR';
+
+  const safetyScorePct = cycloneSuspended
+    ? 18
+    : usedStraightFallback
+      ? 15
+      : scenario === 'imbl_palk_bay'
+        ? 76
+        : 94;
 
   return {
     originHarborId: harbor.id,
@@ -239,7 +363,8 @@ export function computeSafeAStarRoute(
         distanceKm,
         distanceNm,
         vessel: vessel.name,
-        status: routeBlockedByHazard ? 'SUSPENDED_HAZARD' : 'SAFE_CORRIDOR',
+        status: routeStatus,
+        isFallbackRoute: usedStraightFallback,
       },
       geometry: {
         type: 'LineString',
@@ -252,7 +377,10 @@ export function computeSafeAStarRoute(
     estimatedFuelLiters,
     avoidedZones: Array.from(avoidedSet),
     nodesExplored,
-    safetyScorePct: routeBlockedByHazard ? 18 : scenario === 'imbl_palk_bay' ? 76 : 94,
+    safetyScorePct,
     routeBlockedByHazard,
+    isFallbackRoute: usedStraightFallback,
+    reachedDestination: reached,
+    fallbackReason,
   };
 }

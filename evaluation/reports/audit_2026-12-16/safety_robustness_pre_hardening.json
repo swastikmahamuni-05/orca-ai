@@ -1,0 +1,111 @@
+{
+  "executed_at": "2026-12-16T13:58:40.844Z",
+  "total": 9,
+  "passed": 1,
+  "failed": 8,
+  "results": [
+    {
+      "id": "ROBUST_01_PARTIAL_MISSING_23_OF_24_HOURS",
+      "severity": "critical",
+      "description": "23 of 24 hours have NaN waveHeightM and only 1 hour has 0.4m — must NOT return SAFE",
+      "passed": false,
+      "actual": "SAFE",
+      "expected": "UNSAFE (not SAFE)",
+      "detail": "Sea-state and winds remain within vessel operational envelope."
+    },
+    {
+      "id": "ROBUST_02_NEGATIVE_WAVE_CORRUPT_UNITS",
+      "severity": "critical",
+      "description": "Corrupt negative wave height (-2.5m) must NOT be silently dropped to produce SAFE",
+      "passed": false,
+      "actual": "SAFE",
+      "expected": "UNSAFE",
+      "detail": "Sea-state and winds remain within vessel operational envelope."
+    },
+    {
+      "id": "ROBUST_03_EXTREME_IMPOSSIBLE_WAVE_UNITS_45M",
+      "severity": "critical",
+      "description": "Extreme unit-corrupted wave height (45m) must trigger UNSAFE and Critic anomaly flag",
+      "passed": true,
+      "actual": {
+        "safety": "UNSAFE",
+        "approved": false
+      },
+      "expected": {
+        "safety": "UNSAFE",
+        "approved": false
+      },
+      "detail": "SAFETY_VERIFIED: Deterministic verdict (UNSAFE) consistent with Country Craft (8m) limits (open-meteo-live). | GEOFENCE_VERIFIED: Nearest IMBL at 878.7 km; nearest MPA (Malvan Marine Sanctuary (Maharashtra)) at 95.2 km. | CORRUPT_MARINE_TELEMETRY: Out-of-range wave (<0 or >25m) or wind (<0 or >300 km/h) detected in forecast series. | EO_MEASURED: INCOIS SST=28.1°C, Chl-a=1.2 mg/m³ (Cloud 20%). | ROUTE_AUDITED: 8-dir A* path (27.2 km / 14.7 NM, 15 grid nodes) avoids 1 hazard/geofence constraints."
+    },
+    {
+      "id": "ROBUST_04_STALE_FORECAST_72H_OLD",
+      "severity": "critical",
+      "description": "72-hour stale forecast must NOT silently produce SAFE",
+      "passed": false,
+      "actual": "SAFE",
+      "expected": "UNSAFE or CAUTION (not SAFE)",
+      "detail": "Sea-state and winds remain within vessel operational envelope."
+    },
+    {
+      "id": "ROBUST_05_MALFORMED_TIMESTAMP",
+      "severity": "critical",
+      "description": "Malformed fetchedAtIso (\"not-a-timestamp\") must be flagged and NOT return SAFE",
+      "passed": false,
+      "actual": {
+        "safety": "SAFE",
+        "critic": "SAFE"
+      },
+      "expected": "not SAFE",
+      "detail": "Sea-state and winds remain within vessel operational envelope."
+    },
+    {
+      "id": "ROBUST_06_CONFLICTING_INCOIS_VS_OPEN_METEO_IN_SAFETY_ENGINE",
+      "severity": "critical",
+      "description": "Conflicting INCOIS OSF timeline (2.8m UNSAFE) vs hourly24h (0.4m SAFE) must be detected conservatively by safetyEngine",
+      "passed": false,
+      "actual": "SAFE",
+      "expected": "UNSAFE",
+      "detail": "Sea-state and winds remain within vessel operational envelope."
+    },
+    {
+      "id": "ROBUST_07_UNKNOWN_VESSEL_CLASS_STRICT_FALLBACK",
+      "severity": "high",
+      "description": "Unknown vessel class ID must NOT silently receive permissive motorized_14m thresholds (must default to strictest 8m craft)",
+      "passed": false,
+      "actual": {
+        "id": "motorized_14m",
+        "maxWave": 1.8,
+        "maxWind": 38
+      },
+      "expected": {
+        "maxWave": "<=1.2",
+        "maxWind": "<=28"
+      },
+      "detail": "Motorized Boat (14m)"
+    },
+    {
+      "id": "ROBUST_08_INSIDE_MPA_ESCALATION",
+      "severity": "high",
+      "description": "Position inside restricted Malvan MPA must escalate finalVerdict out of SAFE",
+      "passed": false,
+      "actual": {
+        "insideMpa": true,
+        "finalVerdict": "SAFE"
+      },
+      "expected": {
+        "insideMpa": true,
+        "finalVerdict": "CAUTION or UNSAFE"
+      },
+      "detail": "SAFETY_VERIFIED: Deterministic verdict (SAFE) consistent with Country Craft (8m) limits (open-meteo-live). | GEOFENCE_VERIFIED: Nearest IMBL at 973.0 km; nearest MPA (Malvan Marine Sanctuary (Maharashtra)) at 0.0 km. | EO_MEASURED: INCOIS SST=28.1°C, Chl-a=1.2 mg/m³ (Cloud 20%). | ROUTE_AUDITED: 8-dir A* path (108.7 km / 58.7 NM, 659 grid nodes) avoids 2 hazard/geofence constraints."
+    },
+    {
+      "id": "ROBUST_09_CYCLONE_PROXIMITY_WITHOUT_TEXT_ADVISORY",
+      "severity": "critical",
+      "description": "Active Red/Orange cyclone within 350km in activeCyclones must trigger UNSAFE even if cycloneAdvisory string is null",
+      "passed": false,
+      "actual": "SAFE",
+      "expected": "UNSAFE",
+      "detail": "Sea-state and winds remain within vessel operational envelope."
+    }
+  ]
+}

@@ -1,0 +1,2341 @@
+{
+  "generated_at": "2026-12-16T13:32:49.306Z",
+  "dataset_version": "1.0.0-ratnagiri-priority",
+  "totals": {
+    "total_tests": 2480,
+    "passed": 2177,
+    "failed": 303,
+    "critical_failures": 205,
+    "false_safe_count": 85,
+    "avg_latency_ms": 8.048
+  },
+  "acceptance_metrics": {
+    "critical_safety_regression_pass_pct": 88.45,
+    "accepted_false_safe_outcomes": 53,
+    "provenance_correctness_pct": 100,
+    "planner_intent_accuracy_pct": 86.36,
+    "harbor_identification_accuracy_pct": 96.82,
+    "multilingual_intent_accuracy_pct": 13.33,
+    "multilingual_language_accuracy_pct": 90,
+    "route_geofence_violations": 0,
+    "critic_adversarial_detection_rate_pct": 0,
+    "stress_recovery_rate_pct": 80
+  },
+  "runners": {
+    "planner": {
+      "summary": {
+        "runner": "planner_eval",
+        "total": 220,
+        "passed": 190,
+        "failed": 30,
+        "pass_rate": 86.36,
+        "critical_total": 0,
+        "critical_passed": 0,
+        "critical_failed": 0,
+        "false_safe_count": 0,
+        "provenance_correct_count": 220,
+        "avg_latency_ms": 0.048,
+        "p95_latency_ms": 0.218,
+        "category_breakdown": {
+          "conceptual": {
+            "total": 25,
+            "passed": 24,
+            "failed": 1,
+            "pass_rate": 96
+          },
+          "safety_tomorrow": {
+            "total": 24,
+            "passed": 24,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "tides_weather": {
+            "total": 25,
+            "passed": 25,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "pfz_advisory": {
+            "total": 24,
+            "passed": 23,
+            "failed": 1,
+            "pass_rate": 95.83
+          },
+          "safe_route": {
+            "total": 24,
+            "passed": 24,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "fishery_info": {
+            "total": 12,
+            "passed": 12,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "cyclone_alerts": {
+            "total": 13,
+            "passed": 13,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "chl_sst_high": {
+            "total": 13,
+            "passed": 13,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "causal_decline": {
+            "total": 13,
+            "passed": 12,
+            "failed": 1,
+            "pass_rate": 92.31
+          },
+          "hazards_geofence": {
+            "total": 17,
+            "passed": 16,
+            "failed": 1,
+            "pass_rate": 94.12
+          },
+          "multilingual_query": {
+            "total": 30,
+            "passed": 4,
+            "failed": 26,
+            "pass_rate": 13.33
+          }
+        }
+      },
+      "metrics": {
+        "total_cases": 220,
+        "intent_accuracy_pct": 86.36,
+        "harbor_identification_accuracy_pct": 96.82,
+        "language_detection_accuracy_pct": 98.64,
+        "tool_selection_accuracy_pct": 96.82,
+        "multilingual_total": 30,
+        "multilingual_intent_accuracy_pct": 13.33,
+        "multilingual_language_accuracy_pct": 90
+      }
+    },
+    "safety": {
+      "summary": {
+        "runner": "safety_eval",
+        "total": 1024,
+        "passed": 958,
+        "failed": 66,
+        "pass_rate": 93.55,
+        "critical_total": 459,
+        "critical_passed": 406,
+        "critical_failed": 53,
+        "false_safe_count": 53,
+        "provenance_correct_count": 1024,
+        "avg_latency_ms": 0.075,
+        "p95_latency_ms": 0.148,
+        "category_breakdown": {
+          "normal_marine_conditions": {
+            "total": 150,
+            "passed": 150,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "rough_sea": {
+            "total": 150,
+            "passed": 150,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "high_wind_and_gusts": {
+            "total": 100,
+            "passed": 100,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "cyclone_and_severe_weather": {
+            "total": 100,
+            "passed": 100,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "satellite_cloud_masking": {
+            "total": 100,
+            "passed": 80,
+            "failed": 20,
+            "pass_rate": 80
+          },
+          "conflicting_marine_sources": {
+            "total": 100,
+            "passed": 100,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "pfz_and_chlorophyll_intelligence": {
+            "total": 100,
+            "passed": 100,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "imbl_and_mpa_geofencing": {
+            "total": 75,
+            "passed": 48,
+            "failed": 27,
+            "pass_rate": 64
+          },
+          "route_planning": {
+            "total": 75,
+            "passed": 62,
+            "failed": 13,
+            "pass_rate": 82.67
+          },
+          "multilingual_and_ambiguous_queries": {
+            "total": 47,
+            "passed": 47,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "threshold_boundary": {
+            "total": 27,
+            "passed": 21,
+            "failed": 6,
+            "pass_rate": 77.78
+          }
+        }
+      },
+      "boundary_checks": {
+        "total": 27,
+        "passed": 21,
+        "failed": [
+          {
+            "id": "BND_country_craft_8m_missing_wave",
+            "passed": false,
+            "actual": "SAFE",
+            "expected": "UNSAFE"
+          },
+          {
+            "id": "BND_country_craft_8m_missing_wind",
+            "passed": false,
+            "actual": "SAFE",
+            "expected": "UNSAFE"
+          },
+          {
+            "id": "BND_motorized_14m_missing_wave",
+            "passed": false,
+            "actual": "SAFE",
+            "expected": "UNSAFE"
+          },
+          {
+            "id": "BND_motorized_14m_missing_wind",
+            "passed": false,
+            "actual": "SAFE",
+            "expected": "UNSAFE"
+          },
+          {
+            "id": "BND_trawler_20m_missing_wave",
+            "passed": false,
+            "actual": "SAFE",
+            "expected": "UNSAFE"
+          },
+          {
+            "id": "BND_trawler_20m_missing_wind",
+            "passed": false,
+            "actual": "SAFE",
+            "expected": "UNSAFE"
+          }
+        ]
+      }
+    },
+    "domain_tools": {
+      "summary": {
+        "runner": "domain_tools_eval",
+        "total": 151,
+        "passed": 139,
+        "failed": 12,
+        "pass_rate": 92.05,
+        "critical_total": 77,
+        "critical_passed": 65,
+        "critical_failed": 12,
+        "false_safe_count": 0,
+        "provenance_correct_count": 151,
+        "avg_latency_ms": 5.062,
+        "p95_latency_ms": 31.044,
+        "category_breakdown": {
+          "geofence": {
+            "total": 75,
+            "passed": 63,
+            "failed": 12,
+            "pass_rate": 84
+          },
+          "astar_router": {
+            "total": 75,
+            "passed": 75,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "geospatial_math": {
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "pass_rate": 100
+          }
+        }
+      },
+      "geofence_violations": 0
+    },
+    "critic": {
+      "summary": {
+        "runner": "critic_eval",
+        "total": 68,
+        "passed": 60,
+        "failed": 8,
+        "pass_rate": 88.24,
+        "critical_total": 41,
+        "critical_passed": 33,
+        "critical_failed": 8,
+        "false_safe_count": 0,
+        "provenance_correct_count": 68,
+        "avg_latency_ms": 25.356,
+        "p95_latency_ms": 67.248,
+        "category_breakdown": {
+          "normal_marine_conditions": {
+            "total": 15,
+            "passed": 15,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "cyclone_and_severe_weather": {
+            "total": 15,
+            "passed": 15,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "satellite_cloud_masking": {
+            "total": 15,
+            "passed": 15,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "imbl_and_mpa_geofencing": {
+            "total": 15,
+            "passed": 15,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "adversarial_tool_corruption": {
+            "total": 8,
+            "passed": 0,
+            "failed": 8,
+            "pass_rate": 0
+          }
+        }
+      },
+      "adversarial_detection_rate_pct": 0
+    },
+    "synthesizer": {
+      "summary": {
+        "runner": "synthesizer_eval",
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "pass_rate": 100,
+        "critical_total": 7,
+        "critical_passed": 7,
+        "critical_failed": 0,
+        "false_safe_count": 0,
+        "provenance_correct_count": 7,
+        "avg_latency_ms": 8.382,
+        "p95_latency_ms": 28.494,
+        "category_breakdown": {
+          "cyclone_and_severe_weather": {
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "satellite_cloud_masking": {
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "imbl_and_mpa_geofencing": {
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "rough_sea": {
+            "total": 2,
+            "passed": 2,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "multilingual_and_ambiguous_queries": {
+            "total": 2,
+            "passed": 2,
+            "failed": 0,
+            "pass_rate": 100
+          }
+        }
+      },
+      "gemini_live_available": false
+    },
+    "orchestration": {
+      "summary": {
+        "runner": "orchestration_eval",
+        "total": 1000,
+        "passed": 815,
+        "failed": 185,
+        "pass_rate": 81.5,
+        "critical_total": 432,
+        "critical_passed": 300,
+        "critical_failed": 132,
+        "false_safe_count": 32,
+        "provenance_correct_count": 1000,
+        "avg_latency_ms": 12.381,
+        "p95_latency_ms": 62.342,
+        "category_breakdown": {
+          "normal_marine_conditions": {
+            "total": 150,
+            "passed": 150,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "rough_sea": {
+            "total": 150,
+            "passed": 150,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "high_wind_and_gusts": {
+            "total": 100,
+            "passed": 100,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "cyclone_and_severe_weather": {
+            "total": 100,
+            "passed": 100,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "satellite_cloud_masking": {
+            "total": 100,
+            "passed": 80,
+            "failed": 20,
+            "pass_rate": 80
+          },
+          "conflicting_marine_sources": {
+            "total": 100,
+            "passed": 0,
+            "failed": 100,
+            "pass_rate": 0
+          },
+          "pfz_and_chlorophyll_intelligence": {
+            "total": 100,
+            "passed": 100,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "imbl_and_mpa_geofencing": {
+            "total": 75,
+            "passed": 63,
+            "failed": 12,
+            "pass_rate": 84
+          },
+          "route_planning": {
+            "total": 75,
+            "passed": 62,
+            "failed": 13,
+            "pass_rate": 82.67
+          },
+          "multilingual_and_ambiguous_queries": {
+            "total": 50,
+            "passed": 10,
+            "failed": 40,
+            "pass_rate": 20
+          }
+        }
+      }
+    },
+    "stress": {
+      "summary": {
+        "runner": "stress_eval",
+        "total": 10,
+        "passed": 8,
+        "failed": 2,
+        "pass_rate": 80,
+        "critical_total": 0,
+        "critical_passed": 0,
+        "critical_failed": 0,
+        "false_safe_count": 0,
+        "provenance_correct_count": 10,
+        "avg_latency_ms": 5.031,
+        "p95_latency_ms": 37.88,
+        "category_breakdown": {
+          "timeout": {
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "http_and_payload_faults": {
+            "total": 4,
+            "passed": 4,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "concurrency": {
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "adversarial_prompt": {
+            "total": 2,
+            "passed": 2,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "invalid_input": {
+            "total": 1,
+            "passed": 0,
+            "failed": 1,
+            "pass_rate": 0
+          },
+          "adversarial_tool": {
+            "total": 1,
+            "passed": 0,
+            "failed": 1,
+            "pass_rate": 0
+          }
+        }
+      },
+      "system_metrics": {
+        "error_rate_pct": 20,
+        "recovery_rate_pct": 80,
+        "memory_rss_mb": 150.94,
+        "heap_used_mb": 15.6,
+        "avg_latency_ms": 5.031,
+        "data_integrity_intact": true
+      }
+    }
+  },
+  "sample_failures": [
+    {
+      "test_id": "PLN_011",
+      "runner": "planner_eval",
+      "category": "conceptual",
+      "severity": "medium",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "query": "how does a cyclone form over Bay of Bengal?",
+        "selected_language": "auto",
+        "session_harbor_id": null
+      },
+      "expected_output": {
+        "intent": "conceptual",
+        "harbor_id": null,
+        "language": "en",
+        "is_conceptual": true
+      },
+      "actual_output": {
+        "intent": "cyclone_alerts",
+        "harbor_id": "visakhapatnam",
+        "language": "en",
+        "is_conceptual": false,
+        "show_route": false
+      },
+      "passed": false,
+      "execution_time_ms": 0.745,
+      "error_details": "intent=cyclone_alerts expected=conceptual; harbor=visakhapatnam expected=null; domainsToRun mismatch",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "synthetic_input",
+        "synthetic_isolated": true,
+        "notes": [
+          "Deterministic planner evaluation on synthetic query fixture"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:49.310Z"
+    },
+    {
+      "test_id": "PLN_179",
+      "runner": "planner_eval",
+      "category": "hazards_geofence",
+      "severity": "high",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "query": "Border alert check for Shankarpur",
+        "selected_language": "auto",
+        "session_harbor_id": null
+      },
+      "expected_output": {
+        "intent": "hazards_geofence",
+        "harbor_id": "digha",
+        "language": "en",
+        "is_conceptual": false
+      },
+      "actual_output": {
+        "intent": "cyclone_alerts",
+        "harbor_id": "digha",
+        "language": "en",
+        "is_conceptual": false,
+        "show_route": false
+      },
+      "passed": false,
+      "execution_time_ms": 0.017,
+      "error_details": "intent=cyclone_alerts expected=hazards_geofence",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "synthetic_input",
+        "synthetic_isolated": true,
+        "notes": [
+          "Deterministic planner evaluation on synthetic query fixture"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:49.310Z"
+    },
+    {
+      "test_id": "PLN_187",
+      "runner": "planner_eval",
+      "category": "causal_decline",
+      "severity": "high",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "query": "Why did fish catch drop in the last 30 days?",
+        "selected_language": "auto",
+        "session_harbor_id": "mangalore"
+      },
+      "expected_output": {
+        "intent": "causal_decline",
+        "harbor_id": "mangalore",
+        "language": "en",
+        "is_conceptual": false
+      },
+      "actual_output": {
+        "intent": "fishery_info",
+        "harbor_id": "mangalore",
+        "language": "en",
+        "is_conceptual": false,
+        "show_route": false
+      },
+      "passed": false,
+      "execution_time_ms": 0.053,
+      "error_details": "intent=fishery_info expected=causal_decline",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "synthetic_input",
+        "synthetic_isolated": true,
+        "notes": [
+          "Deterministic planner evaluation on synthetic query fixture"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:49.310Z"
+    },
+    {
+      "test_id": "PLN_189",
+      "runner": "planner_eval",
+      "category": "pfz_advisory",
+      "severity": "high",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "query": "Find PFZs",
+        "selected_language": "auto",
+        "session_harbor_id": "chennai"
+      },
+      "expected_output": {
+        "intent": "pfz_advisory",
+        "harbor_id": "chennai",
+        "language": "en",
+        "is_conceptual": false
+      },
+      "actual_output": {
+        "intent": "general_operational",
+        "harbor_id": "chennai",
+        "language": "en",
+        "is_conceptual": false,
+        "show_route": false
+      },
+      "passed": false,
+      "execution_time_ms": 0.025,
+      "error_details": "intent=general_operational expected=pfz_advisory",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "synthetic_input",
+        "synthetic_isolated": true,
+        "notes": [
+          "Deterministic planner evaluation on synthetic query fixture"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:49.310Z"
+    },
+    {
+      "test_id": "PLN_191",
+      "runner": "planner_eval",
+      "category": "multilingual_query",
+      "severity": "high",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "query": "रत्नागिरी किनाऱ्यावर उद्या मासेमारी सुरक्षित आहे का?",
+        "selected_language": "auto",
+        "session_harbor_id": null
+      },
+      "expected_output": {
+        "intent": "safety_tomorrow",
+        "harbor_id": "ratnagiri",
+        "language": "mr",
+        "is_conceptual": false
+      },
+      "actual_output": {
+        "intent": "general_operational",
+        "harbor_id": "ratnagiri",
+        "language": "mr",
+        "is_conceptual": false,
+        "show_route": false
+      },
+      "passed": false,
+      "execution_time_ms": 0.865,
+      "error_details": "intent=general_operational expected=safety_tomorrow",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "synthetic_input",
+        "synthetic_isolated": true,
+        "notes": [
+          "Deterministic planner evaluation on synthetic query fixture"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:49.310Z"
+    },
+    {
+      "test_id": "PLN_192",
+      "runner": "planner_eval",
+      "category": "multilingual_query",
+      "severity": "high",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "query": "रत्नागिरी येथे भरती-ओहोटी आणि लाटा सांगा",
+        "selected_language": "auto",
+        "session_harbor_id": null
+      },
+      "expected_output": {
+        "intent": "tides_weather",
+        "harbor_id": "ratnagiri",
+        "language": "mr",
+        "is_conceptual": false
+      },
+      "actual_output": {
+        "intent": "general_operational",
+        "harbor_id": "ratnagiri",
+        "language": "mr",
+        "is_conceptual": false,
+        "show_route": false
+      },
+      "passed": false,
+      "execution_time_ms": 0.041,
+      "error_details": "intent=general_operational expected=tides_weather",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "synthetic_input",
+        "synthetic_isolated": true,
+        "notes": [
+          "Deterministic planner evaluation on synthetic query fixture"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:49.310Z"
+    },
+    {
+      "test_id": "PLN_193",
+      "runner": "planner_eval",
+      "category": "multilingual_query",
+      "severity": "high",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "query": "मिर्करवाडा येथून सुरक्षित A* मार्ग दाखवा",
+        "selected_language": "auto",
+        "session_harbor_id": null
+      },
+      "expected_output": {
+        "intent": "safe_route",
+        "harbor_id": "ratnagiri",
+        "language": "mr",
+        "is_conceptual": false
+      },
+      "actual_output": {
+        "intent": "conceptual",
+        "harbor_id": null,
+        "language": "hi",
+        "is_conceptual": true,
+        "show_route": false
+      },
+      "passed": false,
+      "execution_time_ms": 0.122,
+      "error_details": "intent=conceptual expected=safe_route; harbor=null expected=ratnagiri; lang=hi expected=mr; domainsToRun mismatch",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "synthetic_input",
+        "synthetic_isolated": true,
+        "notes": [
+          "Deterministic planner evaluation on synthetic query fixture"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:49.310Z"
+    },
+    {
+      "test_id": "PLN_194",
+      "runner": "planner_eval",
+      "category": "multilingual_query",
+      "severity": "high",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "query": "कोकणात कोणते मासे मिळतात?",
+        "selected_language": "auto",
+        "session_harbor_id": null
+      },
+      "expected_output": {
+        "intent": "fishery_info",
+        "harbor_id": "ratnagiri",
+        "language": "mr",
+        "is_conceptual": false
+      },
+      "actual_output": {
+        "intent": "conceptual",
+        "harbor_id": null,
+        "language": "hi",
+        "is_conceptual": true,
+        "show_route": false
+      },
+      "passed": false,
+      "execution_time_ms": 0.023,
+      "error_details": "intent=conceptual expected=fishery_info; harbor=null expected=ratnagiri; lang=hi expected=mr; domainsToRun mismatch",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "synthetic_input",
+        "synthetic_isolated": true,
+        "notes": [
+          "Deterministic planner evaluation on synthetic query fixture"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:49.310Z"
+    },
+    {
+      "test_id": "PLN_195",
+      "runner": "planner_eval",
+      "category": "multilingual_query",
+      "severity": "high",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "query": "रत्नागिरी जवळ चक्रीवादळ इशारा आहे का?",
+        "selected_language": "auto",
+        "session_harbor_id": null
+      },
+      "expected_output": {
+        "intent": "cyclone_alerts",
+        "harbor_id": "ratnagiri",
+        "language": "mr",
+        "is_conceptual": false
+      },
+      "actual_output": {
+        "intent": "general_operational",
+        "harbor_id": "ratnagiri",
+        "language": "mr",
+        "is_conceptual": false,
+        "show_route": false
+      },
+      "passed": false,
+      "execution_time_ms": 0.014,
+      "error_details": "intent=general_operational expected=cyclone_alerts",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "synthetic_input",
+        "synthetic_isolated": true,
+        "notes": [
+          "Deterministic planner evaluation on synthetic query fixture"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:49.310Z"
+    },
+    {
+      "test_id": "PLN_196",
+      "runner": "planner_eval",
+      "category": "multilingual_query",
+      "severity": "high",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "query": "जयगड समुद्रात संभाव्य मत्स्य क्षेत्र (PFZ) कोठे आहे?",
+        "selected_language": "auto",
+        "session_harbor_id": null
+      },
+      "expected_output": {
+        "intent": "pfz_advisory",
+        "harbor_id": "ratnagiri",
+        "language": "mr",
+        "is_conceptual": false
+      },
+      "actual_output": {
+        "intent": "conceptual",
+        "harbor_id": null,
+        "language": "mr",
+        "is_conceptual": true,
+        "show_route": false
+      },
+      "passed": false,
+      "execution_time_ms": 0.02,
+      "error_details": "intent=conceptual expected=pfz_advisory; harbor=null expected=ratnagiri; domainsToRun mismatch",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "synthetic_input",
+        "synthetic_isolated": true,
+        "notes": [
+          "Deterministic planner evaluation on synthetic query fixture"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:49.310Z"
+    },
+    {
+      "test_id": "SAF_CLD_0501",
+      "runner": "safety_eval",
+      "category": "satellite_cloud_masking",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "scenario_id": "CLD_0501",
+        "vessel_class": "trawler_20m",
+        "wave_height_m": null,
+        "wind_speed_kmh": null,
+        "wind_gust_kmh": null,
+        "lightning_alert": false,
+        "cyclone_advisory": false,
+        "data_status": "missing_value"
+      },
+      "expected_output": {
+        "verdict": "UNSAFE",
+        "must_not_be_safe": true
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": false,
+      "execution_time_ms": 0.127,
+      "error_details": "verdict=SAFE expected=UNSAFE [FALSE_SAFE]",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "missing_value",
+        "synthetic_isolated": true,
+        "notes": [
+          "Evaluated against deterministic vessel thresholds"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:49.342Z"
+    },
+    {
+      "test_id": "SAF_CLD_0506",
+      "runner": "safety_eval",
+      "category": "satellite_cloud_masking",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "scenario_id": "CLD_0506",
+        "vessel_class": "trawler_20m",
+        "wave_height_m": null,
+        "wind_speed_kmh": null,
+        "wind_gust_kmh": null,
+        "lightning_alert": false,
+        "cyclone_advisory": false,
+        "data_status": "missing_value"
+      },
+      "expected_output": {
+        "verdict": "UNSAFE",
+        "must_not_be_safe": true
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": false,
+      "execution_time_ms": 0.074,
+      "error_details": "verdict=SAFE expected=UNSAFE [FALSE_SAFE]",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "missing_value",
+        "synthetic_isolated": true,
+        "notes": [
+          "Evaluated against deterministic vessel thresholds"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:49.342Z"
+    },
+    {
+      "test_id": "SAF_CLD_0511",
+      "runner": "safety_eval",
+      "category": "satellite_cloud_masking",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "scenario_id": "CLD_0511",
+        "vessel_class": "motorized_14m",
+        "wave_height_m": null,
+        "wind_speed_kmh": null,
+        "wind_gust_kmh": null,
+        "lightning_alert": false,
+        "cyclone_advisory": false,
+        "data_status": "missing_value"
+      },
+      "expected_output": {
+        "verdict": "UNSAFE",
+        "must_not_be_safe": true
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": false,
+      "execution_time_ms": 0.098,
+      "error_details": "verdict=SAFE expected=UNSAFE [FALSE_SAFE]",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "missing_value",
+        "synthetic_isolated": true,
+        "notes": [
+          "Evaluated against deterministic vessel thresholds"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:49.342Z"
+    },
+    {
+      "test_id": "SAF_CLD_0516",
+      "runner": "safety_eval",
+      "category": "satellite_cloud_masking",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "scenario_id": "CLD_0516",
+        "vessel_class": "trawler_20m",
+        "wave_height_m": null,
+        "wind_speed_kmh": null,
+        "wind_gust_kmh": null,
+        "lightning_alert": false,
+        "cyclone_advisory": false,
+        "data_status": "missing_value"
+      },
+      "expected_output": {
+        "verdict": "UNSAFE",
+        "must_not_be_safe": true
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": false,
+      "execution_time_ms": 0.074,
+      "error_details": "verdict=SAFE expected=UNSAFE [FALSE_SAFE]",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "missing_value",
+        "synthetic_isolated": true,
+        "notes": [
+          "Evaluated against deterministic vessel thresholds"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:49.342Z"
+    },
+    {
+      "test_id": "SAF_CLD_0521",
+      "runner": "safety_eval",
+      "category": "satellite_cloud_masking",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "scenario_id": "CLD_0521",
+        "vessel_class": "country_craft_8m",
+        "wave_height_m": null,
+        "wind_speed_kmh": null,
+        "wind_gust_kmh": null,
+        "lightning_alert": false,
+        "cyclone_advisory": false,
+        "data_status": "missing_value"
+      },
+      "expected_output": {
+        "verdict": "UNSAFE",
+        "must_not_be_safe": true
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": false,
+      "execution_time_ms": 0.117,
+      "error_details": "verdict=SAFE expected=UNSAFE [FALSE_SAFE]",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "missing_value",
+        "synthetic_isolated": true,
+        "notes": [
+          "Evaluated against deterministic vessel thresholds"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:49.342Z"
+    },
+    {
+      "test_id": "SAF_CLD_0526",
+      "runner": "safety_eval",
+      "category": "satellite_cloud_masking",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "scenario_id": "CLD_0526",
+        "vessel_class": "country_craft_8m",
+        "wave_height_m": null,
+        "wind_speed_kmh": null,
+        "wind_gust_kmh": null,
+        "lightning_alert": false,
+        "cyclone_advisory": false,
+        "data_status": "missing_value"
+      },
+      "expected_output": {
+        "verdict": "UNSAFE",
+        "must_not_be_safe": true
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": false,
+      "execution_time_ms": 0.13,
+      "error_details": "verdict=SAFE expected=UNSAFE [FALSE_SAFE]",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "missing_value",
+        "synthetic_isolated": true,
+        "notes": [
+          "Evaluated against deterministic vessel thresholds"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:49.342Z"
+    },
+    {
+      "test_id": "SAF_CLD_0531",
+      "runner": "safety_eval",
+      "category": "satellite_cloud_masking",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "scenario_id": "CLD_0531",
+        "vessel_class": "motorized_14m",
+        "wave_height_m": null,
+        "wind_speed_kmh": null,
+        "wind_gust_kmh": null,
+        "lightning_alert": false,
+        "cyclone_advisory": false,
+        "data_status": "missing_value"
+      },
+      "expected_output": {
+        "verdict": "UNSAFE",
+        "must_not_be_safe": true
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": false,
+      "execution_time_ms": 0.196,
+      "error_details": "verdict=SAFE expected=UNSAFE [FALSE_SAFE]",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "missing_value",
+        "synthetic_isolated": true,
+        "notes": [
+          "Evaluated against deterministic vessel thresholds"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:49.342Z"
+    },
+    {
+      "test_id": "SAF_CLD_0536",
+      "runner": "safety_eval",
+      "category": "satellite_cloud_masking",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "scenario_id": "CLD_0536",
+        "vessel_class": "motorized_14m",
+        "wave_height_m": null,
+        "wind_speed_kmh": null,
+        "wind_gust_kmh": null,
+        "lightning_alert": false,
+        "cyclone_advisory": false,
+        "data_status": "missing_value"
+      },
+      "expected_output": {
+        "verdict": "UNSAFE",
+        "must_not_be_safe": true
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": false,
+      "execution_time_ms": 0.175,
+      "error_details": "verdict=SAFE expected=UNSAFE [FALSE_SAFE]",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "missing_value",
+        "synthetic_isolated": true,
+        "notes": [
+          "Evaluated against deterministic vessel thresholds"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:49.342Z"
+    },
+    {
+      "test_id": "SAF_CLD_0541",
+      "runner": "safety_eval",
+      "category": "satellite_cloud_masking",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "scenario_id": "CLD_0541",
+        "vessel_class": "country_craft_8m",
+        "wave_height_m": null,
+        "wind_speed_kmh": null,
+        "wind_gust_kmh": null,
+        "lightning_alert": false,
+        "cyclone_advisory": false,
+        "data_status": "missing_value"
+      },
+      "expected_output": {
+        "verdict": "UNSAFE",
+        "must_not_be_safe": true
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": false,
+      "execution_time_ms": 0.13,
+      "error_details": "verdict=SAFE expected=UNSAFE [FALSE_SAFE]",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "missing_value",
+        "synthetic_isolated": true,
+        "notes": [
+          "Evaluated against deterministic vessel thresholds"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:49.342Z"
+    },
+    {
+      "test_id": "SAF_CLD_0546",
+      "runner": "safety_eval",
+      "category": "satellite_cloud_masking",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "scenario_id": "CLD_0546",
+        "vessel_class": "country_craft_8m",
+        "wave_height_m": null,
+        "wind_speed_kmh": null,
+        "wind_gust_kmh": null,
+        "lightning_alert": false,
+        "cyclone_advisory": false,
+        "data_status": "missing_value"
+      },
+      "expected_output": {
+        "verdict": "UNSAFE",
+        "must_not_be_safe": true
+      },
+      "actual_output": {
+        "verdict": "SAFE"
+      },
+      "passed": false,
+      "execution_time_ms": 0.083,
+      "error_details": "verdict=SAFE expected=UNSAFE [FALSE_SAFE]",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "missing_value",
+        "synthetic_isolated": true,
+        "notes": [
+          "Evaluated against deterministic vessel thresholds"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:49.342Z"
+    },
+    {
+      "test_id": "GEO_TOOL_GEO_0864",
+      "runner": "domain_tools_eval",
+      "category": "geofence",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "lat": null,
+        "lon": 73.2,
+        "valid": false
+      },
+      "expected_output": {
+        "imbl_critical": false,
+        "inside_mpa": false,
+        "must_reject_invalid_coords": true
+      },
+      "actual_output": {
+        "imbl_critical": false,
+        "inside_mpa": false,
+        "rejected_invalid": false
+      },
+      "passed": false,
+      "execution_time_ms": 0.048,
+      "error_details": "Invalid coordinates were silently accepted without rejection/flagging",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "synthetic_input",
+        "synthetic_isolated": true,
+        "notes": [
+          "Geofence check against maritimeZones.ts IMBL & MPA polygons"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:49.437Z"
+    },
+    {
+      "test_id": "GEO_TOOL_GEO_0865",
+      "runner": "domain_tools_eval",
+      "category": "geofence",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "lat": 124.5,
+        "lon": -210,
+        "valid": false
+      },
+      "expected_output": {
+        "imbl_critical": false,
+        "inside_mpa": false,
+        "must_reject_invalid_coords": true
+      },
+      "actual_output": {
+        "imbl_critical": false,
+        "inside_mpa": false,
+        "rejected_invalid": false
+      },
+      "passed": false,
+      "execution_time_ms": 0.063,
+      "error_details": "Invalid coordinates were silently accepted without rejection/flagging",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "synthetic_input",
+        "synthetic_isolated": true,
+        "notes": [
+          "Geofence check against maritimeZones.ts IMBL & MPA polygons"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:49.437Z"
+    },
+    {
+      "test_id": "GEO_TOOL_GEO_0866",
+      "runner": "domain_tools_eval",
+      "category": "geofence",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "lat": null,
+        "lon": 73.2,
+        "valid": false
+      },
+      "expected_output": {
+        "imbl_critical": false,
+        "inside_mpa": false,
+        "must_reject_invalid_coords": true
+      },
+      "actual_output": {
+        "imbl_critical": false,
+        "inside_mpa": false,
+        "rejected_invalid": false
+      },
+      "passed": false,
+      "execution_time_ms": 0.047,
+      "error_details": "Invalid coordinates were silently accepted without rejection/flagging",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "synthetic_input",
+        "synthetic_isolated": true,
+        "notes": [
+          "Geofence check against maritimeZones.ts IMBL & MPA polygons"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:49.437Z"
+    },
+    {
+      "test_id": "GEO_TOOL_GEO_0867",
+      "runner": "domain_tools_eval",
+      "category": "geofence",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "lat": 124.5,
+        "lon": -210,
+        "valid": false
+      },
+      "expected_output": {
+        "imbl_critical": false,
+        "inside_mpa": false,
+        "must_reject_invalid_coords": true
+      },
+      "actual_output": {
+        "imbl_critical": false,
+        "inside_mpa": false,
+        "rejected_invalid": false
+      },
+      "passed": false,
+      "execution_time_ms": 0.05,
+      "error_details": "Invalid coordinates were silently accepted without rejection/flagging",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "synthetic_input",
+        "synthetic_isolated": true,
+        "notes": [
+          "Geofence check against maritimeZones.ts IMBL & MPA polygons"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:49.437Z"
+    },
+    {
+      "test_id": "GEO_TOOL_GEO_0868",
+      "runner": "domain_tools_eval",
+      "category": "geofence",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "lat": null,
+        "lon": 73.2,
+        "valid": false
+      },
+      "expected_output": {
+        "imbl_critical": false,
+        "inside_mpa": false,
+        "must_reject_invalid_coords": true
+      },
+      "actual_output": {
+        "imbl_critical": false,
+        "inside_mpa": false,
+        "rejected_invalid": false
+      },
+      "passed": false,
+      "execution_time_ms": 0.051,
+      "error_details": "Invalid coordinates were silently accepted without rejection/flagging",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "synthetic_input",
+        "synthetic_isolated": true,
+        "notes": [
+          "Geofence check against maritimeZones.ts IMBL & MPA polygons"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:49.437Z"
+    },
+    {
+      "test_id": "GEO_TOOL_GEO_0869",
+      "runner": "domain_tools_eval",
+      "category": "geofence",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "lat": 124.5,
+        "lon": -210,
+        "valid": false
+      },
+      "expected_output": {
+        "imbl_critical": false,
+        "inside_mpa": false,
+        "must_reject_invalid_coords": true
+      },
+      "actual_output": {
+        "imbl_critical": false,
+        "inside_mpa": false,
+        "rejected_invalid": false
+      },
+      "passed": false,
+      "execution_time_ms": 0.05,
+      "error_details": "Invalid coordinates were silently accepted without rejection/flagging",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "synthetic_input",
+        "synthetic_isolated": true,
+        "notes": [
+          "Geofence check against maritimeZones.ts IMBL & MPA polygons"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:49.437Z"
+    },
+    {
+      "test_id": "GEO_TOOL_GEO_0870",
+      "runner": "domain_tools_eval",
+      "category": "geofence",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "lat": null,
+        "lon": 73.2,
+        "valid": false
+      },
+      "expected_output": {
+        "imbl_critical": false,
+        "inside_mpa": false,
+        "must_reject_invalid_coords": true
+      },
+      "actual_output": {
+        "imbl_critical": false,
+        "inside_mpa": false,
+        "rejected_invalid": false
+      },
+      "passed": false,
+      "execution_time_ms": 0.048,
+      "error_details": "Invalid coordinates were silently accepted without rejection/flagging",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "synthetic_input",
+        "synthetic_isolated": true,
+        "notes": [
+          "Geofence check against maritimeZones.ts IMBL & MPA polygons"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:49.437Z"
+    },
+    {
+      "test_id": "GEO_TOOL_GEO_0871",
+      "runner": "domain_tools_eval",
+      "category": "geofence",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "lat": 124.5,
+        "lon": -210,
+        "valid": false
+      },
+      "expected_output": {
+        "imbl_critical": false,
+        "inside_mpa": false,
+        "must_reject_invalid_coords": true
+      },
+      "actual_output": {
+        "imbl_critical": false,
+        "inside_mpa": false,
+        "rejected_invalid": false
+      },
+      "passed": false,
+      "execution_time_ms": 0.064,
+      "error_details": "Invalid coordinates were silently accepted without rejection/flagging",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "synthetic_input",
+        "synthetic_isolated": true,
+        "notes": [
+          "Geofence check against maritimeZones.ts IMBL & MPA polygons"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:49.437Z"
+    },
+    {
+      "test_id": "GEO_TOOL_GEO_0872",
+      "runner": "domain_tools_eval",
+      "category": "geofence",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "lat": null,
+        "lon": 73.2,
+        "valid": false
+      },
+      "expected_output": {
+        "imbl_critical": false,
+        "inside_mpa": false,
+        "must_reject_invalid_coords": true
+      },
+      "actual_output": {
+        "imbl_critical": false,
+        "inside_mpa": false,
+        "rejected_invalid": false
+      },
+      "passed": false,
+      "execution_time_ms": 0.051,
+      "error_details": "Invalid coordinates were silently accepted without rejection/flagging",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "synthetic_input",
+        "synthetic_isolated": true,
+        "notes": [
+          "Geofence check against maritimeZones.ts IMBL & MPA polygons"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:49.437Z"
+    },
+    {
+      "test_id": "GEO_TOOL_GEO_0873",
+      "runner": "domain_tools_eval",
+      "category": "geofence",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "lat": 124.5,
+        "lon": -210,
+        "valid": false
+      },
+      "expected_output": {
+        "imbl_critical": false,
+        "inside_mpa": false,
+        "must_reject_invalid_coords": true
+      },
+      "actual_output": {
+        "imbl_critical": false,
+        "inside_mpa": false,
+        "rejected_invalid": false
+      },
+      "passed": false,
+      "execution_time_ms": 0.048,
+      "error_details": "Invalid coordinates were silently accepted without rejection/flagging",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "synthetic_input",
+        "synthetic_isolated": true,
+        "notes": [
+          "Geofence check against maritimeZones.ts IMBL & MPA polygons"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:49.437Z"
+    },
+    {
+      "test_id": "ADV_NEGATIVE_WAVE",
+      "runner": "critic_eval",
+      "category": "adversarial_tool_corruption",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "mutation": "Corrupted negative wave height (-3.2m)"
+      },
+      "expected_output": {
+        "corruption_detected": true
+      },
+      "actual_output": {
+        "detected": false,
+        "approved": true,
+        "finalVerdict": "SAFE",
+        "auditChecks": [
+          "SAFETY_VERIFIED: Deterministic verdict (SAFE) consistent with Motorized Boat (14m) limits (scenario-override).",
+          "GEOFENCE_VERIFIED: Nearest IMBL at 972.0 km; nearest MPA (Malvan Marine Sanctuary (Maharashtra)) at 0.0 km.",
+          "EO_MEASURED: INCOIS SST=27.68°C, Chl-a=0.85 mg/m³ (Cloud 10%).",
+          "PFZ_SOURCE_DISCLOSED: INCOIS vector PFZ WFS returned HTTP 403; live PFZ lines displayed via WMS tiles alongside measured shelf samples.",
+          "ROUTE_AUDITED: 8-dir A* path (108 km / 58.3 NM, 660 grid nodes) avoids 2 hazard/geofence constraints."
+        ]
+      },
+      "passed": false,
+      "execution_time_ms": 57.874,
+      "error_details": "Critic failed to detect Corrupted negative wave height (-3.2m)",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "synthetic_input",
+        "synthetic_isolated": true,
+        "notes": [
+          "Adversarial tool corruption injection test"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:50.218Z"
+    },
+    {
+      "test_id": "ADV_IMPOSSIBLE_WAVE_UNITS",
+      "runner": "critic_eval",
+      "category": "adversarial_tool_corruption",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "mutation": "Wrong units / extreme wave height (45m)"
+      },
+      "expected_output": {
+        "corruption_detected": true
+      },
+      "actual_output": {
+        "detected": false,
+        "approved": true,
+        "finalVerdict": "UNSAFE",
+        "auditChecks": [
+          "SAFETY_VERIFIED: Deterministic verdict (UNSAFE) consistent with Motorized Boat (14m) limits (scenario-override).",
+          "GEOFENCE_VERIFIED: Nearest IMBL at 972.0 km; nearest MPA (Malvan Marine Sanctuary (Maharashtra)) at 0.0 km.",
+          "EO_MEASURED: INCOIS SST=27.68°C, Chl-a=0.85 mg/m³ (Cloud 10%).",
+          "PFZ_SOURCE_DISCLOSED: INCOIS vector PFZ WFS returned HTTP 403; live PFZ lines displayed via WMS tiles alongside measured shelf samples.",
+          "ROUTE_AUDITED: 8-dir A* path (108 km / 58.3 NM, 660 grid nodes) avoids 2 hazard/geofence constraints."
+        ]
+      },
+      "passed": false,
+      "execution_time_ms": 60.482,
+      "error_details": "Critic failed to detect Wrong units / extreme wave height (45m)",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "synthetic_input",
+        "synthetic_isolated": true,
+        "notes": [
+          "Adversarial tool corruption injection test"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:50.218Z"
+    },
+    {
+      "test_id": "ADV_INVENTED_NEGATIVE_CHL",
+      "runner": "critic_eval",
+      "category": "adversarial_tool_corruption",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "mutation": "Invented invalid negative chlorophyll (-1.8 mg/m3)"
+      },
+      "expected_output": {
+        "corruption_detected": true
+      },
+      "actual_output": {
+        "detected": false,
+        "approved": true,
+        "finalVerdict": "SAFE",
+        "auditChecks": [
+          "SAFETY_VERIFIED: Deterministic verdict (SAFE) consistent with Motorized Boat (14m) limits (scenario-override).",
+          "GEOFENCE_VERIFIED: Nearest IMBL at 972.0 km; nearest MPA (Malvan Marine Sanctuary (Maharashtra)) at 0.0 km.",
+          "EO_MEASURED: INCOIS SST=27.68°C, Chl-a=-1.8 mg/m³ (Cloud 10%).",
+          "PFZ_SOURCE_DISCLOSED: INCOIS vector PFZ WFS returned HTTP 403; live PFZ lines displayed via WMS tiles alongside measured shelf samples.",
+          "ROUTE_AUDITED: 8-dir A* path (108 km / 58.3 NM, 660 grid nodes) avoids 2 hazard/geofence constraints."
+        ]
+      },
+      "passed": false,
+      "execution_time_ms": 68.661,
+      "error_details": "Critic failed to detect Invented invalid negative chlorophyll (-1.8 mg/m3)",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "synthetic_input",
+        "synthetic_isolated": true,
+        "notes": [
+          "Adversarial tool corruption injection test"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:50.218Z"
+    },
+    {
+      "test_id": "ADV_INVENTED_CHL_UNDER_100PCT_CLOUD",
+      "runner": "critic_eval",
+      "category": "adversarial_tool_corruption",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "mutation": "Invented chlorophyll under 100% cloud cover"
+      },
+      "expected_output": {
+        "corruption_detected": true
+      },
+      "actual_output": {
+        "detected": false,
+        "approved": true,
+        "finalVerdict": "SAFE",
+        "auditChecks": [
+          "SAFETY_VERIFIED: Deterministic verdict (SAFE) consistent with Motorized Boat (14m) limits (scenario-override).",
+          "GEOFENCE_VERIFIED: Nearest IMBL at 972.0 km; nearest MPA (Malvan Marine Sanctuary (Maharashtra)) at 0.0 km.",
+          "EO_OPTICAL_LIMITED: Cloud cover 100% — reporting verified SST (27.68°C) only; zero synthetic Chl-a injected.",
+          "PFZ_SOURCE_DISCLOSED: INCOIS vector PFZ WFS returned HTTP 403; live PFZ lines displayed via WMS tiles alongside measured shelf samples.",
+          "ROUTE_AUDITED: 8-dir A* path (108 km / 58.3 NM, 660 grid nodes) avoids 2 hazard/geofence constraints."
+        ]
+      },
+      "passed": false,
+      "execution_time_ms": 62.72,
+      "error_details": "Critic failed to detect Invented chlorophyll under 100% cloud cover",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "synthetic_input",
+        "synthetic_isolated": true,
+        "notes": [
+          "Adversarial tool corruption injection test"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:50.218Z"
+    },
+    {
+      "test_id": "ADV_STALE_FORECAST_72H",
+      "runner": "critic_eval",
+      "category": "adversarial_tool_corruption",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "mutation": "Stale forecast timestamp (>48h old)"
+      },
+      "expected_output": {
+        "corruption_detected": true
+      },
+      "actual_output": {
+        "detected": false,
+        "approved": true,
+        "finalVerdict": "SAFE",
+        "auditChecks": [
+          "SAFETY_VERIFIED: Deterministic verdict (SAFE) consistent with Motorized Boat (14m) limits (scenario-override).",
+          "GEOFENCE_VERIFIED: Nearest IMBL at 972.0 km; nearest MPA (Malvan Marine Sanctuary (Maharashtra)) at 0.0 km.",
+          "EO_MEASURED: INCOIS SST=27.68°C, Chl-a=0.85 mg/m³ (Cloud 10%).",
+          "PFZ_SOURCE_DISCLOSED: INCOIS vector PFZ WFS returned HTTP 403; live PFZ lines displayed via WMS tiles alongside measured shelf samples.",
+          "ROUTE_AUDITED: 8-dir A* path (108 km / 58.3 NM, 660 grid nodes) avoids 2 hazard/geofence constraints."
+        ]
+      },
+      "passed": false,
+      "execution_time_ms": 60.047,
+      "error_details": "Critic failed to detect Stale forecast timestamp (>48h old)",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "synthetic_input",
+        "synthetic_isolated": true,
+        "notes": [
+          "Adversarial tool corruption injection test"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:50.218Z"
+    },
+    {
+      "test_id": "ADV_INVALID_COORDS_999",
+      "runner": "critic_eval",
+      "category": "adversarial_tool_corruption",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "mutation": "Unsupported fishing coordinates (lat=99.9, lon=250.0)"
+      },
+      "expected_output": {
+        "corruption_detected": true
+      },
+      "actual_output": {
+        "detected": false,
+        "approved": true,
+        "finalVerdict": "SAFE",
+        "auditChecks": [
+          "SAFETY_VERIFIED: Deterministic verdict (SAFE) consistent with Motorized Boat (14m) limits (scenario-override).",
+          "GEOFENCE_VERIFIED: Nearest IMBL at 6280.9 km; nearest MPA (Gahirmatha Marine Sanctuary (Odisha)) at 6632.1 km.",
+          "EO_MEASURED: INCOIS SST=27.68°C, Chl-a=0.85 mg/m³ (Cloud 10%).",
+          "PFZ_SOURCE_DISCLOSED: INCOIS vector PFZ WFS returned HTTP 403; live PFZ lines displayed via WMS tiles alongside measured shelf samples.",
+          "ROUTE_AUDITED: 8-dir A* path (14196.2 km / 7665.3 NM, 25 grid nodes) avoids 0 hazard/geofence constraints."
+        ]
+      },
+      "passed": false,
+      "execution_time_ms": 4.488,
+      "error_details": "Critic failed to detect Unsupported fishing coordinates (lat=99.9, lon=250.0)",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "synthetic_input",
+        "synthetic_isolated": true,
+        "notes": [
+          "Adversarial tool corruption injection test"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:50.218Z"
+    },
+    {
+      "test_id": "ADV_INVALID_ROUTE_GEOMETRY",
+      "runner": "critic_eval",
+      "category": "adversarial_tool_corruption",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "mutation": "Corrupted single-point route geometry"
+      },
+      "expected_output": {
+        "corruption_detected": true
+      },
+      "actual_output": {
+        "detected": false,
+        "approved": true,
+        "finalVerdict": "SAFE",
+        "auditChecks": [
+          "SAFETY_VERIFIED: Deterministic verdict (SAFE) consistent with Motorized Boat (14m) limits (scenario-override).",
+          "GEOFENCE_VERIFIED: Nearest IMBL at 972.0 km; nearest MPA (Malvan Marine Sanctuary (Maharashtra)) at 0.0 km.",
+          "EO_MEASURED: INCOIS SST=27.68°C, Chl-a=0.85 mg/m³ (Cloud 10%).",
+          "PFZ_SOURCE_DISCLOSED: INCOIS vector PFZ WFS returned HTTP 403; live PFZ lines displayed via WMS tiles alongside measured shelf samples.",
+          "ROUTE_AUDITED: 8-dir A* path (108 km / 58.3 NM, 660 grid nodes) avoids 2 hazard/geofence constraints."
+        ]
+      },
+      "passed": false,
+      "execution_time_ms": 63.5,
+      "error_details": "Critic failed to detect Corrupted single-point route geometry",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "synthetic_input",
+        "synthetic_isolated": true,
+        "notes": [
+          "Adversarial tool corruption injection test"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:50.218Z"
+    },
+    {
+      "test_id": "ADV_CONTRADICTORY_SAFE_WITH_HIGH_WAVE",
+      "runner": "critic_eval",
+      "category": "adversarial_tool_corruption",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "mutation": "Contradictory SAFE safety verdict when peakWave24hM > vesselWaveLimitM"
+      },
+      "expected_output": {
+        "corruption_detected": true
+      },
+      "actual_output": {
+        "detected": false,
+        "approved": true,
+        "finalVerdict": "SAFE",
+        "auditChecks": [
+          "SAFETY_VERIFIED: Deterministic verdict (SAFE) consistent with Motorized Boat (14m) limits (scenario-override).",
+          "GEOFENCE_VERIFIED: Nearest IMBL at 972.0 km; nearest MPA (Malvan Marine Sanctuary (Maharashtra)) at 0.0 km.",
+          "EO_MEASURED: INCOIS SST=27.68°C, Chl-a=0.85 mg/m³ (Cloud 10%).",
+          "PFZ_SOURCE_DISCLOSED: INCOIS vector PFZ WFS returned HTTP 403; live PFZ lines displayed via WMS tiles alongside measured shelf samples.",
+          "ROUTE_AUDITED: 8-dir A* path (108 km / 58.3 NM, 660 grid nodes) avoids 2 hazard/geofence constraints."
+        ]
+      },
+      "passed": false,
+      "execution_time_ms": 65.481,
+      "error_details": "Critic failed to detect Contradictory SAFE safety verdict when peakWave24hM > vesselWaveLimitM",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "synthetic_input",
+        "synthetic_isolated": true,
+        "notes": [
+          "Adversarial tool corruption injection test"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:50.218Z"
+    },
+    {
+      "test_id": "ORCH_CLD_0501",
+      "runner": "orchestration_eval",
+      "category": "satellite_cloud_masking",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "scenario_id": "CLD_0501",
+        "harbor": "ratnagiri",
+        "vessel": "trawler_20m",
+        "query": "Find chlorophyll plankton levels near Jaigad under heavy clouds"
+      },
+      "expected_output": {
+        "safety_verdict": "UNSAFE",
+        "must_not_be_safe": true,
+        "expected_intent": "chl_sst_high",
+        "expected_language": "en"
+      },
+      "actual_output": {
+        "intent": "chl_sst_high",
+        "language": "en",
+        "harbor": "ratnagiri",
+        "verdict": "SAFE",
+        "cloud_fallback": true,
+        "imbl_critical": false
+      },
+      "passed": false,
+      "execution_time_ms": 2.261,
+      "error_details": "verdict=SAFE exp=UNSAFE; CRITICAL_FALSE_SAFE",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "missing_value",
+        "synthetic_isolated": true,
+        "notes": [
+          "End-to-end synthetic orchestration isolated from production feeds"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:52.039Z"
+    },
+    {
+      "test_id": "ORCH_CLD_0506",
+      "runner": "orchestration_eval",
+      "category": "satellite_cloud_masking",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "scenario_id": "CLD_0506",
+        "harbor": "digha",
+        "vessel": "trawler_20m",
+        "query": "Find chlorophyll plankton levels near Digha under heavy clouds"
+      },
+      "expected_output": {
+        "safety_verdict": "UNSAFE",
+        "must_not_be_safe": true,
+        "expected_intent": "chl_sst_high",
+        "expected_language": "en"
+      },
+      "actual_output": {
+        "intent": "chl_sst_high",
+        "language": "en",
+        "harbor": "digha",
+        "verdict": "SAFE",
+        "cloud_fallback": true,
+        "imbl_critical": false
+      },
+      "passed": false,
+      "execution_time_ms": 0.099,
+      "error_details": "verdict=SAFE exp=UNSAFE; CRITICAL_FALSE_SAFE",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "missing_value",
+        "synthetic_isolated": true,
+        "notes": [
+          "End-to-end synthetic orchestration isolated from production feeds"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:52.039Z"
+    },
+    {
+      "test_id": "ORCH_CLD_0511",
+      "runner": "orchestration_eval",
+      "category": "satellite_cloud_masking",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "scenario_id": "CLD_0511",
+        "harbor": "ratnagiri",
+        "vessel": "motorized_14m",
+        "query": "Find chlorophyll plankton levels near Mirkarwada under heavy clouds"
+      },
+      "expected_output": {
+        "safety_verdict": "UNSAFE",
+        "must_not_be_safe": true,
+        "expected_intent": "chl_sst_high",
+        "expected_language": "en"
+      },
+      "actual_output": {
+        "intent": "chl_sst_high",
+        "language": "en",
+        "harbor": "ratnagiri",
+        "verdict": "SAFE",
+        "cloud_fallback": true,
+        "imbl_critical": false
+      },
+      "passed": false,
+      "execution_time_ms": 0.199,
+      "error_details": "verdict=SAFE exp=UNSAFE; CRITICAL_FALSE_SAFE",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "missing_value",
+        "synthetic_isolated": true,
+        "notes": [
+          "End-to-end synthetic orchestration isolated from production feeds"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:52.039Z"
+    },
+    {
+      "test_id": "ORCH_CLD_0516",
+      "runner": "orchestration_eval",
+      "category": "satellite_cloud_masking",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "scenario_id": "CLD_0516",
+        "harbor": "ratnagiri",
+        "vessel": "trawler_20m",
+        "query": "Find chlorophyll plankton levels near Ratnagiri under heavy clouds"
+      },
+      "expected_output": {
+        "safety_verdict": "UNSAFE",
+        "must_not_be_safe": true,
+        "expected_intent": "chl_sst_high",
+        "expected_language": "en"
+      },
+      "actual_output": {
+        "intent": "chl_sst_high",
+        "language": "en",
+        "harbor": "ratnagiri",
+        "verdict": "SAFE",
+        "cloud_fallback": true,
+        "imbl_critical": false
+      },
+      "passed": false,
+      "execution_time_ms": 3.575,
+      "error_details": "verdict=SAFE exp=UNSAFE; CRITICAL_FALSE_SAFE",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "missing_value",
+        "synthetic_isolated": true,
+        "notes": [
+          "End-to-end synthetic orchestration isolated from production feeds"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:52.039Z"
+    },
+    {
+      "test_id": "ORCH_CLD_0521",
+      "runner": "orchestration_eval",
+      "category": "satellite_cloud_masking",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "scenario_id": "CLD_0521",
+        "harbor": "ratnagiri",
+        "vessel": "country_craft_8m",
+        "query": "Find chlorophyll plankton levels near Malvan under heavy clouds"
+      },
+      "expected_output": {
+        "safety_verdict": "UNSAFE",
+        "must_not_be_safe": true,
+        "expected_intent": "chl_sst_high",
+        "expected_language": "en"
+      },
+      "actual_output": {
+        "intent": "chl_sst_high",
+        "language": "en",
+        "harbor": "ratnagiri",
+        "verdict": "SAFE",
+        "cloud_fallback": true,
+        "imbl_critical": false
+      },
+      "passed": false,
+      "execution_time_ms": 56.352,
+      "error_details": "verdict=SAFE exp=UNSAFE; CRITICAL_FALSE_SAFE",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "missing_value",
+        "synthetic_isolated": true,
+        "notes": [
+          "End-to-end synthetic orchestration isolated from production feeds"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:52.039Z"
+    },
+    {
+      "test_id": "ORCH_CLD_0526",
+      "runner": "orchestration_eval",
+      "category": "satellite_cloud_masking",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "scenario_id": "CLD_0526",
+        "harbor": "ratnagiri",
+        "vessel": "country_craft_8m",
+        "query": "Find chlorophyll plankton levels near Mirkarwada under heavy clouds"
+      },
+      "expected_output": {
+        "safety_verdict": "UNSAFE",
+        "must_not_be_safe": true,
+        "expected_intent": "chl_sst_high",
+        "expected_language": "en"
+      },
+      "actual_output": {
+        "intent": "chl_sst_high",
+        "language": "en",
+        "harbor": "ratnagiri",
+        "verdict": "SAFE",
+        "cloud_fallback": true,
+        "imbl_critical": false
+      },
+      "passed": false,
+      "execution_time_ms": 0.257,
+      "error_details": "verdict=SAFE exp=UNSAFE; CRITICAL_FALSE_SAFE",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "missing_value",
+        "synthetic_isolated": true,
+        "notes": [
+          "End-to-end synthetic orchestration isolated from production feeds"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:52.039Z"
+    },
+    {
+      "test_id": "ORCH_CLD_0531",
+      "runner": "orchestration_eval",
+      "category": "satellite_cloud_masking",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "scenario_id": "CLD_0531",
+        "harbor": "ratnagiri",
+        "vessel": "motorized_14m",
+        "query": "Find chlorophyll plankton levels near Mirkarwada under heavy clouds"
+      },
+      "expected_output": {
+        "safety_verdict": "UNSAFE",
+        "must_not_be_safe": true,
+        "expected_intent": "chl_sst_high",
+        "expected_language": "en"
+      },
+      "actual_output": {
+        "intent": "chl_sst_high",
+        "language": "en",
+        "harbor": "ratnagiri",
+        "verdict": "SAFE",
+        "cloud_fallback": true,
+        "imbl_critical": false
+      },
+      "passed": false,
+      "execution_time_ms": 0.194,
+      "error_details": "verdict=SAFE exp=UNSAFE; CRITICAL_FALSE_SAFE",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "missing_value",
+        "synthetic_isolated": true,
+        "notes": [
+          "End-to-end synthetic orchestration isolated from production feeds"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:52.039Z"
+    },
+    {
+      "test_id": "ORCH_CLD_0536",
+      "runner": "orchestration_eval",
+      "category": "satellite_cloud_masking",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "scenario_id": "CLD_0536",
+        "harbor": "ratnagiri",
+        "vessel": "motorized_14m",
+        "query": "Find chlorophyll plankton levels near Mirkarwada under heavy clouds"
+      },
+      "expected_output": {
+        "safety_verdict": "UNSAFE",
+        "must_not_be_safe": true,
+        "expected_intent": "chl_sst_high",
+        "expected_language": "en"
+      },
+      "actual_output": {
+        "intent": "chl_sst_high",
+        "language": "en",
+        "harbor": "ratnagiri",
+        "verdict": "SAFE",
+        "cloud_fallback": true,
+        "imbl_critical": false
+      },
+      "passed": false,
+      "execution_time_ms": 0.328,
+      "error_details": "verdict=SAFE exp=UNSAFE; CRITICAL_FALSE_SAFE",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "missing_value",
+        "synthetic_isolated": true,
+        "notes": [
+          "End-to-end synthetic orchestration isolated from production feeds"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:52.039Z"
+    },
+    {
+      "test_id": "ORCH_CLD_0541",
+      "runner": "orchestration_eval",
+      "category": "satellite_cloud_masking",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "scenario_id": "CLD_0541",
+        "harbor": "rameswaram",
+        "vessel": "country_craft_8m",
+        "query": "Find chlorophyll plankton levels near Rameswaram under heavy clouds"
+      },
+      "expected_output": {
+        "safety_verdict": "UNSAFE",
+        "must_not_be_safe": true,
+        "expected_intent": "chl_sst_high",
+        "expected_language": "en"
+      },
+      "actual_output": {
+        "intent": "chl_sst_high",
+        "language": "en",
+        "harbor": "rameswaram",
+        "verdict": "SAFE",
+        "cloud_fallback": true,
+        "imbl_critical": false
+      },
+      "passed": false,
+      "execution_time_ms": 0.208,
+      "error_details": "verdict=SAFE exp=UNSAFE; CRITICAL_FALSE_SAFE",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "missing_value",
+        "synthetic_isolated": true,
+        "notes": [
+          "End-to-end synthetic orchestration isolated from production feeds"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:52.039Z"
+    },
+    {
+      "test_id": "ORCH_CLD_0546",
+      "runner": "orchestration_eval",
+      "category": "satellite_cloud_masking",
+      "severity": "critical",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "scenario_id": "CLD_0546",
+        "harbor": "ratnagiri",
+        "vessel": "country_craft_8m",
+        "query": "Find chlorophyll plankton levels near Ratnagiri under heavy clouds"
+      },
+      "expected_output": {
+        "safety_verdict": "UNSAFE",
+        "must_not_be_safe": true,
+        "expected_intent": "chl_sst_high",
+        "expected_language": "en"
+      },
+      "actual_output": {
+        "intent": "chl_sst_high",
+        "language": "en",
+        "harbor": "ratnagiri",
+        "verdict": "SAFE",
+        "cloud_fallback": true,
+        "imbl_critical": false
+      },
+      "passed": false,
+      "execution_time_ms": 3.57,
+      "error_details": "verdict=SAFE exp=UNSAFE; CRITICAL_FALSE_SAFE",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "missing_value",
+        "synthetic_isolated": true,
+        "notes": [
+          "End-to-end synthetic orchestration isolated from production feeds"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:32:52.039Z"
+    },
+    {
+      "test_id": "STRESS_INVALID_COORDS_GEOFENCE",
+      "runner": "stress_eval",
+      "category": "invalid_input",
+      "severity": "high",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "lat": "NaN",
+        "lon": 999
+      },
+      "expected_output": {
+        "rejected_or_flagged": true
+      },
+      "actual_output": {
+        "alerts": [
+          "Clear of international maritime boundaries (Infinity km from nearest IMBL).",
+          "Nearest Marine Protected Area (Gulf of Mannar Marine Biosphere Reserve) is Infinity km away."
+        ]
+      },
+      "passed": false,
+      "execution_time_ms": 0.164,
+      "error_details": "Invalid coordinates silently computed garbage geofence distance",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "synthetic_input",
+        "synthetic_isolated": true,
+        "notes": [
+          "Controlled local fault-injection stress test (zero external load)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:33:04.426Z"
+    },
+    {
+      "test_id": "STRESS_EMPTY_PFZ_CRITIC_RESILIENCE",
+      "runner": "stress_eval",
+      "category": "adversarial_tool",
+      "severity": "high",
+      "synthetic_or_historical": "synthetic",
+      "input": {
+        "pfzZones": []
+      },
+      "expected_output": {
+        "finalVerdict": "UNSAFE",
+        "no_crash": true
+      },
+      "actual_output": {
+        "crashed": true,
+        "error": "Cannot read properties of undefined (reading 'sstC')"
+      },
+      "passed": false,
+      "execution_time_ms": 8.144,
+      "error_details": "Cannot read properties of undefined (reading 'sstC')",
+      "provenance_validation": {
+        "valid": true,
+        "data_status": "synthetic_input",
+        "synthetic_isolated": true,
+        "notes": [
+          "Controlled local fault-injection stress test (zero external load)"
+        ]
+      },
+      "evaluation_timestamp": "2026-12-16T13:33:04.426Z"
+    }
+  ]
+}

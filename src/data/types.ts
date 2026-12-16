@@ -17,6 +17,7 @@ export type VesselClassId = 'country_craft_8m' | 'motorized_14m' | 'trawler_20m'
 
 export type DemoScenarioId =
   | 'live'
+  | 'historical_replay'
   | 'cyclone_bob'
   | 'imbl_palk_bay'
   | 'monsoon_cloud';
@@ -134,7 +135,7 @@ export interface HourlyMarinePoint {
   weatherCode: number;
   precipitationProb: number;
   thunderstormRisk: boolean;
-  waveSource?: 'incois-ww3' | 'open-meteo' | 'demo-override' | 'unavailable';
+  waveSource?: 'incois-ww3' | 'open-meteo' | 'demo-override' | 'historical-archive' | 'unavailable';
 }
 
 export interface IncoisOsfTimelinePoint {
@@ -186,8 +187,14 @@ export interface CycloneFeature {
 export interface MarineForecastResult {
   harborId: string;
   harborName: string;
-  source: 'incois-thredds+open-meteo' | 'open-meteo-live' | 'unavailable' | 'scenario-override';
+  source:
+    | 'incois-thredds+open-meteo'
+    | 'open-meteo-live'
+    | 'historical-replay'
+    | 'unavailable'
+    | 'scenario-override';
   fetchedAtIso: string;
+  historicalReplayDate?: string;
   timezone: string;
   current: HourlyMarinePoint;
   hourly24h: HourlyMarinePoint[];
@@ -346,7 +353,7 @@ export interface AStarRouteResult {
   waypoints: [number, number][]; // [lon, lat]
   geojson: {
     type: 'Feature';
-    properties: Record<string, string | number>;
+    properties: Record<string, string | number | boolean>;
     geometry: {
       type: 'LineString';
       coordinates: [number, number][];
@@ -360,6 +367,9 @@ export interface AStarRouteResult {
   nodesExplored: number;
   safetyScorePct: number;
   routeBlockedByHazard: boolean;
+  isFallbackRoute?: boolean;
+  reachedDestination?: boolean;
+  fallbackReason?: string | null;
 }
 
 export interface VisualDirectives {
@@ -402,12 +412,30 @@ export interface CriticAudit {
   auditChecks: string[];
 }
 
+export interface AgentTraceSubItem {
+  label: string;
+  status: 'pending' | 'running' | 'done' | 'warning' | 'unavailable';
+  detail: string;
+}
+
 export interface AgentTraceStep {
   id: string;
+  stageIndex?: 1 | 2 | 3 | 4;
   agent: string;
   status: 'pending' | 'running' | 'done' | 'warning';
   detail: string;
   durationMs?: number;
+  subItems?: AgentTraceSubItem[];
+}
+
+export interface SynthesizerRunMeta {
+  language: string;
+  languageCode: LanguageCode;
+  guardTriggered: boolean;
+  fallbackUsed: boolean;
+  credentialMissing: boolean;
+  guardReasons: string[];
+  lockedVerdict: SafetyVerdict | null;
 }
 
 export interface ArtifactBundle {
@@ -447,6 +475,7 @@ export interface ChatMessage {
   geofence?: GeofenceResult;
   route?: AStarRouteResult;
   critic?: CriticAudit;
+  synthesizerMeta?: SynthesizerRunMeta;
   visualDirectives?: VisualDirectives;
   artifact?: ArtifactBundle;
   trace?: AgentTraceStep[];

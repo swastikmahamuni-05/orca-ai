@@ -1,0 +1,85 @@
+{
+  "model_id": "ORCA_MODEL_C_PFZ_EXPLORATORY_UNLABELLED",
+  "evaluated_at": "2026-12-16T13:43:13.700444+00:00",
+  "status": "EXPLORATORY_UNLABELLED_BASELINE_ONLY",
+  "labelled_fisheries_data_available": false,
+  "missing_labels": [
+    "Vessel catch logs (kg/trip)",
+    "Catch Per Unit Effort (CPUE)",
+    "Species-level landing observations (Bangda, Tarli, Paplet, Surmai)",
+    "Fishing effort / AIS track ground truth"
+  ],
+  "scientific_disclaimer": "Chlorophyll-a concentration and SST thermal gradients do NOT prove fish presence or fishing success. No supervised fishing-zone prediction model is claimed; only unlabelled physical front features and exploratory spatial summaries are produced.",
+  "temporal_feature_summary_1080d": {
+    "days_evaluated": 1059,
+    "mean_front_index": 0.4542,
+    "p90_front_index": 0.5599
+  },
+  "incois_wms_spatial_exploratory": {
+    "grid_points": 9,
+    "sst_mean_c": 28.459,
+    "sst_spatial_spread_c": 1.96,
+    "chl_mean_mg_m3": 1.38,
+    "chl_spatial_range_mg_m3": [
+      0.19,
+      6.26
+    ],
+    "chl_sst_spatial_corr": 0.6884
+  },
+  "samples": [
+    {
+      "lat": 16.65,
+      "lon": 72.65,
+      "sst_c": 28.62,
+      "chlor_a_mg_m3": 0.19
+    },
+    {
+      "lat": 16.65,
+      "lon": 72.95,
+      "sst_c": 28.37,
+      "chlor_a_mg_m3": 0.23
+    },
+    {
+      "lat": 16.65,
+      "lon": 73.2,
+      "sst_c": 28.2,
+      "chlor_a_mg_m3": 0.65
+    },
+    {
+      "lat": 16.95,
+      "lon": 72.65,
+      "sst_c": 27.64,
+      "chlor_a_mg_m3": 0.19
+    },
+    {
+      "lat": 16.95,
+      "lon": 72.95,
+      "sst_c": 28.6,
+      "chlor_a_mg_m3": 0.37
+    },
+    {
+      "lat": 16.95,
+      "lon": 73.2,
+      "sst_c": 28.3,
+      "chlor_a_mg_m3": 3.83
+    },
+    {
+      "lat": 17.25,
+      "lon": 72.65,
+      "sst_c": 28.53,
+      "chlor_a_mg_m3": 0.26
+    },
+    {
+      "lat": 17.25,
+      "lon": 72.95,
+      "sst_c": 28.27,
+      "chlor_a_mg_m3": 0.44
+    },
+    {
+      "lat": 17.25,
+      "lon": 73.2,
+      "sst_c": 29.6,
+      "chlor_a_mg_m3": 6.26
+    }
+  ]
+}

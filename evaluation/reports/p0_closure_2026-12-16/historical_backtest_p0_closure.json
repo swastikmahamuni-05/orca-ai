@@ -1,0 +1,113 @@
+{
+  "status": "COMPLETED",
+  "summary": {
+    "runner": "historical_backtest",
+    "total": 3240,
+    "passed": 3240,
+    "failed": 0,
+    "pass_rate": 100,
+    "critical_total": 1207,
+    "critical_passed": 1207,
+    "critical_failed": 0,
+    "false_safe_count": 0,
+    "provenance_correct_count": 3240,
+    "avg_latency_ms": 0.009,
+    "p95_latency_ms": 0.013,
+    "category_breakdown": {
+      "Winter (DJF)": {
+        "total": 765,
+        "passed": 765,
+        "failed": 0,
+        "pass_rate": 100
+      },
+      "Pre-Monsoon (MAM)": {
+        "total": 828,
+        "passed": 828,
+        "failed": 0,
+        "pass_rate": 100
+      },
+      "Monsoon (JJAS)": {
+        "total": 1098,
+        "passed": 1098,
+        "failed": 0,
+        "pass_rate": 100
+      },
+      "Post-Monsoon (ON)": {
+        "total": 549,
+        "passed": 549,
+        "failed": 0,
+        "pass_rate": 100
+      }
+    }
+  },
+  "seasonal_breakdown": {
+    "Winter (DJF)": {
+      "country_craft_8m": {
+        "SAFE": 85,
+        "CAUTION": 28,
+        "UNSAFE": 142
+      },
+      "motorized_14m": {
+        "SAFE": 236,
+        "CAUTION": 16,
+        "UNSAFE": 3
+      },
+      "trawler_20m": {
+        "SAFE": 255,
+        "CAUTION": 0,
+        "UNSAFE": 0
+      }
+    },
+    "Pre-Monsoon (MAM)": {
+      "country_craft_8m": {
+        "SAFE": 12,
+        "CAUTION": 4,
+        "UNSAFE": 260
+      },
+      "motorized_14m": {
+        "SAFE": 217,
+        "CAUTION": 19,
+        "UNSAFE": 40
+      },
+      "trawler_20m": {
+        "SAFE": 262,
+        "CAUTION": 12,
+        "UNSAFE": 2
+      }
+    },
+    "Monsoon (JJAS)": {
+      "country_craft_8m": {
+        "SAFE": 0,
+        "CAUTION": 20,
+        "UNSAFE": 346
+      },
+      "motorized_14m": {
+        "SAFE": 51,
+        "CAUTION": 84,
+        "UNSAFE": 231
+      },
+      "trawler_20m": {
+        "SAFE": 140,
+        "CAUTION": 115,
+        "UNSAFE": 111
+      }
+    },
+    "Post-Monsoon (ON)": {
+      "country_craft_8m": {
+        "SAFE": 107,
+        "CAUTION": 16,
+        "UNSAFE": 60
+      },
+      "motorized_14m": {
+        "SAFE": 165,
+        "CAUTION": 9,
+        "UNSAFE": 9
+      },
+      "trawler_20m": {
+        "SAFE": 174,
+        "CAUTION": 5,
+        "UNSAFE": 4
+      }
+    }
+  }
+}

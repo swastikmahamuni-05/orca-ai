@@ -1,0 +1,221 @@
+{
+  "model_id": "ORCA_MODEL_B_CHLOROPHYLL_FORECAST",
+  "trained_at": "2026-12-16T14:54:51.470159+00:00",
+  "status": "TRAINED_AND_BENCHMARKED",
+  "data_provenance": {
+    "source_json": "D:\\Swastik coding\\AntiGravity\\orca-\u2014-marine-ecosystem-reasoning-with-collaborative-agents\\data\\processed\\ratnagiri_chlorophyll_30d.json",
+    "saved_csv": "D:\\Swastik coding\\AntiGravity\\orca-\u2014-marine-ecosystem-reasoning-with-collaborative-agents\\evaluation\\datasets\\historical_ratnagiri\\ratnagiri_nasa_chl_multi_sensor_daily.csv",
+    "sensors_summary": [
+      {
+        "short_name": "VIIRSJ1_L3m_CHL_NRT",
+        "cmr_status": "LIVE_VALIDATED",
+        "total_cmr_hits": 100,
+        "daily_granules_selected": 83,
+        "latest_granule_id": "JPSS1_VIIRS.20261215.L3m.DAY.CHL.chlor_a.9km.NRT.nc",
+        "downloaded_ok": 82,
+        "valid_observation_days": 23,
+        "download_status": "LIVE_VALIDATED"
+      },
+      {
+        "short_name": "MODISA_L3m_CHL_NRT",
+        "cmr_status": "LIVE_VALIDATED",
+        "total_cmr_hits": 100,
+        "daily_granules_selected": 88,
+        "latest_granule_id": "AQUA_MODIS.20261215.L3m.DAY.CHL.chlor_a.9km.NRT.nc",
+        "downloaded_ok": 88,
+        "valid_observation_days": 6,
+        "download_status": "LIVE_VALIDATED"
+      }
+    ],
+    "calendar_days_aligned": 89,
+    "valid_chl_days": 26,
+    "cloud_masked_or_missing_days": 63,
+    "date_range": [
+      "2026-09-18",
+      "2026-12-15"
+    ]
+  },
+  "features": [
+    "log1p_chl_last_obs",
+    "chl_days_since_obs",
+    "log1p_chl_roll7_mean",
+    "chl_roll7_coverage",
+    "sst_t",
+    "sst_3d_diff",
+    "wind_t",
+    "current_t",
+    "wave_t",
+    "pressure_t"
+  ],
+  "splits": {
+    "total_causal_pairs": 25,
+    "embargo_gap_days": 2,
+    "train": {
+      "start": "2026-09-26",
+      "end": "2026-11-23",
+      "rows": 15
+    },
+    "val": {
+      "start": "2026-11-25",
+      "end": "2026-12-04",
+      "rows": 5
+    },
+    "holdout": {
+      "start": "2026-12-09",
+      "end": "2026-12-14",
+      "rows": 4
+    }
+  },
+  "hyperparameters": {
+    "log1p_ridge_alpha": 10.0,
+    "linear_ridge_alpha": 15.0,
+    "boosted_stumps": {
+      "n_estimators": 30,
+      "lr": 0.08
+    },
+    "elevated_chl_train_p75_threshold": 1.2285,
+    "train_mean_climatology": 1.1394
+  },
+  "validation_metrics": {
+    "persistence": {
+      "n": 5,
+      "mae_mg_m3": 0.6976,
+      "rmse_mg_m3": 0.8409,
+      "log10_rmse": 0.3112,
+      "bias_mg_m3": -0.1712
+    },
+    "climatology_mean": {
+      "n": 5,
+      "mae_mg_m3": 0.4191,
+      "rmse_mg_m3": 0.4803,
+      "log10_rmse": 0.1729,
+      "bias_mg_m3": -0.1004
+    },
+    "log1p_ridge": {
+      "n": 5,
+      "mae_mg_m3": 0.4056,
+      "rmse_mg_m3": 0.5199,
+      "log10_rmse": 0.1846,
+      "bias_mg_m3": -0.1839
+    },
+    "linear_ridge": {
+      "n": 5,
+      "mae_mg_m3": 0.3752,
+      "rmse_mg_m3": 0.4774,
+      "log10_rmse": 0.1744,
+      "bias_mg_m3": -0.0692
+    },
+    "boosted_stumps_log1p": {
+      "n": 5,
+      "mae_mg_m3": 0.3001,
+      "rmse_mg_m3": 0.4071,
+      "log10_rmse": 0.1282,
+      "bias_mg_m3": -0.2215
+    }
+  },
+  "holdout_metrics": {
+    "persistence": {
+      "n": 4,
+      "mae_mg_m3": 0.7049,
+      "rmse_mg_m3": 0.9098,
+      "log10_rmse": 0.1897,
+      "bias_mg_m3": 0.0106,
+      "elevated_chl_clf": {
+        "threshold_mg_m3": 1.2285,
+        "positives": 4,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "climatology_mean": {
+      "n": 4,
+      "mae_mg_m3": 0.6752,
+      "rmse_mg_m3": 0.8851,
+      "log10_rmse": 0.2198,
+      "bias_mg_m3": -0.6752,
+      "elevated_chl_clf": {
+        "threshold_mg_m3": 1.2285,
+        "positives": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "tn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "log1p_ridge": {
+      "n": 4,
+      "mae_mg_m3": 0.9268,
+      "rmse_mg_m3": 1.0847,
+      "log10_rmse": 0.3305,
+      "bias_mg_m3": -0.9268,
+      "elevated_chl_clf": {
+        "threshold_mg_m3": 1.2285,
+        "positives": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "tn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "linear_ridge": {
+      "n": 4,
+      "mae_mg_m3": 0.8025,
+      "rmse_mg_m3": 0.9797,
+      "log10_rmse": 0.2759,
+      "bias_mg_m3": -0.8025,
+      "elevated_chl_clf": {
+        "threshold_mg_m3": 1.2285,
+        "positives": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "tn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "boosted_stumps_log1p": {
+      "n": 4,
+      "mae_mg_m3": 1.1138,
+      "rmse_mg_m3": 1.2733,
+      "log10_rmse": 0.4249,
+      "bias_mg_m3": -1.1138,
+      "elevated_chl_clf": {
+        "threshold_mg_m3": 1.2285,
+        "positives": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "tn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  "comparison_summary": {
+    "validation_selected_best_ml": "boosted_stumps_log1p",
+    "holdout_persistence_mae": 0.7049,
+    "holdout_best_ml_mae": 1.1138,
+    "beats_persistence_on_holdout_mae": false,
+    "beats_persistence_on_holdout_rmse": false
+  },
+  "limitations": [
+    "Post-monsoon single-season window (~75 days Oct-Dec 2026); seasonal generalization across SW Monsoon and Pre-Monsoon is NOT evaluated.",
+    "Spatial mean over Ratnagiri BBOX merges 9 km VIIRS NOAA-20 (VIIRSJ1) and MODIS Aqua pixels; sensor-specific calibration offset may remain.",
+    "ERA5/Open-Meteo daily marine covariates have a 27.4 km offshore/harbor separation and are model estimates rather than moored buoy readings.",
+    "Cloud-masked missing days preserved without interpolation; predictions on day t+1 are skipped when day t+1 itself has zero valid pixels."
+  ]
+}

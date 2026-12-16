@@ -1,0 +1,122 @@
+{
+  "executed_at": "2026-12-16T15:29:44.103Z",
+  "total": 6,
+  "passed": 6,
+  "failed": 0,
+  "results": [
+    {
+      "id": "ASTAR_01_REACHABLE_SAFE_CORRIDOR",
+      "description": "Valid reachable offshore target establishes SAFE_CORRIDOR and passes Critic",
+      "passed": true,
+      "expected": {
+        "reachedDestination": true,
+        "isFallbackRoute": false,
+        "routeBlockedByHazard": false,
+        "status": "SAFE_CORRIDOR",
+        "criticVerdict": "SAFE"
+      },
+      "actual": {
+        "reachedDestination": true,
+        "isFallbackRoute": false,
+        "routeBlockedByHazard": false,
+        "status": "SAFE_CORRIDOR",
+        "criticVerdict": "SAFE"
+      }
+    },
+    {
+      "id": "ASTAR_02_UNREACHABLE_BARRIER_WALL",
+      "description": "Unreachable destination behind impassable hazard barrier marks fallback route blocked and refuses SAFE",
+      "passed": true,
+      "expected": {
+        "reachedDestination": false,
+        "isFallbackRoute": true,
+        "routeBlockedByHazard": true,
+        "status": "FALLBACK_UNVERIFIED_HAZARD",
+        "criticApproved": false,
+        "criticVerdict": "UNSAFE"
+      },
+      "actual": {
+        "reachedDestination": false,
+        "isFallbackRoute": true,
+        "routeBlockedByHazard": true,
+        "status": "FALLBACK_UNVERIFIED_HAZARD",
+        "safetyScorePct": 15,
+        "criticApproved": false,
+        "criticVerdict": "UNSAFE"
+      }
+    },
+    {
+      "id": "ASTAR_03_NODE_BUDGET_EXHAUSTED_FALLBACK",
+      "description": "Search termination before goal (maxNodes=2) marks fallback routeBlockedByHazard=true and blocks SAFE",
+      "passed": true,
+      "expected": {
+        "reachedDestination": false,
+        "isFallbackRoute": true,
+        "routeBlockedByHazard": true,
+        "criticApproved": false,
+        "criticVerdictNotSafe": true
+      },
+      "actual": {
+        "reachedDestination": false,
+        "isFallbackRoute": true,
+        "routeBlockedByHazard": true,
+        "nodesExplored": 2,
+        "criticApproved": false,
+        "criticVerdict": "UNSAFE"
+      }
+    },
+    {
+      "id": "ASTAR_04_CYCLONE_BLOCKED_ROUTES",
+      "description": "Active Red/close cyclone or cyclone scenario marks route SUSPENDED_HAZARD with routeBlockedByHazard=true",
+      "passed": true,
+      "expected": {
+        "cycBlocked": true,
+        "cycStatus": "SUSPENDED_HAZARD",
+        "liveCycBlocked": true
+      },
+      "actual": {
+        "cycBlocked": true,
+        "cycStatus": "SUSPENDED_HAZARD",
+        "liveCycBlocked": true,
+        "liveCycStatus": "SUSPENDED_HAZARD"
+      }
+    },
+    {
+      "id": "ASTAR_05_INVALID_DESTINATION_COORDINATES",
+      "description": "Non-finite or out-of-range coordinates return blocked fallback with finite geometry and safetyScorePct=0",
+      "passed": true,
+      "expected": {
+        "reachedDestination": false,
+        "isFallbackRoute": true,
+        "routeBlockedByHazard": true,
+        "safetyScorePct": 0,
+        "allFinite": true
+      },
+      "actual": {
+        "reachedDestination": false,
+        "isFallbackRoute": true,
+        "routeBlockedByHazard": true,
+        "safetyScorePct": 0,
+        "allFinite": true
+      }
+    },
+    {
+      "id": "ASTAR_06_STRICT_MPA_GOAL_UNREACHABLE",
+      "description": "Target inside strict impassable MPA marks routeBlockedByHazard=true and isFallbackRoute=true",
+      "passed": true,
+      "expected": {
+        "reachedDestination": false,
+        "isFallbackRoute": true,
+        "routeBlockedByHazard": true,
+        "criticApproved": false
+      },
+      "actual": {
+        "reachedDestination": false,
+        "isFallbackRoute": true,
+        "routeBlockedByHazard": true,
+        "criticVerdict": "CAUTION",
+        "criticApproved": false
+      }
+    }
+  ]
+}

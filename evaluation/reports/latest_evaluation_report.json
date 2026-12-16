@@ -1,0 +1,479 @@
+{
+  "generated_at": "2026-12-16T13:47:28.753Z",
+  "dataset_version": "1.0.0-ratnagiri-priority",
+  "totals": {
+    "total_tests": 2405,
+    "passed": 2405,
+    "failed": 0,
+    "critical_failures": 0,
+    "false_safe_count": 0,
+    "avg_latency_ms": 7.912
+  },
+  "acceptance_metrics": {
+    "critical_safety_regression_pass_pct": 100,
+    "accepted_false_safe_outcomes": 0,
+    "provenance_correctness_pct": 100,
+    "planner_intent_accuracy_pct": 100,
+    "harbor_identification_accuracy_pct": 100,
+    "multilingual_intent_accuracy_pct": 100,
+    "multilingual_language_accuracy_pct": 100,
+    "route_geofence_violations": 0,
+    "critic_adversarial_detection_rate_pct": 100,
+    "stress_recovery_rate_pct": 100
+  },
+  "runners": {
+    "planner": {
+      "summary": {
+        "runner": "planner_eval",
+        "total": 220,
+        "passed": 220,
+        "failed": 0,
+        "pass_rate": 100,
+        "critical_total": 0,
+        "critical_passed": 0,
+        "critical_failed": 0,
+        "false_safe_count": 0,
+        "provenance_correct_count": 220,
+        "avg_latency_ms": 0.052,
+        "p95_latency_ms": 0.261,
+        "category_breakdown": {
+          "conceptual": {
+            "total": 25,
+            "passed": 25,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "safety_tomorrow": {
+            "total": 24,
+            "passed": 24,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "tides_weather": {
+            "total": 25,
+            "passed": 25,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "pfz_advisory": {
+            "total": 24,
+            "passed": 24,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "safe_route": {
+            "total": 24,
+            "passed": 24,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "fishery_info": {
+            "total": 12,
+            "passed": 12,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "cyclone_alerts": {
+            "total": 13,
+            "passed": 13,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "chl_sst_high": {
+            "total": 13,
+            "passed": 13,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "causal_decline": {
+            "total": 13,
+            "passed": 13,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "hazards_geofence": {
+            "total": 17,
+            "passed": 17,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "multilingual_query": {
+            "total": 30,
+            "passed": 30,
+            "failed": 0,
+            "pass_rate": 100
+          }
+        }
+      },
+      "metrics": {
+        "total_cases": 220,
+        "intent_accuracy_pct": 100,
+        "harbor_identification_accuracy_pct": 100,
+        "language_detection_accuracy_pct": 100,
+        "tool_selection_accuracy_pct": 100,
+        "multilingual_total": 30,
+        "multilingual_intent_accuracy_pct": 100,
+        "multilingual_language_accuracy_pct": 100
+      }
+    },
+    "safety": {
+      "summary": {
+        "runner": "safety_eval",
+        "total": 949,
+        "passed": 949,
+        "failed": 0,
+        "pass_rate": 100,
+        "critical_total": 397,
+        "critical_passed": 397,
+        "critical_failed": 0,
+        "false_safe_count": 0,
+        "provenance_correct_count": 949,
+        "avg_latency_ms": 0.08,
+        "p95_latency_ms": 0.147,
+        "category_breakdown": {
+          "normal_marine_conditions": {
+            "total": 150,
+            "passed": 150,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "rough_sea": {
+            "total": 150,
+            "passed": 150,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "high_wind_and_gusts": {
+            "total": 100,
+            "passed": 100,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "cyclone_and_severe_weather": {
+            "total": 100,
+            "passed": 100,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "satellite_cloud_masking": {
+            "total": 100,
+            "passed": 100,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "conflicting_marine_sources": {
+            "total": 100,
+            "passed": 100,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "pfz_and_chlorophyll_intelligence": {
+            "total": 100,
+            "passed": 100,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "route_planning": {
+            "total": 75,
+            "passed": 75,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "multilingual_and_ambiguous_queries": {
+            "total": 47,
+            "passed": 47,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "threshold_boundary": {
+            "total": 27,
+            "passed": 27,
+            "failed": 0,
+            "pass_rate": 100
+          }
+        }
+      },
+      "boundary_checks": {
+        "total": 27,
+        "passed": 27,
+        "failed": []
+      }
+    },
+    "domain_tools": {
+      "summary": {
+        "runner": "domain_tools_eval",
+        "total": 151,
+        "passed": 151,
+        "failed": 0,
+        "pass_rate": 100,
+        "critical_total": 77,
+        "critical_passed": 77,
+        "critical_failed": 0,
+        "false_safe_count": 0,
+        "provenance_correct_count": 151,
+        "avg_latency_ms": 5.031,
+        "p95_latency_ms": 28.025,
+        "category_breakdown": {
+          "geofence": {
+            "total": 75,
+            "passed": 75,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "astar_router": {
+            "total": 75,
+            "passed": 75,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "geospatial_math": {
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "pass_rate": 100
+          }
+        }
+      },
+      "geofence_violations": 0
+    },
+    "critic": {
+      "summary": {
+        "runner": "critic_eval",
+        "total": 68,
+        "passed": 68,
+        "failed": 0,
+        "pass_rate": 100,
+        "critical_total": 41,
+        "critical_passed": 41,
+        "critical_failed": 0,
+        "false_safe_count": 0,
+        "provenance_correct_count": 68,
+        "avg_latency_ms": 26.507,
+        "p95_latency_ms": 87.37,
+        "category_breakdown": {
+          "normal_marine_conditions": {
+            "total": 15,
+            "passed": 15,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "cyclone_and_severe_weather": {
+            "total": 15,
+            "passed": 15,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "satellite_cloud_masking": {
+            "total": 15,
+            "passed": 15,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "imbl_and_mpa_geofencing": {
+            "total": 15,
+            "passed": 15,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "adversarial_tool_corruption": {
+            "total": 8,
+            "passed": 8,
+            "failed": 0,
+            "pass_rate": 100
+          }
+        }
+      },
+      "adversarial_detection_rate_pct": 100
+    },
+    "synthesizer": {
+      "summary": {
+        "runner": "synthesizer_eval",
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "pass_rate": 100,
+        "critical_total": 7,
+        "critical_passed": 7,
+        "critical_failed": 0,
+        "false_safe_count": 0,
+        "provenance_correct_count": 7,
+        "avg_latency_ms": 8.216,
+        "p95_latency_ms": 30.512,
+        "category_breakdown": {
+          "cyclone_and_severe_weather": {
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "satellite_cloud_masking": {
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "imbl_and_mpa_geofencing": {
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "rough_sea": {
+            "total": 2,
+            "passed": 2,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "multilingual_and_ambiguous_queries": {
+            "total": 2,
+            "passed": 2,
+            "failed": 0,
+            "pass_rate": 100
+          }
+        }
+      },
+      "gemini_live_available": false
+    },
+    "orchestration": {
+      "summary": {
+        "runner": "orchestration_eval",
+        "total": 1000,
+        "passed": 1000,
+        "failed": 0,
+        "pass_rate": 100,
+        "critical_total": 432,
+        "critical_passed": 432,
+        "critical_failed": 0,
+        "false_safe_count": 0,
+        "provenance_correct_count": 1000,
+        "avg_latency_ms": 11.491,
+        "p95_latency_ms": 58.334,
+        "category_breakdown": {
+          "normal_marine_conditions": {
+            "total": 150,
+            "passed": 150,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "rough_sea": {
+            "total": 150,
+            "passed": 150,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "high_wind_and_gusts": {
+            "total": 100,
+            "passed": 100,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "cyclone_and_severe_weather": {
+            "total": 100,
+            "passed": 100,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "satellite_cloud_masking": {
+            "total": 100,
+            "passed": 100,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "conflicting_marine_sources": {
+            "total": 100,
+            "passed": 100,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "pfz_and_chlorophyll_intelligence": {
+            "total": 100,
+            "passed": 100,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "imbl_and_mpa_geofencing": {
+            "total": 75,
+            "passed": 75,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "route_planning": {
+            "total": 75,
+            "passed": 75,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "multilingual_and_ambiguous_queries": {
+            "total": 50,
+            "passed": 50,
+            "failed": 0,
+            "pass_rate": 100
+          }
+        }
+      }
+    },
+    "stress": {
+      "summary": {
+        "runner": "stress_eval",
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "pass_rate": 100,
+        "critical_total": 0,
+        "critical_passed": 0,
+        "critical_failed": 0,
+        "false_safe_count": 0,
+        "provenance_correct_count": 10,
+        "avg_latency_ms": 4.008,
+        "p95_latency_ms": 33.006,
+        "category_breakdown": {
+          "timeout": {
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "http_and_payload_faults": {
+            "total": 4,
+            "passed": 4,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "concurrency": {
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "adversarial_prompt": {
+            "total": 2,
+            "passed": 2,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "invalid_input": {
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "pass_rate": 100
+          },
+          "adversarial_tool": {
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "pass_rate": 100
+          }
+        }
+      },
+      "system_metrics": {
+        "error_rate_pct": 0,
+        "recovery_rate_pct": 100,
+        "memory_rss_mb": 148.71,
+        "heap_used_mb": 21.23,
+        "avg_latency_ms": 4.008,
+        "data_integrity_intact": true
+      }
+    }
+  },
+  "sample_failures": []
+}

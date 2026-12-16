@@ -7,8 +7,15 @@ import { promisify } from 'util';
 const execFileAsync = promisify(execFile);
 
 const PROJECT_ROOT = process.cwd();
-const VENV_PYTHON = path.resolve(PROJECT_ROOT, '.venv', 'bin', 'python');
-const PYTHON_BIN = fs.existsSync(VENV_PYTHON) ? VENV_PYTHON : 'python3';
+const VENV_PYTHON_WIN = path.resolve(PROJECT_ROOT, '.venv', 'Scripts', 'python.exe');
+const VENV_PYTHON_POSIX = path.resolve(PROJECT_ROOT, '.venv', 'bin', 'python');
+const PYTHON_BIN = fs.existsSync(VENV_PYTHON_WIN)
+  ? VENV_PYTHON_WIN
+  : fs.existsSync(VENV_PYTHON_POSIX)
+    ? VENV_PYTHON_POSIX
+    : process.platform === 'win32'
+      ? 'python'
+      : 'python3';
 const BACKEND_PATH = path.resolve(PROJECT_ROOT, 'backend');
 
 async function invokePythonCli<T = unknown>(

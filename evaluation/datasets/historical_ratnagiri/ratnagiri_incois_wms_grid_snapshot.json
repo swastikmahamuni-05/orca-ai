@@ -1,0 +1,64 @@
+{
+  "retrieved_at": "2026-12-16T13:41:49Z",
+  "source": "INCOIS GeoServer WMS GetFeatureInfo",
+  "data_status": "official_observation",
+  "grid_points": 9,
+  "valid_sst_points": 9,
+  "valid_chl_points": 9,
+  "samples": [
+    {
+      "lat": 16.65,
+      "lon": 72.65,
+      "sst_c": 28.62,
+      "chlor_a_mg_m3": 0.19
+    },
+    {
+      "lat": 16.65,
+      "lon": 72.95,
+      "sst_c": 28.37,
+      "chlor_a_mg_m3": 0.23
+    },
+    {
+      "lat": 16.65,
+      "lon": 73.2,
+      "sst_c": 28.2,
+      "chlor_a_mg_m3": 0.65
+    },
+    {
+      "lat": 16.95,
+      "lon": 72.65,
+      "sst_c": 27.64,
+      "chlor_a_mg_m3": 0.19
+    },
+    {
+      "lat": 16.95,
+      "lon": 72.95,
+      "sst_c": 28.6,
+      "chlor_a_mg_m3": 0.37
+    },
+    {
+      "lat": 16.95,
+      "lon": 73.2,
+      "sst_c": 28.3,
+      "chlor_a_mg_m3": 3.83
+    },
+    {
+      "lat": 17.25,
+      "lon": 72.65,
+      "sst_c": 28.53,
+      "chlor_a_mg_m3": 0.26
+    },
+    {
+      "lat": 17.25,
+      "lon": 72.95,
+      "sst_c": 28.27,
+      "chlor_a_mg_m3": 0.44
+    },
+    {
+      "lat": 17.25,
+      "lon": 73.2,
+      "sst_c": 29.6,
+      "chlor_a_mg_m3": 6.26
+    }
+  ]
+}

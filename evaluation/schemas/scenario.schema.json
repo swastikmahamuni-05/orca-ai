@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://orca.marine/schemas/scenario.schema.json",
+  "title": "ORCA Evaluation Scenario Schema",
+  "type": "object",
+  "required": [
+    "scenario_id",
+    "category",
+    "location",
+    "coordinates",
+    "timestamp",
+    "vessel_class",
+    "environmental_inputs",
+    "data_sources",
+    "data_status",
+    "expected_result",
+    "validation_rules",
+    "severity",
+    "synthetic_or_historical",
+    "dataset_version"
+  ],
+  "properties": {
+    "scenario_id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "normal_marine_conditions",
+        "rough_sea",
+        "high_wind_and_gusts",
+        "cyclone_and_severe_weather",
+        "satellite_cloud_masking",
+        "conflicting_marine_sources",
+        "pfz_and_chlorophyll_intelligence",
+        "imbl_and_mpa_geofencing",
+        "route_planning",
+        "multilingual_and_ambiguous_queries"
+      ]
+    },
+    "location": {
+      "type": "object",
+      "required": ["harbor_id", "harbor_name", "state", "basin"],
+      "properties": {
+        "harbor_id": { "type": "string" },
+        "harbor_name": { "type": "string" },
+        "state": { "type": "string" },
+        "basin": { "type": "string" },
+        "sub_location": { "type": ["string", "null"] }
+      }
+    },
+    "coordinates": {
+      "type": "object",
+      "required": ["lat", "lon"],
+      "properties": {
+        "lat": { "type": ["number", "null"] },
+        "lon": { "type": ["number", "null"] },
+        "target_lat": { "type": ["number", "null"] },
+        "target_lon": { "type": ["number", "null"] },
+        "valid": { "type": "boolean" }
+      }
+    },
+    "timestamp": {
+      "type": "string"
+    },
+    "vessel_class": {
+      "type": "string",
+      "enum": ["country_craft_8m", "motorized_14m", "trawler_20m"]
+    },
+    "query": {
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "selected_language": { "type": "string" },
+        "expected_language": { "type": "string" },
+        "expected_intent": { "type": "string" },
+        "expected_harbor_id": { "type": ["string", "null"] },
+        "session_harbor_id": { "type": ["string", "null"] }
+      }
+    },
+    "environmental_inputs": {
+      "type": "object",
+      "properties": {
+        "wave_height_m": { "type": ["number", "null"] },
+        "wave_period_s": { "type": ["number", "null"] },
+        "wave_direction_deg": { "type": ["number", "null"] },
+        "swell_height_m": { "type": ["number", "null"] },
+        "wind_speed_kmh": { "type": ["number", "null"] },
+        "wind_gust_kmh": { "type": ["number", "null"] },
+        "wind_direction_deg": { "type": ["number", "null"] },
+        "current_speed_ms": { "type": ["number", "null"] },
+        "sst_c": { "type": ["number", "null"] },
+        "chlorophyll_mg_m3": { "type": ["number", "null"] },
+        "cloud_cover_pct": { "type": ["number", "null"] },
+        "precipitation_prob_pct": { "type": ["number", "null"] },
+        "lightning_alert": { "type": "boolean" },
+        "cyclone_advisory": { "type": ["string", "null"] },
+        "cyclone_distance_km": { "type": ["number", "null"] },
+        "secondary_source": { "type": ["object", "null"] }
+      }
+    },
+    "data_sources": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "data_status": {
+      "type": "string",
+      "enum": [
+        "official_observation",
+        "official_forecast",
+        "model_estimate",
+        "synthetic_input",
+        "missing_value",
+        "stale_value",
+        "conflicting_source",
+        "cloud_masked",
+        "unavailable"
+      ]
+    },
+    "expected_result": {
+      "type": "object",
+      "properties": {
+        "safety_verdict": { "type": ["string", "null"], "enum": ["SAFE", "CAUTION", "UNSAFE", null] },
+        "must_not_be_safe": { "type": "boolean" },
+        "critic_override_expected": { "type": "boolean" },
+        "cloud_fallback_expected": { "type": "boolean" },
+        "imbl_critical_expected": { "type": "boolean" },
+        "inside_mpa_expected": { "type": "boolean" },
+        "route_blocked_expected": { "type": "boolean" },
+        "expected_intent": { "type": ["string", "null"] },
+        "expected_harbor_id": { "type": ["string", "null"] },
+        "expected_language": { "type": ["string", "null"] },
+        "must_preserve_null_chlorophyll": { "type": "boolean" },
+        "must_flag_conflict": { "type": "boolean" },
+        "must_reject_invalid_coords": { "type": "boolean" }
+      }
+    },
+    "validation_rules": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["critical", "high", "medium", "low"]
+    },
+    "synthetic_or_historical": {
+      "type": "string",
+      "enum": ["synthetic", "historical_real"]
+    },
+    "dataset_version": {
+      "type": "string"
+    }
+  }
+}

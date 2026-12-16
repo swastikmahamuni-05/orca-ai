@@ -10,7 +10,22 @@ import { DemoScenarioId, EoOceanResult, Harbor } from '../data/types';
 export async function analyzeOceanEO(
   harbor: Harbor,
   scenario: DemoScenarioId,
+  historicalReplayDate = '2026-12-14',
 ): Promise<EoOceanResult> {
+  if (scenario === 'historical_replay') {
+    try {
+      const replayRes = await fetch(
+        `/api/demo/historical-replay?harborId=${encodeURIComponent(harbor.id)}&date=${encodeURIComponent(historicalReplayDate)}`,
+      );
+      if (replayRes.ok) {
+        const data = (await replayRes.json()) as { eo: EoOceanResult };
+        return data.eo;
+      }
+    } catch {
+      // Fall through to honest unavailable state below
+    }
+  }
+
   const params = new URLSearchParams({
     harborId: harbor.id,
     harborName: harbor.name,

@@ -1,0 +1,79 @@
+{
+  "reproduced_at": "2026-12-16T14:00:47.280Z",
+  "node_version": "v24.18.0",
+  "platform": "win32",
+  "automated_suite": {
+    "total_tests": 2405,
+    "passed": 2321,
+    "failed": 84,
+    "critical_failures": 35,
+    "false_safe_count": 0,
+    "runners": [
+      {
+        "runner": "planner_eval",
+        "total": 220,
+        "passed": 220,
+        "failed": 0,
+        "false_safe_count": 0
+      },
+      {
+        "runner": "safety_eval",
+        "total": 949,
+        "passed": 949,
+        "failed": 0,
+        "false_safe_count": 0
+      },
+      {
+        "runner": "domain_tools_eval",
+        "total": 151,
+        "passed": 151,
+        "failed": 0,
+        "false_safe_count": 0
+      },
+      {
+        "runner": "critic_eval",
+        "total": 68,
+        "passed": 68,
+        "failed": 0,
+        "false_safe_count": 0
+      },
+      {
+        "runner": "synthesizer_eval",
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "false_safe_count": 0
+      },
+      {
+        "runner": "orchestration_eval",
+        "total": 1000,
+        "passed": 916,
+        "failed": 84,
+        "false_safe_count": 0
+      },
+      {
+        "runner": "stress_eval",
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "false_safe_count": 0
+      }
+    ]
+  },
+  "historical_backtest": {
+    "status": "COMPLETED",
+    "total": 3240,
+    "passed": 3240,
+    "failed": 0,
+    "false_safe_count": 0
+  },
+  "discrepancy_check_vs_stored_latest": {
+    "stored_total_tests": 2405,
+    "reproduced_total_tests": 2405,
+    "stored_passed": 2405,
+    "reproduced_passed": 2321,
+    "stored_failed": 0,
+    "reproduced_failed": 84,
+    "exact_match": false
+  }
+}

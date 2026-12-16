@@ -1,0 +1,261 @@
+{
+  "generated_at": "2026-12-16T13:42:02Z",
+  "target_region": "Ratnagiri, Maharashtra, India",
+  "open_meteo_historical": {
+    "status": "LIVE_VALIDATED",
+    "source": "Open-Meteo Marine & ERA5 Historical Archive",
+    "data_status": "model_estimate",
+    "start_date": "2024-01-01",
+    "end_date": "2026-12-15",
+    "coordinates": {
+      "offshore": {
+        "lat": 16.9297,
+        "lon": 73.0273
+      },
+      "harbor": {
+        "lat": 16.9944,
+        "lon": 73.2756
+      }
+    },
+    "hourly_rows": 25920,
+    "daily_rows": 1080,
+    "null_counts_hourly": {
+      "time": 0,
+      "wave_height": 0,
+      "wave_period": 0,
+      "wave_direction": 0,
+      "swell_wave_height": 0,
+      "ocean_current_velocity": 96,
+      "ocean_current_direction": 96,
+      "sea_surface_temperature": 312,
+      "wind_speed_10m": 0,
+      "wind_gusts_10m": 0,
+      "wind_direction_10m": 0,
+      "precipitation": 0,
+      "cloud_cover": 0,
+      "surface_pressure": 0
+    },
+    "chunks": [
+      {
+        "start": "2024-01-01",
+        "end": "2024-12-31",
+        "rows": 8784,
+        "status": "OK"
+      },
+      {
+        "start": "2025-01-01",
+        "end": "2025-12-31",
+        "rows": 8760,
+        "status": "OK"
+      },
+      {
+        "start": "2026-01-01",
+        "end": "2026-12-15",
+        "rows": 8376,
+        "status": "OK"
+      }
+    ],
+    "hourly_csv": "D:\\Swastik coding\\AntiGravity\\orca-\u2014-marine-ecosystem-reasoning-with-collaborative-agents\\evaluation\\datasets\\historical_ratnagiri\\ratnagiri_open_meteo_hourly_multiyear.csv",
+    "daily_csv": "D:\\Swastik coding\\AntiGravity\\orca-\u2014-marine-ecosystem-reasoning-with-collaborative-agents\\evaluation\\datasets\\historical_ratnagiri\\ratnagiri_open_meteo_daily_multiyear.csv"
+  },
+  "incois_wms_grid": {
+    "grid_points": 9,
+    "valid_sst_points": 9,
+    "valid_chl_points": 9
+  },
+  "nasa_earthdata": {
+    "auth_status": "AWAITING_CREDENTIALS",
+    "extracted_observations_count": 0,
+    "collections": [
+      {
+        "short_name": "VIIRSJ1_L3m_CHL_NRT",
+        "cmr_http_status": 200,
+        "cmr_hits": 30,
+        "daily_selected": 15,
+        "downloaded_ok": 0,
+        "valid_observation_days": 0,
+        "download_statuses": {
+          "AWAITING_CREDENTIALS": 1
+        },
+        "sample_cmr_granules": [
+          {
+            "granule_id": "JPSS1_VIIRS.20261214.L3m.DAY.CHL.chlor_a.9km.NRT.nc",
+            "time_start": "2026-12-14T00:00:00.000Z",
+            "time_end": "2026-12-14T23:59:59.000Z",
+            "granule_size_mb": 4.684463500976562
+          },
+          {
+            "granule_id": "JPSS1_VIIRS.20261213.L3m.DAY.CHL.chlor_a.9km.NRT.nc",
+            "time_start": "2026-12-13T00:00:00.000Z",
+            "time_end": "2026-12-13T23:59:59.000Z",
+            "granule_size_mb": 4.767465591430664
+          },
+          {
+            "granule_id": "JPSS1_VIIRS.20261212.L3m.DAY.CHL.chlor_a.9km.NRT.nc",
+            "time_start": "2026-12-12T00:00:00.000Z",
+            "time_end": "2026-12-12T23:59:59.000Z",
+            "granule_size_mb": 4.55711555480957
+          },
+          {
+            "granule_id": "JPSS1_VIIRS.20261211.L3m.DAY.CHL.chlor_a.9km.NRT.nc",
+            "time_start": "2026-12-11T00:00:00.000Z",
+            "time_end": "2026-12-11T23:59:59.000Z",
+            "granule_size_mb": 4.709896087646484
+          },
+          {
+            "granule_id": "JPSS1_VIIRS.20261210.L3m.DAY.CHL.chlor_a.9km.NRT.nc",
+            "time_start": "2026-12-10T00:00:00.000Z",
+            "time_end": "2026-12-10T23:59:59.000Z",
+            "granule_size_mb": 4.732814788818359
+          }
+        ]
+      },
+      {
+        "short_name": "MODISA_L3m_CHL_NRT",
+        "cmr_http_status": 200,
+        "cmr_hits": 30,
+        "daily_selected": 15,
+        "downloaded_ok": 0,
+        "valid_observation_days": 0,
+        "download_statuses": {
+          "AWAITING_CREDENTIALS": 1
+        },
+        "sample_cmr_granules": [
+          {
+            "granule_id": "AQUA_MODIS.20261214.L3m.DAY.CHL.chlor_a.9km.NRT.nc",
+            "time_start": "2026-12-14T00:00:00.000Z",
+            "time_end": "2026-12-14T23:59:59.000Z",
+            "granule_size_mb": 2.137080192565918
+          },
+          {
+            "granule_id": "AQUA_MODIS.20261213.L3m.DAY.CHL.chlor_a.9km.NRT.nc",
+            "time_start": "2026-12-13T00:00:00.000Z",
+            "time_end": "2026-12-13T23:59:59.000Z",
+            "granule_size_mb": 2.23914623260498
+          },
+          {
+            "granule_id": "AQUA_MODIS.20261212.L3m.DAY.CHL.chlor_a.9km.NRT.nc",
+            "time_start": "2026-12-12T00:00:00.000Z",
+            "time_end": "2026-12-12T23:59:59.000Z",
+            "granule_size_mb": 2.252640724182129
+          },
+          {
+            "granule_id": "AQUA_MODIS.20261211.L3m.DAY.CHL.chlor_a.9km.NRT.nc",
+            "time_start": "2026-12-11T00:00:00.000Z",
+            "time_end": "2026-12-11T23:59:59.000Z",
+            "granule_size_mb": 2.189816474914551
+          },
+          {
+            "granule_id": "AQUA_MODIS.20261210.L3m.DAY.CHL.chlor_a.9km.NRT.nc",
+            "time_start": "2026-12-10T00:00:00.000Z",
+            "time_end": "2026-12-10T23:59:59.000Z",
+            "granule_size_mb": 2.286749839782715
+          }
+        ]
+      },
+      {
+        "short_name": "PACE_OCI_L3M_BGC_NRT",
+        "cmr_http_status": 200,
+        "cmr_hits": 30,
+        "daily_selected": 15,
+        "downloaded_ok": 0,
+        "valid_observation_days": 0,
+        "download_statuses": {
+          "AWAITING_CREDENTIALS": 1
+        },
+        "sample_cmr_granules": [
+          {
+            "granule_id": "PACE_OCI.20261215.L3m.DAY.BGC.V3_2.0p1deg.NRT.nc",
+            "time_start": "2026-12-15T00:00:00.000Z",
+            "time_end": "2026-12-15T23:59:59.000Z",
+            "granule_size_mb": 8.473411560058594
+          },
+          {
+            "granule_id": "PACE_OCI.20261214.L3m.DAY.BGC.V3_2.0p1deg.NRT.nc",
+            "time_start": "2026-12-14T00:00:00.000Z",
+            "time_end": "2026-12-14T23:59:59.000Z",
+            "granule_size_mb": 8.733969688415527
+          },
+          {
+            "granule_id": "PACE_OCI.20261213.L3m.DAY.BGC.V3_2.0p1deg.NRT.nc",
+            "time_start": "2026-12-13T00:00:00.000Z",
+            "time_end": "2026-12-13T23:59:59.000Z",
+            "granule_size_mb": 8.862186431884766
+          },
+          {
+            "granule_id": "PACE_OCI.20261212.L3m.DAY.BGC.V3_2.0p1deg.NRT.nc",
+            "time_start": "2026-12-12T00:00:00.000Z",
+            "time_end": "2026-12-12T23:59:59.000Z",
+            "granule_size_mb": 8.435137748718262
+          },
+          {
+            "granule_id": "PACE_OCI.20261211.L3m.DAY.BGC.V3_2.0p1deg.NRT.nc",
+            "time_start": "2026-12-11T00:00:00.000Z",
+            "time_end": "2026-12-11T23:59:59.000Z",
+            "granule_size_mb": 8.730365753173828
+          }
+        ]
+      }
+    ]
+  },
+  "incois_probes": {
+    "pfz_wms_capabilities": {
+      "http_status": 200,
+      "content_type": "text/xml"
+    },
+    "pfz_wfs_capabilities": {
+      "http_status": 403,
+      "content_type": "text/html; charset=iso-8859-1"
+    },
+    "pfz_text_portal": {
+      "http_status": 200,
+      "content_type": "text/html;charset=UTF-8"
+    },
+    "tide_gauges_wms_gfi": {
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "features_returned": 1
+    }
+  },
+  "imd_gdacs": {
+    "region": {
+      "state": "Maharashtra",
+      "district": "Ratnagiri",
+      "latitude": 16.9944,
+      "longitude": 73.2756
+    },
+    "retrieval_timestamp": "2026-12-16T13:42:02Z",
+    "imd_structured_adapter": {
+      "status": "AWAITING_CREDENTIALS",
+      "data_status": "unavailable",
+      "categories_prepared": [
+        "fishermen_warning",
+        "coastal_bulletin",
+        "sea_area_bulletin",
+        "port_warning",
+        "cyclone_warning"
+      ],
+      "region": "Ratnagiri, Maharashtra",
+      "reason": "IMD public web portals serve HTML/PDF bulletins without open structured JSON APIs for Fishermen Warning, Coastal Bulletin, Sea Area Bulletin, or Port Warning. Configure IMD_MARINE_API_BASE and IMD_API_KEY when authorized IMD API credentials are issued.",
+      "warnings": []
+    },
+    "imd_rsmc_portal_probe": {
+      "url": "https://rsmcnewdelhi.imd.gov.in/",
+      "http_status": 200,
+      "title": "RSMC",
+      "format": "HTML portal (no structured JSON/CAP feed)"
+    },
+    "gdacs_active_cyclones": {
+      "source": "GDACS Active Tropical Cyclone Feed (NIO 0-28N, 48-102E)",
+      "status": "LIVE_VALIDATED",
+      "http_status": 200,
+      "retrieval_timestamp": "2026-12-16T13:42:01Z",
+      "data_status": "official_observation",
+      "cyclones": []
+    }
+  },
+  "fisheries_catch_labels": {
+    "available": false,
+    "reason": "No verified vessel catch logs, CPUE, or species landing observations are present in the repository or accessible open APIs."
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "audit_id": "orca_independent_audit_2026_12_16",
+  "audit_timestamp_utc": "2026-12-16T14:02:00Z",
+  "target_region": "Ratnagiri, Maharashtra, India",
+  "artifacts": {
+    "report_markdown": "evaluation/reports/audit_2026-12-16/ORCA_INDEPENDENT_AUDIT_REPORT.md",
+    "ts_reproduction": "evaluation/reports/audit_2026-12-16/reproduced_ts_eval.json",
+    "ml_and_provenance_audit": "evaluation/reports/audit_2026-12-16/ml_and_provenance_audit.json",
+    "safety_robustness_pre_hardening": "evaluation/reports/audit_2026-12-16/safety_robustness_pre_hardening.json",
+    "safety_robustness_post_hardening": "evaluation/reports/audit_2026-12-16/safety_robustness_post_hardening.json"
+  },
+  "reproduction_scripts": {
+    "ts_suite": "evaluation/runners/audit_reproduce.ts",
+    "safety_robustness": "evaluation/runners/safety_robustness_audit.ts",
+    "ml_and_provenance": "backend/ml/audit_ml_and_data.py"
+  },
+  "preserved_baseline_artifacts": [
+    "evaluation/reports/latest_evaluation_report.json",
+    "evaluation/reports/baseline_report.json",
+    "evaluation/reports/historical_backtest_report.json",
+    "evaluation/experiments/model_a_sst_anomaly.json",
+    "evaluation/experiments/model_b_chlorophyll_feasibility.json",
+    "evaluation/experiments/model_c_pfz_exploratory.json",
+    "evaluation/experiments/model_d_marine_risk.json",
+    "src/data/vessels.ts (numeric thresholds unchanged)"
+  ],
+  "hardened_source_files": [
+    "src/tools/safetyEngine.ts",
+    "src/agents/critic.ts",
+    "src/data/vessels.ts (default fallback changed to strictest class only)",
+    "src/tools/marineApi.ts",
+    "evaluation/runners/historical_backtest.ts",
+    "evaluation/runners/safety_eval.ts",
+    "evaluation/runners/orchestration_eval.ts",
+    "evaluation/runners/critic_eval.ts",
+    "evaluation/runners/synthesizer_eval.ts"
+  ],
+  "summary_metrics": {
+    "pytest_ingestion": "7/7 passed",
+    "tsc_lint_errors": 0,
+    "vite_production_build": "passed (2.83s post-hardening)",
+    "pre_hardening_automated_suite": "2405/2405 passed (exact_match=true)",
+    "post_hardening_automated_suite": "2321/2405 passed (84 NORM inside-MPA scenarios escalated SAFE->CAUTION; false_safe_count=0)",
+    "historical_backtest_ratnagiri": "3240/3240 passed (false_safe_count=0)",
+    "safety_robustness_pre_hardening": "1/9 passed (8 failed)",
+    "safety_robustness_post_hardening": "9/9 passed (0 failed)",
+    "model_a_reproduced_exact_match": true,
+    "model_d_reproduced_exact_match": true,
+    "data_leakage_found": false,
+    "methodological_circular_label_model_a": true,
+    "models_beat_persistence_event_f1": false,
+    "readiness_classification": {
+      "controlled_demonstrations": "READY",
+      "research_evaluation": "READY_WITH_CAVEATS",
+      "operational_deployment": "NOT_READY"
+    }
+  }
+}

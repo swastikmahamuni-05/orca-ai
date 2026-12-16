@@ -1228,7 +1228,7 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                   <CartesianGrid strokeDasharray="2 3" stroke={colors.grid} />
                   <XAxis dataKey="label" tick={{ fontSize: 10.5, fill: colors.axis, fontFamily: 'var(--font-mono)' }} tickLine={false} axisLine={{ stroke: colors.grid }} interval={axisInterval} />
                   <YAxis yAxisId="cur" domain={[0, 'dataMax + 0.25']} tick={{ fontSize: 10.5, fill: colors.secondary, fontFamily: 'var(--font-mono)' }} tickLine={false} axisLine={false} />
-                  {showSecondary && <YAxis yAxisId="sst" orientation="right" domain={['dataMin - 0.5', 'dataMax + 0.5']} tick={{ fontSize: 10, fill: colors.coral, fontFamily: 'var(--font-mono)' }} tickLine={false} axisLine={false} unit="°" />}
+                  {showSecondary && <YAxis yAxisId="sst" orientation="right" width={38} domain={['dataMin - 0.5', 'dataMax + 0.5']} tickFormatter={(v: number) => `${Number(v).toFixed(1)}°`} tick={{ fontSize: 10, fill: colors.coral, fontFamily: 'var(--font-mono)' }} tickLine={false} axisLine={false} />}
                   <Tooltip
                     cursor={{ stroke: colors.secondary, strokeWidth: 1, strokeDasharray: '3 3' }}
                     content={({ active, payload }) => {
@@ -1258,7 +1258,7 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                 <ComposedChart data={chartData} margin={{ top: 10, right: 8, left: -14, bottom: 0 }} onClick={handleChartClick}>
                   <CartesianGrid strokeDasharray="2 3" stroke={colors.grid} />
                   <XAxis dataKey="label" tick={{ fontSize: 10.5, fill: colors.axis, fontFamily: 'var(--font-mono)' }} tickLine={false} axisLine={{ stroke: colors.grid }} interval={axisInterval} />
-                  <YAxis yAxisId="sst" domain={['dataMin - 0.6', 'dataMax + 0.6']} tick={{ fontSize: 10.5, fill: colors.coral, fontFamily: 'var(--font-mono)' }} tickLine={false} axisLine={false} unit="°" />
+                  <YAxis yAxisId="sst" width={40} domain={['dataMin - 0.6', 'dataMax + 0.6']} tickFormatter={(v: number) => `${Number(v).toFixed(1)}°`} tick={{ fontSize: 10.5, fill: colors.coral, fontFamily: 'var(--font-mono)' }} tickLine={false} axisLine={false} />
                   {showSecondary && <YAxis yAxisId="cloud" orientation="right" domain={[0, 100]} tick={{ fontSize: 10, fill: colors.axis, fontFamily: 'var(--font-mono)' }} tickLine={false} axisLine={false} unit="%" />}
                   <Tooltip
                     cursor={{ stroke: colors.coral, strokeWidth: 1, strokeDasharray: '3 3' }}

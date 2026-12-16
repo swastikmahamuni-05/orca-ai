@@ -13,4 +13,5 @@ __pycache__/
 data/granules/
 data/processed/
 data/jobs/
+.aistudio/
 

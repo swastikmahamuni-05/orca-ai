@@ -6,7 +6,9 @@ import { Composer } from './components/chat/Composer';
 import { MessageList } from './components/chat/MessageList';
 import { TopBar } from './components/chat/TopBar';
 import { WelcomeScreen } from './components/chat/WelcomeScreen';
+import { OrcaLabView } from './components/lab/OrcaLabView';
 import { getHarborById } from './data/harbors';
+import { PreconfiguredDemoScenario } from './data/demoScenarios';
 import { IMBL_SEGMENTS, MARINE_PROTECTED_AREAS } from './data/maritimeZones';
 import {
   AgentTraceStep,
@@ -30,11 +32,13 @@ export default function App() {
   const [language, setLanguage] = useState<LanguageCode>('auto');
   const [vesselId, setVesselId] = useState<VesselClassId>('motorized_14m');
   const [scenario, setScenario] = useState<DemoScenarioId>('live');
-  const [sessionHarborId, setSessionHarborId] = useState<string | null>(null);
+  const [historicalDate, setHistoricalDate] = useState<string>('2026-12-14');
+  const [sessionHarborId, setSessionHarborId] = useState<string>('ratnagiri');
 
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isRunning, setIsRunning] = useState(false);
   const [activeTrace, setActiveTrace] = useState<AgentTraceStep[] | null>(null);
+  const [labMode, setLabMode] = useState(false);
 
   // Slide-over Artifact Canvas starts CLOSED (0px) by default
   const [canvasOpen, setCanvasOpen] = useState(false);
@@ -77,8 +81,20 @@ export default function App() {
     });
   }, [vessel]);
 
-  const handleSend = async (query: string) => {
+  const runQueryWithContext = async (
+    query: string,
+    opts?: {
+      harborOverride?: string;
+      vesselOverride?: VesselClassId;
+      scenarioOverride?: DemoScenarioId;
+      resetFirst?: boolean;
+    },
+  ) => {
     if (!query.trim() || isRunning) return;
+
+    const effectiveVessel = getVesselClass(opts?.vesselOverride ?? vesselId);
+    const effectiveHarborId = opts?.harborOverride ?? sessionHarborId;
+    const effectiveScenario = opts?.scenarioOverride ?? scenario;
 
     const userMsg: ChatMessage = {
       id: `user_${Date.now()}`,
@@ -88,7 +104,8 @@ export default function App() {
       language,
     };
 
-    const nextHistory = [...messages, userMsg];
+    const baseMessages = opts?.resetFirst ? [] : messages;
+    const nextHistory = [...baseMessages, userMsg];
     setMessages(nextHistory);
     setIsRunning(true);
     setActiveTrace([]);
@@ -97,9 +114,10 @@ export default function App() {
       const result = await executeOrcaPipeline({
         query: query.trim(),
         selectedLanguage: language,
-        vessel,
-        sessionHarborId,
-        scenario,
+        vessel: effectiveVessel,
+        sessionHarborId: effectiveHarborId,
+        scenario: effectiveScenario,
+        historicalReplayDate: historicalDate,
         recentMessages: nextHistory,
         callbacks: {
           onTraceUpdate: (steps) => setActiveTrace(steps),
@@ -137,6 +155,22 @@ export default function App() {
     }
   };
 
+  const handleSend = (query: string) => runQueryWithContext(query);
+
+  const handleRunPreconfiguredDemo = (demo: PreconfiguredDemoScenario) => {
+    setLabMode(false);
+    const preservedScenario = scenario === 'historical_replay' ? 'historical_replay' : demo.dataMode;
+    setSessionHarborId(demo.harborId);
+    setVesselId(demo.vesselId);
+    setScenario(preservedScenario);
+    void runQueryWithContext(demo.query, {
+      harborOverride: demo.harborId,
+      vesselOverride: demo.vesselId,
+      scenarioOverride: preservedScenario,
+      resetFirst: true,
+    });
+  };
+
   const handleOpenArtifact = (artifact: ArtifactBundle, tab?: ArtifactTabId) => {
     setActiveArtifact(artifact);
     if (tab) setActiveTab(tab);
@@ -151,7 +185,8 @@ export default function App() {
     setActiveTrace(null);
     setCanvasOpen(false);
     setActiveArtifact(null);
-    setSessionHarborId(null);
+    setSessionHarborId('ratnagiri');
+    setLabMode(false);
   };
 
   const handleDownloadOfflinePack = async () => {
@@ -165,11 +200,11 @@ export default function App() {
             ? 'visakhapatnam'
             : scenario === 'imbl_palk_bay'
               ? 'rameswaram'
-              : 'kochi'),
+              : 'ratnagiri'),
       );
       const [marine, eo] = await Promise.all([
-        fetchMarineForecast(defaultHarbor, scenario),
-        analyzeOceanEO(defaultHarbor, scenario),
+        fetchMarineForecast(defaultHarbor, scenario, historicalDate),
+        analyzeOceanEO(defaultHarbor, scenario, historicalDate),
       ]);
       const safety = evaluateDeterministicSafety(marine, vessel, scenario);
       const geofence = evaluateGeofence(defaultHarbor, eo.pfzZones, scenario);
@@ -261,19 +296,28 @@ export default function App() {
         theme={theme}
         language={language}
         vesselId={vesselId}
+        harborId={sessionHarborId}
         scenario={scenario}
+        historicalDate={historicalDate}
         hasMessages={hasMessages}
-        activeHarborName={activeHarborName}
+        labMode={labMode}
+        onToggleLab={() => setLabMode((m) => !m)}
         onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
         onLanguageChange={setLanguage}
+        onHarborChange={setSessionHarborId}
         onVesselChange={setVesselId}
         onScenarioChange={setScenario}
+        onHistoricalDateChange={setHistoricalDate}
+        onRunPreconfiguredDemo={handleRunPreconfiguredDemo}
         onDownloadOfflinePack={handleDownloadOfflinePack}
         onNewChat={handleNewChat}
         onQuickPrompt={handleSend}
       />
 
-      {/* Main Split Workspace: Centered Chat Column + On-Demand Slide-Over Artifact Canvas */}
+      {/* Main Split Workspace or ORCA LAB */}
+      {labMode ? (
+        <OrcaLabView />
+      ) : (
       <main className="flex-1 min-h-0 flex relative z-10 overflow-hidden">
         {/* Chat Column */}
         <section className="flex-1 min-w-0 flex flex-col h-full relative">
@@ -281,7 +325,12 @@ export default function App() {
             <WelcomeScreen
               language={language}
               vessel={vessel}
+              harborId={sessionHarborId}
+              scenario={scenario}
               isBusy={isRunning}
+              onSelectHarbor={setSessionHarborId}
+              onSelectScenarioMode={setScenario}
+              onRunPreconfiguredDemo={handleRunPreconfiguredDemo}
               onSend={handleSend}
             />
           ) : (
@@ -325,6 +374,7 @@ export default function App() {
           onClose={() => setCanvasOpen(false)}
         />
       </main>
+      )}
     </div>
   );
 }

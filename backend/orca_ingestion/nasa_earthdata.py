@@ -124,16 +124,7 @@ def check_earthdata_auth(attempt_login: bool = False) -> Dict[str, Any]:
         }
 
     try:
-        import earthaccess
-
-        auth = earthaccess.login(
-            strategy="environment" if (has_token or has_user_pass) else "netrc",
-            persist=False,
-        )
-        ok = bool(getattr(auth, "authenticated", False))
-
-        # Validate Bearer token against real OB_CLOUD -> EDL OAuth redirect with a 1-byte Range request
-        if ok and strategy == "environment_token":
+        if strategy == "environment_token":
             session = _EarthdataTokenSession(token)
             verify_resp = session.get(
                 "https://obdaac-tea.earthdatacloud.nasa.gov/ob-cumulus-prod-public/JPSS1_VIIRS.20261214.L3m.DAY.CHL.chlor_a.9km.NRT.nc",
@@ -167,6 +158,22 @@ def check_earthdata_auth(attempt_login: bool = False) -> Dict[str, Any]:
                         f"(HTTP {status_code}). Ensure the token is valid/unexpired and OB.DAAC EULA is accepted."
                     ),
                 }
+            return {
+                "status": IntegrationStatus.FAILED.value,
+                "configured": True,
+                "strategy": strategy,
+                "authenticated": False,
+                "http_status": status_code,
+                "note": f"Unexpected HTTP {status_code} validating EARTHDATA_TOKEN against OB_CLOUD.",
+            }
+
+        import earthaccess
+
+        auth = earthaccess.login(
+            strategy="environment" if has_user_pass else "netrc",
+            persist=False,
+        )
+        ok = bool(getattr(auth, "authenticated", False))
 
         return {
             "status": IntegrationStatus.LIVE_VALIDATED.value if ok else IntegrationStatus.FAILED.value,
@@ -745,7 +752,7 @@ def build_ratnagiri_30d_chlorophyll(
             short_name=sn,
             bbox=bbox,
             days_back=days_back,
-            page_size=60,
+            page_size=min(200, max(60, days_back * 3)),
             resolution_filter=res_filter,
         )
         # Keep daily (L3m.DAY) granules cleanly ordered newest-first

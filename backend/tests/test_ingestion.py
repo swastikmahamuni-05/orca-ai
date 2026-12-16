@@ -49,7 +49,7 @@ def test_path_traversal_blocked():
     with pytest.raises(ValueError):
         safe_resolve_under(NASA_GRANULES_DIR, "../../etc/passwd")
     resolved = safe_resolve_under(NASA_GRANULES_DIR, "test_granule.nc")
-    assert str(resolved).startswith(str(NASA_GRANULES_DIR.resolve()) + "/")
+    assert resolved.is_relative_to(NASA_GRANULES_DIR.resolve())
 
 
 def test_catalog_contains_verified_collections():
