@@ -46,6 +46,7 @@ type PrimaryRasterId =
 
 interface StackLayerToggles {
   pfzVectors: boolean;
+  pfzSectors: boolean;
   pfzMarkers: boolean;
   flowVectors: boolean;
   rangeRings: boolean;
@@ -112,7 +113,7 @@ const RASTER_LAYERS: Array<{
     label: 'INCOIS Sea Depth',
     shortLabel: 'INCOIS Depth',
     provider: 'incois',
-    layers: 'PFZ_Bathymetry:bathymetry',
+    layers: 'BathymteryImage:gebcobathymtery',
   },
   {
     id: 'gibs_sst',
@@ -232,6 +233,7 @@ function mapDefaultRasterAndToggles(
 ): {
   raster: PrimaryRasterId;
   pfzVectors: boolean;
+  pfzSectors: boolean;
   pfzMarkers: boolean;
   flowVectors: boolean;
   rangeRings: boolean;
@@ -242,6 +244,7 @@ function mapDefaultRasterAndToggles(
     return {
       raster: 'incois_bathymetry',
       pfzVectors: true,
+      pfzSectors: true,
       pfzMarkers: true,
       flowVectors: false,
       rangeRings: true,
@@ -253,6 +256,7 @@ function mapDefaultRasterAndToggles(
     return {
       raster: 'incois_chl',
       pfzVectors: true,
+      pfzSectors: true,
       pfzMarkers: true,
       flowVectors: true,
       rangeRings: true,
@@ -264,6 +268,7 @@ function mapDefaultRasterAndToggles(
     return {
       raster: defaultOverlay === 'gibs_chl' ? 'gibs_chl' : 'incois_chl',
       pfzVectors: true,
+      pfzSectors: false,
       pfzMarkers: true,
       flowVectors: false,
       rangeRings: true,
@@ -275,6 +280,7 @@ function mapDefaultRasterAndToggles(
     return {
       raster: defaultOverlay === 'gibs_sst' ? 'gibs_sst' : 'incois_sst',
       pfzVectors: false,
+      pfzSectors: false,
       pfzMarkers: true,
       flowVectors: true,
       rangeRings: true,
@@ -286,6 +292,7 @@ function mapDefaultRasterAndToggles(
     return {
       raster: 'incois_bathymetry',
       pfzVectors: false,
+      pfzSectors: true,
       pfzMarkers: false,
       flowVectors: false,
       rangeRings: true,
@@ -297,6 +304,7 @@ function mapDefaultRasterAndToggles(
     return {
       raster: 'incois_bathymetry',
       pfzVectors: false,
+      pfzSectors: false,
       pfzMarkers: true,
       flowVectors: true,
       rangeRings: true,
@@ -308,6 +316,7 @@ function mapDefaultRasterAndToggles(
     return {
       raster: 'incois_bathymetry',
       pfzVectors: false,
+      pfzSectors: false,
       pfzMarkers: false,
       flowVectors: true,
       rangeRings: true,
@@ -329,6 +338,7 @@ function mapDefaultRasterAndToggles(
     return {
       raster: basinRaster,
       pfzVectors: true,
+      pfzSectors: true,
       pfzMarkers: false,
       flowVectors: false,
       rangeRings: false,
@@ -346,6 +356,7 @@ function mapDefaultRasterAndToggles(
         ? defaultOverlay
         : 'incois_sst',
     pfzVectors: false,
+    pfzSectors: false,
     pfzMarkers: true,
     flowVectors: true,
     rangeRings: true,
@@ -445,8 +456,6 @@ function buildPfzGeoJson(artifact: ArtifactBundle) {
         id: z.id,
         rank: z.rank,
         name: z.name,
-        isOfficial: z.isOfficialPfzAdvisory ? 1 : 0,
-        advisoryNote: z.advisoryStatusNote ?? '',
         sstC: z.sstC,
         chl: z.chlorophyllMgM3,
         distKm: z.distanceKm,
@@ -760,6 +769,7 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
   const [rasterOpacity, setRasterOpacity] = useState<number>(0.68);
   const [layerToggles, setLayerToggles] = useState<StackLayerToggles>({
     pfzVectors: initialCfg.pfzVectors,
+    pfzSectors: initialCfg.pfzSectors,
     pfzMarkers: initialCfg.pfzMarkers,
     flowVectors: initialCfg.flowVectors,
     rangeRings: initialCfg.rangeRings,
@@ -857,7 +867,7 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
       );
     }
 
-    // 2. Stackable INCOIS Official PFZ Lines (above continuous ocean raster)
+    // 2. Stackable INCOIS MFAS-PFZ Lines (above continuous ocean raster)
     if (map.getLayer('orca-wms-pfz-layer')) map.removeLayer('orca-wms-pfz-layer');
     if (map.getSource('orca-wms-pfz-source')) map.removeSource('orca-wms-pfz-source');
 
@@ -887,7 +897,61 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
       );
     }
 
-    // 3. Stackable INCOIS Landing Ports
+    // 3. Stackable INCOIS MFAS-PFZ Sectors & Indian EEZ WMS Overlays
+    if (map.getLayer('orca-wms-eez-layer')) map.removeLayer('orca-wms-eez-layer');
+    if (map.getSource('orca-wms-eez-source')) map.removeSource('orca-wms-eez-source');
+    if (map.getLayer('orca-wms-sectors-layer')) map.removeLayer('orca-wms-sectors-layer');
+    if (map.getSource('orca-wms-sectors-source')) map.removeSource('orca-wms-sectors-source');
+
+    if (toggles.pfzSectors) {
+      const eezUrl = `${window.location.origin}/api/eo/wms?provider=incois&layers=${encodeURIComponent(
+        'PFZ_EEZ:indiaeez',
+      )}&width=512&bbox={bbox-epsg-3857}`;
+      map.addSource('orca-wms-eez-source', {
+        type: 'raster',
+        tiles: [eezUrl],
+        tileSize: 512,
+        minzoom: 3,
+        maxzoom: 11,
+      });
+      map.addLayer(
+        {
+          id: 'orca-wms-eez-layer',
+          type: 'raster',
+          source: 'orca-wms-eez-source',
+          paint: {
+            'raster-opacity': 0.72,
+            'raster-fade-duration': 100,
+          },
+        },
+        beforeLabels,
+      );
+
+      const sectorsUrl = `${window.location.origin}/api/eo/wms?provider=incois&layers=${encodeURIComponent(
+        'PFZ_Sectors:sector_new',
+      )}&width=512&bbox={bbox-epsg-3857}`;
+      map.addSource('orca-wms-sectors-source', {
+        type: 'raster',
+        tiles: [sectorsUrl],
+        tileSize: 512,
+        minzoom: 3,
+        maxzoom: 11,
+      });
+      map.addLayer(
+        {
+          id: 'orca-wms-sectors-layer',
+          type: 'raster',
+          source: 'orca-wms-sectors-source',
+          paint: {
+            'raster-opacity': 0.78,
+            'raster-fade-duration': 100,
+          },
+        },
+        beforeLabels,
+      );
+    }
+
+    // 4. Stackable INCOIS Landing Ports
     if (map.getLayer('orca-wms-landing-layer')) map.removeLayer('orca-wms-landing-layer');
     if (map.getSource('orca-wms-landing-source')) map.removeSource('orca-wms-landing-source');
 
@@ -1373,10 +1437,7 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
         p.chl !== null && p.chl !== undefined && p.chl !== 'null'
           ? `${Number(p.chl).toFixed(2)} mg/m³`
           : 'Cloudy / Blank';
-      const title =
-        p.isOfficial === 1
-          ? `Fishing Zone #${p.rank}: ${p.name}`
-          : `Offshore Spot #${p.rank}: ${p.name}`;
+      const title = `Offshore Spot #${p.rank}: ${p.name}`;
       new maplibregl.Popup({ offset: 14 })
         .setLngLat(coords)
         .setHTML(
@@ -1385,7 +1446,6 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
             <div>Water Temp: <strong>${sstText}</strong> · Plankton: <strong>${chlText}</strong></div>
             <div>Distance: <strong>${p.distKm} km (${p.distNm} NM)</strong> ${p.bearing}</div>
             <div>Source: ${p.sensorSource}</div>
-            ${p.advisoryNote ? `<div style="opacity:0.75;margin-top:3px">${p.advisoryNote}</div>` : ''}
           </div>`,
         )
         .addTo(map);
@@ -1524,6 +1584,7 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
     const cfg = mapDefaultRasterAndToggles(artifact.defaultWmsOverlay, artifact.mapFocus);
     const nextToggles: StackLayerToggles = {
       pfzVectors: cfg.pfzVectors,
+      pfzSectors: cfg.pfzSectors,
       pfzMarkers: cfg.pfzMarkers,
       flowVectors: cfg.flowVectors,
       rangeRings: cfg.rangeRings,
@@ -1567,6 +1628,7 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
   }, [
     primaryRaster,
     layerToggles.pfzVectors,
+    layerToggles.pfzSectors,
     layerToggles.pfzMarkers,
     layerToggles.landingPorts,
     layerToggles.flowVectors,
@@ -1682,6 +1744,7 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
   const activeOverlaySummary = [
     activeRasterCfg && activeRasterCfg.id !== 'off' ? activeRasterCfg.shortLabel : null,
     layerToggles.pfzVectors ? 'Fishing Zones' : null,
+    layerToggles.pfzSectors ? 'Sectors & EEZ' : null,
     layerToggles.landingPorts ? 'Ports' : null,
     layerToggles.flowVectors ? 'Arrows' : null,
   ]
@@ -1768,7 +1831,7 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
           <div className="orca-webgl-hud rounded-xl p-3 text-[11px] space-y-3 max-w-[360px]">
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--orca-muted)]">
+                <span className="text-[11px] font-semibold text-[var(--orca-muted)]">
                   Ocean Color Layer
                 </span>
                 <span className="inline-flex items-center gap-1 text-[10px] font-mono-data text-[var(--orca-muted)]">
@@ -1811,13 +1874,14 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
             </div>
 
             <div className="pt-2 border-t border-[var(--orca-glass-border)]">
-              <div className="text-[10px] font-semibold uppercase tracking-wider text-[var(--orca-muted)] mb-1.5">
+              <div className="text-[11px] font-semibold text-[var(--orca-muted)] mb-1.5">
                 Extra Map Overlays
               </div>
               <div className="grid grid-cols-2 gap-1.5">
                 {(
                   [
                     { key: 'pfzVectors', label: 'Fishing Zone Lines' },
+                    { key: 'pfzSectors', label: 'PFZ Sectors & EEZ' },
                     { key: 'pfzMarkers', label: 'Offshore Spot Dots' },
                     { key: 'flowVectors', label: 'Current & Wind Arrows' },
                     { key: 'rangeRings', label: 'Distance Rings (km)' },
@@ -1916,68 +1980,97 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
                 )}
               </div>
 
-              <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[11px]">
+              <div className="grid grid-cols-2 gap-x-3 gap-y-2 text-[11px]">
                 <div>
-                  <div className="text-[9.5px] uppercase text-[var(--orca-muted)]">Water Temp</div>
-                  <div className="font-mono-data font-semibold text-[var(--orca-ink)]">
-                    {probeData.sstIncoisC !== null
-                      ? `${probeData.sstIncoisC.toFixed(1)}°C (Live)`
-                      : probeData.sstModelC !== null
-                        ? `${probeData.sstModelC.toFixed(1)}°C (Est.)`
-                        : 'Unavailable'}
+                  <div className="text-[10.5px] font-medium text-[var(--orca-muted)]">Water Temp</div>
+                  <div className="mt-0.5 font-telemetry text-sm font-semibold leading-tight text-[var(--orca-ink)]">
+                    {probeData.sstIncoisC !== null ? (
+                      <>
+                        {probeData.sstIncoisC.toFixed(1)}
+                        <span className="text-[10.5px] font-mono-data font-normal text-[var(--orca-muted)] ml-0.5">°C · Live</span>
+                      </>
+                    ) : probeData.sstModelC !== null ? (
+                      <>
+                        {probeData.sstModelC.toFixed(1)}
+                        <span className="text-[10.5px] font-mono-data font-normal text-[var(--orca-muted)] ml-0.5">°C · Est.</span>
+                      </>
+                    ) : (
+                      'Unavailable'
+                    )}
                   </div>
                 </div>
                 <div>
-                  <div className="text-[9.5px] uppercase text-[var(--orca-muted)]">Plankton (Chl-a)</div>
-                  <div className="font-mono-data font-semibold text-[var(--orca-ink)]">
-                    {probeData.chlIncoisMgM3 !== null
-                      ? `${probeData.chlIncoisMgM3.toFixed(2)} mg/m³`
-                      : 'Cloudy / Blank'}
+                  <div className="text-[10.5px] font-medium text-[var(--orca-muted)]">Plankton (Chl-a)</div>
+                  <div className="mt-0.5 font-telemetry text-sm font-semibold leading-tight text-[var(--orca-ink)]">
+                    {probeData.chlIncoisMgM3 !== null ? (
+                      <>
+                        {probeData.chlIncoisMgM3.toFixed(2)}
+                        <span className="text-[10.5px] font-mono-data font-normal text-[var(--orca-muted)] ml-0.5">mg/m³</span>
+                      </>
+                    ) : (
+                      'Cloudy'
+                    )}
                   </div>
                 </div>
                 <div>
-                  <div className="text-[9.5px] uppercase text-[var(--orca-muted)]">Waves &amp; Gap</div>
-                  <div className="font-mono-data font-semibold text-[var(--orca-ink)]">
-                    {probeData.waveHeightM !== null
-                      ? `${probeData.waveHeightM.toFixed(1)}m · ${probeData.wavePeriodS ?? '–'}s`
-                      : 'Unavailable'}
+                  <div className="text-[10.5px] font-medium text-[var(--orca-muted)]">Waves &amp; Gap</div>
+                  <div className="mt-0.5 font-telemetry text-sm font-semibold leading-tight text-[var(--orca-ink)]">
+                    {probeData.waveHeightM !== null ? (
+                      <>
+                        {probeData.waveHeightM.toFixed(1)}
+                        <span className="text-[10.5px] font-mono-data font-normal text-[var(--orca-muted)] ml-0.5">
+                          m · {probeData.wavePeriodS ?? '–'} s
+                        </span>
+                      </>
+                    ) : (
+                      'Unavailable'
+                    )}
                   </div>
                 </div>
                 <div>
-                  <div className="text-[9.5px] uppercase text-[var(--orca-muted)]">Wind &amp; Gust</div>
-                  <div className="font-mono-data font-semibold text-[var(--orca-ink)]">
-                    {probeData.windSpeedKmh !== null
-                      ? `${Math.round(probeData.windSpeedKmh)} (${Math.round(probeData.windGustKmh ?? probeData.windSpeedKmh)}) km/h`
-                      : 'Unavailable'}
+                  <div className="text-[10.5px] font-medium text-[var(--orca-muted)]">Wind &amp; Gust</div>
+                  <div className="mt-0.5 font-telemetry text-sm font-semibold leading-tight text-[var(--orca-ink)]">
+                    {probeData.windSpeedKmh !== null ? (
+                      <>
+                        {Math.round(probeData.windSpeedKmh)} ({Math.round(probeData.windGustKmh ?? probeData.windSpeedKmh)})
+                        <span className="text-[10.5px] font-mono-data font-normal text-[var(--orca-muted)] ml-0.5">km/h</span>
+                      </>
+                    ) : (
+                      'Unavailable'
+                    )}
                   </div>
                 </div>
                 <div>
-                  <div className="text-[9.5px] uppercase text-[var(--orca-muted)]">Sea Current</div>
-                  <div className="font-mono-data font-semibold text-[var(--orca-ink)]">
-                    {probeData.currentSpeedMs !== null
-                      ? `${probeData.currentSpeedMs.toFixed(2)} m/s ${
-                          probeData.currentDirectionDeg !== null
-                            ? compassDir(probeData.currentDirectionDeg)
-                            : ''
-                        }`
-                      : 'Unavailable'}
+                  <div className="text-[10.5px] font-medium text-[var(--orca-muted)]">Sea Current</div>
+                  <div className="mt-0.5 font-telemetry text-sm font-semibold leading-tight text-[var(--orca-ink)]">
+                    {probeData.currentSpeedMs !== null ? (
+                      <>
+                        {probeData.currentSpeedMs.toFixed(2)}
+                        <span className="text-[10.5px] font-mono-data font-normal text-[var(--orca-muted)] ml-0.5">
+                          m/s {probeData.currentDirectionDeg !== null ? compassDir(probeData.currentDirectionDeg) : ''}
+                        </span>
+                      </>
+                    ) : (
+                      'Unavailable'
+                    )}
                   </div>
                 </div>
                 <div>
-                  <div className="text-[9.5px] uppercase text-[var(--orca-muted)]">Sea Border</div>
+                  <div className="text-[10.5px] font-medium text-[var(--orca-muted)]">Sea Border</div>
                   <div
-                    className={`font-mono-data font-semibold ${
+                    className={`mt-0.5 font-telemetry text-sm font-semibold leading-tight ${
                       probeData.insideMpa || probeData.imblKm <= 5
                         ? 'text-rose-500'
                         : 'text-emerald-600 dark:text-emerald-400'
                     }`}
                   >
-                    {probeData.imblKm} km away
+                    {probeData.imblKm}
+                    <span className="text-[10.5px] font-mono-data font-normal text-[var(--orca-muted)] ml-0.5">km away</span>
                   </div>
                 </div>
               </div>
 
-              <div className="pt-1 border-t border-[var(--orca-glass-border)] text-[9.5px] font-mono-data text-[var(--orca-muted)] truncate">
+              <div className="pt-1 border-t border-[var(--orca-glass-border)] text-[10px] font-mono-data text-[var(--orca-muted)] truncate">
                 {probeData.sourceNote}
               </div>
             </div>
@@ -2039,7 +2132,7 @@ export const OceanMapTab: React.FC<OceanMapTabProps> = ({
             <>
               <span>{artifact.route.distanceKm} km</span>
               <span>·</span>
-              <span>{artifact.route.etaHours}h</span>
+              <span>{artifact.route.etaHours} hr</span>
               <span>·</span>
             </>
           )}

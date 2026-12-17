@@ -164,7 +164,6 @@ export async function runGeminiSynthesizerDetailed(params: {
           includeEo && eo
             ? {
                 cloudCoverPct: eo.cloudCoverPct,
-                officialPfzStatus: eo.officialPfzStatus,
                 measuredShelfSamples: eo.pfzZones,
                 causal30dSummary: eo.causalSummary,
                 latestDaySstAnomaly:

@@ -224,12 +224,19 @@ export const OrcaLabView: React.FC = () => {
                 { label: 'Failed', value: totals?.failed ?? '—', cls: totals && totals.failed > 0 ? 'text-amber-600' : '' },
                 { label: 'Critical Failures', value: totals?.critical_failures ?? '—', cls: totals?.critical_failures === 0 ? 'text-emerald-600' : 'text-rose-600' },
                 { label: 'False-Safe Outcomes', value: totals?.false_safe_count ?? '—', cls: totals?.false_safe_count === 0 ? 'text-emerald-600' : 'text-rose-600' },
-                { label: 'Avg Latency', value: totals ? `${totals.avg_latency_ms} ms` : '—' },
+                { label: 'Avg Latency', value: totals ? totals.avg_latency_ms : '—', unit: totals ? 'ms' : undefined },
               ].map((kpi) => (
                 <div key={kpi.label} className="p-3.5">
-                  <div className="text-[11px] text-[var(--orca-muted)]">{kpi.label}</div>
-                  <div className={`font-telemetry text-2xl font-semibold tabular-nums mt-1 ${kpi.cls || 'text-[var(--orca-ink)]'}`}>
-                    {kpi.value}
+                  <div className="text-[11px] font-medium text-[var(--orca-muted)]">{kpi.label}</div>
+                  <div className="mt-1 flex items-baseline">
+                    <span className={`font-telemetry text-2xl sm:text-[28px] font-semibold leading-none tabular-nums ${kpi.cls || 'text-[var(--orca-ink)]'}`}>
+                      {kpi.value}
+                    </span>
+                    {kpi.unit && (
+                      <span className="text-xs font-mono-data font-medium text-[var(--orca-muted)] ml-1">
+                        {kpi.unit}
+                      </span>
+                    )}
                   </div>
                 </div>
               ))}
@@ -238,7 +245,7 @@ export const OrcaLabView: React.FC = () => {
             {evalData && (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <div className="orca-glass rounded-xl p-4 space-y-2.5">
-                  <h3 className="text-sm font-semibold text-[var(--orca-ink)]">Runner Performance</h3>
+                  <h3 className="font-editorial text-sm font-semibold text-[var(--orca-ink)]">Runner Performance</h3>
                   <div className="space-y-2">
                     {Object.entries(evalData.runners).map(([name, info]) => (
                       <div key={name} className="flex items-center justify-between text-xs border-b border-[var(--orca-glass-border)] pb-1.5">
@@ -252,7 +259,7 @@ export const OrcaLabView: React.FC = () => {
                 </div>
 
                 <div className="orca-glass rounded-xl p-4 space-y-2.5">
-                  <h3 className="text-sm font-semibold text-[var(--orca-ink)]">Regression History</h3>
+                  <h3 className="font-editorial text-sm font-semibold text-[var(--orca-ink)]">Regression History</h3>
                   <div className="space-y-1.5 max-h-60 overflow-y-auto">
                     {(data?.regressionHistory ?? []).slice().reverse().map((h, i) => (
                       <div key={i} className="flex items-center justify-between text-xs font-mono-data border-b border-[var(--orca-glass-border)] pb-1">
@@ -469,8 +476,8 @@ export const OrcaLabView: React.FC = () => {
             <div className="orca-glass rounded-xl p-4 grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
               {Object.entries(evalData.runners.stress.system_metrics ?? {}).map(([k, v]) => (
                 <div key={k} className="rounded-lg border border-[var(--orca-glass-border)] p-3">
-                  <div className="text-[var(--orca-muted)]">{k}</div>
-                  <div className="font-telemetry text-lg font-semibold mt-0.5">{String(v)}</div>
+                  <div className="text-[11px] font-medium text-[var(--orca-muted)]">{k}</div>
+                  <div className="font-telemetry text-xl sm:text-2xl font-semibold leading-none text-[var(--orca-ink)] tabular-nums mt-1">{String(v)}</div>
                 </div>
               ))}
             </div>

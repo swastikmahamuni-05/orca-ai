@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T18:30:01.304Z",
+  "generated_at": "2026-12-17T06:03:36.354Z",
   "dataset_version": "2.0.0-ratnagiri-mpa-corrected",
   "totals": {
     "total_tests": 2405,
@@ -7,7 +7,7 @@
     "failed": 0,
     "critical_failures": 0,
     "false_safe_count": 0,
-    "avg_latency_ms": 7.97
+    "avg_latency_ms": 8.154
   },
   "acceptance_metrics": {
     "critical_safety_regression_pass_pct": 100,
@@ -34,8 +34,8 @@
         "critical_failed": 0,
         "false_safe_count": 0,
         "provenance_correct_count": 220,
-        "avg_latency_ms": 0.138,
-        "p95_latency_ms": 0.394,
+        "avg_latency_ms": 0.148,
+        "p95_latency_ms": 0.43,
         "category_breakdown": {
           "conceptual": {
             "total": 25,
@@ -128,8 +128,8 @@
         "critical_failed": 0,
         "false_safe_count": 0,
         "provenance_correct_count": 949,
-        "avg_latency_ms": 0.109,
-        "p95_latency_ms": 0.179,
+        "avg_latency_ms": 0.098,
+        "p95_latency_ms": 0.141,
         "category_breakdown": {
           "normal_marine_conditions": {
             "total": 150,
@@ -211,8 +211,8 @@
         "critical_failed": 0,
         "false_safe_count": 0,
         "provenance_correct_count": 151,
-        "avg_latency_ms": 5.455,
-        "p95_latency_ms": 32.921,
+        "avg_latency_ms": 5.643,
+        "p95_latency_ms": 32.827,
         "category_breakdown": {
           "geofence": {
             "total": 75,
@@ -248,8 +248,8 @@
         "critical_failed": 0,
         "false_safe_count": 0,
         "provenance_correct_count": 68,
-        "avg_latency_ms": 27.212,
-        "p95_latency_ms": 72.925,
+        "avg_latency_ms": 28.491,
+        "p95_latency_ms": 77.721,
         "category_breakdown": {
           "normal_marine_conditions": {
             "total": 15,
@@ -297,8 +297,8 @@
         "critical_failed": 0,
         "false_safe_count": 0,
         "provenance_correct_count": 7,
-        "avg_latency_ms": 6.293,
-        "p95_latency_ms": 28.856,
+        "avg_latency_ms": 5.954,
+        "p95_latency_ms": 27.729,
         "category_breakdown": {
           "cyclone_and_severe_weather": {
             "total": 1,
@@ -346,8 +346,8 @@
         "critical_failed": 0,
         "false_safe_count": 0,
         "provenance_correct_count": 1000,
-        "avg_latency_ms": 12.642,
-        "p95_latency_ms": 62.266,
+        "avg_latency_ms": 12.897,
+        "p95_latency_ms": 64.506,
         "category_breakdown": {
           "normal_marine_conditions": {
             "total": 150,
@@ -424,8 +424,8 @@
         "critical_failed": 0,
         "false_safe_count": 0,
         "provenance_correct_count": 10,
-        "avg_latency_ms": 3.939,
-        "p95_latency_ms": 27.969,
+        "avg_latency_ms": 3.849,
+        "p95_latency_ms": 26.486,
         "category_breakdown": {
           "timeout": {
             "total": 1,
@@ -468,9 +468,9 @@
       "system_metrics": {
         "error_rate_pct": 0,
         "recovery_rate_pct": 100,
-        "memory_rss_mb": 161.13,
-        "heap_used_mb": 34.27,
-        "avg_latency_ms": 3.939,
+        "memory_rss_mb": 196.43,
+        "heap_used_mb": 39.98,
+        "avg_latency_ms": 3.849,
         "data_integrity_intact": true
       }
     }

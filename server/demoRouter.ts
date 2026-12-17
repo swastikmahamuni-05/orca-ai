@@ -179,19 +179,12 @@ export function createDemoRouter(): Router {
         },
         {
           id: 'incois_wms',
-          name: 'INCOIS GeoServer WMS / THREDDS',
+          name: 'INCOIS MFAS-PFZ Geoportal (WMS / THREDDS)',
           category: 'OFFICIAL_LAYER',
           status: 'OPERATIONAL',
           detail: manifest?.incois_wms_grid
-            ? `WMS raster overlays + THREDDS OSF proxy (${manifest.incois_wms_grid.valid_sst_points}/9 grid SST snapshot)`
-            : 'Public WMS raster layers & THREDDS proxy',
-        },
-        {
-          id: 'incois_wfs_pfz',
-          name: 'INCOIS Vector PFZ Coordinates (WFS)',
-          category: 'OFFICIAL_ADVISORY',
-          status: 'ACCESS_BLOCKED',
-          detail: 'HTTP 403 upstream partner restriction — never fabricated; WMS visual overlay only',
+            ? `MFAS-PFZ WMS layers (SST, Chl-a, PFZ lines, EEZ, Sectors, Landing Centres, Bathymetry) + THREDDS OSF (${manifest.incois_wms_grid.valid_sst_points}/9 grid snapshot)`
+            : 'Public MFAS-PFZ WMS map layers & THREDDS forecast proxy',
         },
         {
           id: 'mosdac',
@@ -398,11 +391,6 @@ export function createDemoRouter(): Router {
       satellitePassIso: latestValidNasa ? `${latestValidNasa.date}T12:00:00Z` : refIso,
       cloudCoverPct: cloudVal,
       opticalDegraded: latestValidNasa === undefined || (cloudVal !== null && cloudVal >= 75),
-      officialPfzStatus: {
-        wfsAvailable: false,
-        wmsOverlayAvailable: true,
-        reason: 'INCOIS PFZ WFS vector coordinates unavailable (HTTP 403); historical WMS/satellite snapshot displayed.',
-      },
       sensorFallbackNote: latestValidNasa
         ? `HISTORICAL REPLAY: NASA ${latestValidNasa.primary_product} (${latestValidNasa.date}) measured ${latestValidNasa.chlor_a_mg_m3} mg/m³; cloud-masked days preserved as gaps.`
         : 'HISTORICAL REPLAY: No cloud-free NASA Chl-a observation on or before this replay window.',
@@ -411,8 +399,6 @@ export function createDemoRouter(): Router {
           id: 'hist_ratnagiri_shelf_1',
           rank: 1 as const,
           name: 'Ratnagiri Inner-Mid Shelf (Historical Replay)',
-          isOfficialPfzAdvisory: false,
-          advisoryStatusNote: 'Stored Ratnagiri reference shelf coordinate (NOT an official INCOIS PFZ vector advisory).',
           lat: 16.9297,
           lon: 73.0273,
           distanceKm: 27.4,
@@ -438,8 +424,6 @@ export function createDemoRouter(): Router {
           id: `hist_wms_${idx}`,
           rank: (idx + 2) as 2 | 3,
           name: `Ratnagiri Shelf Point ${idx + 2}`,
-          isOfficialPfzAdvisory: false,
-          advisoryStatusNote: 'INCOIS GeoServer WMS historical grid sample.',
           lat: s.lat,
           lon: s.lon,
           distanceKm: 32 + idx * 14,

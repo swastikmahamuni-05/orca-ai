@@ -522,32 +522,58 @@ export const SeaState3DTab: React.FC<SeaState3DTabProps> = ({ artifact, theme, a
       <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
 
       {/* Minimal Top-Left Spec Readout */}
-      <div className="orca-webgl-hud absolute top-3 left-3 max-w-[300px] rounded-xl px-3 py-2 text-[11px] text-[var(--orca-ink)]">
+      <div className="orca-webgl-hud absolute top-3 left-3 w-[276px] rounded-xl px-3.5 py-2.5 text-[11px] text-[var(--orca-ink)]">
         <div className="flex items-center justify-between gap-2 font-semibold">
-          <span>
+          <span className="truncate">
             {artifact.vessel.name} · {artifact.harbor.name}
           </span>
           <button
             type="button"
             onClick={() => setShowHelp((s) => !s)}
             aria-label="Explain 3D wave simulation"
-            className="p-0.5 rounded text-[var(--orca-muted)] hover:text-[var(--orca-cerulean)] transition cursor-pointer"
+            className="p-0.5 rounded text-[var(--orca-muted)] hover:text-[var(--orca-cerulean)] transition cursor-pointer shrink-0"
           >
             <HelpCircle className="w-3.5 h-3.5" />
           </button>
         </div>
-        <div className="font-mono-data text-[var(--orca-muted)] mt-0.5 flex items-center gap-2">
-          <span className={exceedsLimit ? 'text-rose-500 font-semibold' : ''}>
-            Waves {selectedPt.waveHeightM.toFixed(2)}m
-          </span>
-          <span>·</span>
-          <span>Every {selectedPt.wavePeriodS.toFixed(1)}s</span>
-          <span>·</span>
-          <span>Wind {selectedPt.windSpeedKmh.toFixed(0)} km/h</span>
+
+        <div className="mt-2 pt-2 border-t border-[var(--orca-glass-border)] grid grid-cols-3 gap-2">
+          <div>
+            <div className="text-[10px] font-medium text-[var(--orca-muted)]">Waves</div>
+            <div className="mt-0.5 flex items-baseline">
+              <span
+                className={`font-telemetry text-sm font-semibold leading-none ${
+                  exceedsLimit ? 'text-rose-500' : 'text-[var(--orca-ink)]'
+                }`}
+              >
+                {selectedPt.waveHeightM.toFixed(2)}
+              </span>
+              <span className="text-[10.5px] font-mono-data font-medium text-[var(--orca-muted)] ml-0.5">m</span>
+            </div>
+          </div>
+          <div>
+            <div className="text-[10px] font-medium text-[var(--orca-muted)]">Spacing</div>
+            <div className="mt-0.5 flex items-baseline">
+              <span className="font-telemetry text-sm font-semibold leading-none text-[var(--orca-ink)]">
+                {selectedPt.wavePeriodS.toFixed(1)}
+              </span>
+              <span className="text-[10.5px] font-mono-data font-medium text-[var(--orca-muted)] ml-0.5">s</span>
+            </div>
+          </div>
+          <div>
+            <div className="text-[10px] font-medium text-[var(--orca-muted)]">Wind</div>
+            <div className="mt-0.5 flex items-baseline">
+              <span className="font-telemetry text-sm font-semibold leading-none text-[var(--orca-ink)]">
+                {selectedPt.windSpeedKmh.toFixed(0)}
+              </span>
+              <span className="text-[10.5px] font-mono-data font-medium text-[var(--orca-muted)] ml-0.5">km/h</span>
+            </div>
+          </div>
         </div>
+
         {showHelp && (
-          <div className="mt-1.5 pt-1.5 border-t border-[var(--orca-glass-border)] text-[10.5px] leading-snug text-[var(--orca-body)]">
-            Shows how your {artifact.vessel.lengthM}m boat pitches and rolls in forecast waves. Safe limit for this hull is {artifact.vessel.maxSafeWaveM}m.
+          <div className="mt-2 pt-1.5 border-t border-[var(--orca-glass-border)] text-[10.5px] leading-snug text-[var(--orca-body)]">
+            Shows how your {artifact.vessel.lengthM} m boat pitches and rolls in forecast waves. Safe limit for this hull is {artifact.vessel.maxSafeWaveM} m.
           </div>
         )}
       </div>
@@ -577,12 +603,12 @@ export const SeaState3DTab: React.FC<SeaState3DTabProps> = ({ artifact, theme, a
             <div className="flex-1 flex flex-col gap-1 min-w-0">
               <div className="flex items-center justify-between text-[11px] font-mono-data">
                 <span className="text-[var(--orca-ink)] font-medium">
-                  {selectedPt.hourLabel} IST (+{hourIndex}h)
+                  {selectedPt.hourLabel} IST (+{hourIndex} hr)
                 </span>
-                <span className={exceedsLimit ? 'text-rose-500 font-semibold' : 'text-[var(--orca-emerald)]'}>
+                <span className={exceedsLimit ? 'text-rose-500 font-semibold' : 'text-[var(--orca-emerald)] font-medium'}>
                   {exceedsLimit
-                    ? `Exceeds ${artifact.vessel.maxSafeWaveM}m limit`
-                    : `Within ${artifact.vessel.maxSafeWaveM}m limit`}
+                    ? `Exceeds ${artifact.vessel.maxSafeWaveM} m limit`
+                    : `Within ${artifact.vessel.maxSafeWaveM} m limit`}
                 </span>
               </div>
               <input

@@ -81,7 +81,6 @@ function makeBaseEo(lat = 16.95, lon = 73.05): EoOceanResult {
         id: 'test_pfz',
         rank: 1,
         name: 'Ratnagiri Test Point',
-        isOfficialPfzAdvisory: false,
         lat,
         lon,
         distanceKm: 20,

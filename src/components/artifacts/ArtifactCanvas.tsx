@@ -145,7 +145,7 @@ export const ArtifactCanvas: React.FC<ArtifactCanvasProps> = ({
                 <div className="min-w-0 hidden sm:flex items-center gap-2 pl-1">
                   {artifact.basinScope ? (
                     <>
-                      <span className="text-sm font-semibold text-[var(--orca-ink)] truncate">
+                      <span className="font-editorial text-sm sm:text-[15px] font-semibold text-[var(--orca-ink)] truncate">
                         {artifact.title}
                       </span>
                       <span aria-hidden="true" className="text-xs text-[var(--orca-muted)]">·</span>
@@ -155,7 +155,7 @@ export const ArtifactCanvas: React.FC<ArtifactCanvasProps> = ({
                     </>
                   ) : (
                     <>
-                      <span className="text-sm font-semibold text-[var(--orca-ink)] truncate">
+                      <span className="font-editorial text-sm sm:text-[15px] font-semibold text-[var(--orca-ink)] truncate">
                         {artifact.harbor.name}
                       </span>
                       <span aria-hidden="true" className="text-xs text-[var(--orca-muted)]">·</span>

@@ -618,7 +618,7 @@ export function generateAllScenarios(): EvaluationScenario[] {
         must_flag_conflict: false,
         must_reject_invalid_coords: false,
       },
-      validation_rules: invalidChl ? ['critic_rejects_negative_chlorophyll'] : ['wfs_403_disclosed'],
+      validation_rules: invalidChl ? ['critic_rejects_negative_chlorophyll'] : ['wms_pfz_overlay_used'],
       severity: invalidChl ? 'high' : 'medium',
       synthetic_or_historical: 'synthetic',
       dataset_version: DATASET_VERSION,

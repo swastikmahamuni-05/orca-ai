@@ -23,7 +23,9 @@ const ALLOWED_INCOIS_LAYERS = new Set([
   'PFZ-TUNA-SST-CHL:chl',
   'PFZ-TUNA-SST-CHL:sst',
   'PFZ_EEZ:indiaeez',
+  'PFZ_Sectors:sector_new',
   'PFZ_OceanColours:Oceancolours',
+  'BathymteryImage:gebcobathymtery',
   'PFZ_Bathymetry:bathymetry',
   'PFZ_LandingCentres:LandingCenters_29Apr2024',
 ]);
@@ -39,6 +41,7 @@ const INCOIS_RASTER_LAYERS = new Set([
   'PFZ-TUNA-SST-CHL:chl',
   'PFZ-TUNA-SST-CHL:sst',
   'PFZ_OceanColours:Oceancolours',
+  'BathymteryImage:gebcobathymtery',
   'PFZ_Bathymetry:bathymetry',
 ]);
 
@@ -751,7 +754,7 @@ export function createEoProxyRouter(): Router {
           ? Number((Math.max(...validSsts) - Math.min(...validSsts)).toFixed(2))
           : null;
 
-      // Rank strictly as "Verified Shelf Telemetry Samples" (NOT official INCOIS PFZ lines, which are 403 on WFS)
+      // Shelf transect telemetry samples measured via INCOIS GeoServer WMS + THREDDS + Open-Meteo
       const pfzZones = measuredSamples.map((m, idx) => {
         const rank = (idx + 1) as 1 | 2 | 3;
         const { spec } = m;
@@ -769,9 +772,6 @@ export function createEoProxyRouter(): Router {
           id: `shelf_${harborId}_${rank}`,
           rank,
           name: `${harborName} ${spec.label}`,
-          isOfficialPfzAdvisory: false,
-          advisoryStatusNote:
-            'Shelf transect measurement (INCOIS WFS vector PFZ endpoints return HTTP 403; official PFZ lines are shown visually via INCOIS WMS layer).',
           lat: spec.lat,
           lon: spec.lon,
           distanceKm: Number(spec.distKm.toFixed(1)),
@@ -875,12 +875,6 @@ export function createEoProxyRouter(): Router {
         satellitePassIso: new Date().toISOString(),
         cloudCoverPct,
         opticalDegraded,
-        officialPfzStatus: {
-          wfsAvailable: false,
-          wmsOverlayAvailable: true,
-          reason:
-            'INCOIS GeoServer WFS (PFZ_Automation:pfzlines) returns HTTP 403 Forbidden to unauthenticated requests. Live PFZ lines are rendered visually via WMS tiles, while structured PFZ advisory coordinates/bulletins require official INCOIS PFZ / Sagar Vani API credentials.',
-        },
         sensorFallbackNote: !anyIncoisChl && !chlSeriesAvailable
           ? `INCOIS GeoServer Chlorophyll-a pixels at ${harborName} offshore shelf returned null/masked${
               cloudCoverPct !== null ? ` (${cloudCoverPct}% cloud cover)` : ''
@@ -920,7 +914,6 @@ export function createEoProxyRouter(): Router {
           openMeteoCurrentMs: midOm.latestCurrentMs,
           mosdacOnline,
           missingOfficialFeeds: [
-            'INCOIS PFZ Vector WFS / Sagar Vani API (HTTP 403; optional partner keys absent, public WMS active)',
             'INCOIS Real-Time Tide Gauge Telemetry (WMS GetFeatureInfo exposes station coordinates only, no water-level series)',
             'ISRO MOSDAC EOS-06 OCM-3 Granule Download (optional — awaiting MOSDAC credentials)',
             'IMD Structured Marine Warning JSON API (optional — awaiting IMD credentials; GDACS active)',

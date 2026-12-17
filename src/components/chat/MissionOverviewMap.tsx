@@ -312,7 +312,7 @@ export const MissionOverviewMap: React.FC<MissionOverviewMapProps> = ({
           </span>
         </div>
         <span className="font-mono-data inline-flex items-center gap-1 tabular-nums">
-          <Anchor className="w-3 h-3" /> Sea Depth {activeHarbor.shelfDepthM}m · Tap pin to switch
+          <Anchor className="w-3 h-3" /> Sea Depth {activeHarbor.shelfDepthM} m · Tap pin to switch
         </span>
       </div>
     </div>

@@ -438,5 +438,25 @@
       "critic_adversarial_detection_rate_pct": 100,
       "stress_recovery_rate_pct": 100
     }
+  },
+  {
+    "timestamp": "2026-12-17T06:03:36.354Z",
+    "total_tests": 2405,
+    "passed": 2405,
+    "failed": 0,
+    "critical_failures": 0,
+    "false_safe_count": 0,
+    "acceptance_metrics": {
+      "critical_safety_regression_pass_pct": 100,
+      "accepted_false_safe_outcomes": 0,
+      "provenance_correctness_pct": 100,
+      "planner_intent_accuracy_pct": 100,
+      "harbor_identification_accuracy_pct": 100,
+      "multilingual_intent_accuracy_pct": 100,
+      "multilingual_language_accuracy_pct": 100,
+      "route_geofence_violations": 0,
+      "critic_adversarial_detection_rate_pct": 100,
+      "stress_recovery_rate_pct": 100
+    }
   }
 ]

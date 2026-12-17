@@ -203,10 +203,6 @@
       "http_status": 200,
       "content_type": "text/xml"
     },
-    "pfz_wfs_capabilities": {
-      "http_status": 403,
-      "content_type": "text/html; charset=iso-8859-1"
-    },
     "pfz_text_portal": {
       "http_status": 200,
       "content_type": "text/html;charset=UTF-8"

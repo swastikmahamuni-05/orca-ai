@@ -184,14 +184,13 @@ async function main() {
       },
       earthObservation: {
         cloudCoverPct: 95,
-        officialPfzStatus: { wfsAvailable: false, wmsOverlayAvailable: true, reason: 'HTTP 403' },
         measuredShelfSamples: [{ sstC: 28.0, chlorophyllMgM3: null }],
       },
       criticAudit: { finalVerdict: 'UNSAFE', safetyOverrideApplied: false, overrideReason: null, imblCriticalFlagged: false },
     };
 
     const res = await handleSynthesisRequest({
-      userQuery: 'What are the wave heights, chlorophyll level, and official PFZ coordinates off Ratnagiri?',
+      userQuery: 'What are the wave heights, chlorophyll level, and fishing zones off Ratnagiri?',
       languageName: 'English',
       isConceptual: false,
       intent: 'pfz_advisory',

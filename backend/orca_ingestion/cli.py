@@ -284,7 +284,7 @@ def main() -> int:
                 "incois_probes": incois_probes,
                 "optional_integrations": {
                     "mosdac_downloads": mosdac_auth["status"],
-                    "incois_pfz_wfs_and_tides": IntegrationStatus.ACCESS_BLOCKED.value,
+                    "incois_tide_gauges_series": IntegrationStatus.ACCESS_BLOCKED.value,
                     "imd_structured_bulletins": IntegrationStatus.AWAITING_CREDENTIALS.value,
                     "public_incois_wms_preserved": (
                         incois_probes.get("pfz_wms_capabilities", {}).get("http_status") == 200

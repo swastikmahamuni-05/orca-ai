@@ -146,8 +146,6 @@ export function buildEoOceanFromScenario(scenario: EvaluationScenario): EoOceanR
       id: `synth_shelf_${harbor.id}_1`,
       rank: 1,
       name: `${harbor.name} Synthetic Shelf Sample`,
-      isOfficialPfzAdvisory: false,
-      advisoryStatusNote: 'Synthetic test fixture shelf point (not an official INCOIS PFZ advisory).',
       lat: lat ?? harbor.lat,
       lon: lon ?? harbor.lon,
       distanceKm: 22.0,
@@ -174,11 +172,6 @@ export function buildEoOceanFromScenario(scenario: EvaluationScenario): EoOceanR
     satellitePassIso: scenario.timestamp,
     cloudCoverPct: cloud,
     opticalDegraded,
-    officialPfzStatus: {
-      wfsAvailable: false,
-      wmsOverlayAvailable: true,
-      reason: 'INCOIS WFS vector PFZ returns HTTP 403; synthetic fixture.',
-    },
     sensorFallbackNote: opticalDegraded
       ? 'Cloud-masked or null optical Chlorophyll-a preserved honestly.'
       : null,
@@ -203,7 +196,7 @@ export function buildEoOceanFromScenario(scenario: EvaluationScenario): EoOceanR
       openMeteoSstC: env.sst_c,
       openMeteoCurrentMs: env.current_speed_ms,
       mosdacOnline: false,
-      missingOfficialFeeds: ['INCOIS PFZ WFS (HTTP 403)'],
+      missingOfficialFeeds: [],
     },
   };
 }

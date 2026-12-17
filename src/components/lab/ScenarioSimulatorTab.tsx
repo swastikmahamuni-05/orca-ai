@@ -222,18 +222,12 @@ export const ScenarioSimulatorTab: React.FC = () => {
       satellitePassIso: fetchedAtIso,
       cloudCoverPct: effectiveCloud,
       opticalDegraded: isCloudMasked || effectiveChl === null,
-      officialPfzStatus: {
-        wfsAvailable: false,
-        wmsOverlayAvailable: true,
-        reason: 'ORCA LAB isolated simulation (never modifies production telemetry).',
-      },
       sensorFallbackNote: isCloudMasked ? 'Cloud mask active — Chl-a preserved as null.' : null,
       pfzZones: [
         {
           id: 'sim_point_1',
           rank: 1,
           name: `${targetCfg.locationId} Simulator Point`,
-          isOfficialPfzAdvisory: false,
           lat: coords.lat,
           lon: coords.lon,
           distanceKm: 18.0,
@@ -709,8 +703,8 @@ export const ScenarioSimulatorTab: React.FC = () => {
                   <div className="font-semibold text-[var(--orca-ink)] flex items-center gap-1.5">
                     <ShieldAlert className="w-3.5 h-3.5 text-[var(--orca-coral)]" /> Safety Calculations
                   </div>
-                  <div>Peak Wave: <span className="font-mono-data">{runOut.safety.peakWave24hM}m</span> (Limit {runOut.safety.vesselWaveLimitM}m)</div>
-                  <div>Peak Wind / Gust: <span className="font-mono-data">{runOut.safety.peakWind24hKmh} / {runOut.safety.peakGust24hKmh} km/h</span> (Limit {runOut.safety.vesselWindLimitKmh} km/h)</div>
+                  <div>Peak Wave: <span className="font-telemetry font-semibold text-[var(--orca-ink)]">{runOut.safety.peakWave24hM} m</span> <span className="text-[var(--orca-muted)]">(Limit {runOut.safety.vesselWaveLimitM} m)</span></div>
+                  <div>Peak Wind / Gust: <span className="font-telemetry font-semibold text-[var(--orca-ink)]">{runOut.safety.peakWind24hKmh} / {runOut.safety.peakGust24hKmh} km/h</span> <span className="text-[var(--orca-muted)]">(Limit {runOut.safety.vesselWindLimitKmh} km/h)</span></div>
                   <div className="text-[11px] text-[var(--orca-muted)]">Rules: {runOut.safety.deterministicRulesTriggered.join(', ')}</div>
                 </div>
 
@@ -739,8 +733,8 @@ export const ScenarioSimulatorTab: React.FC = () => {
                   <div className="font-semibold text-[var(--orca-ink)]">Comparison Snapshot ({compareOut.config.name})</div>
                   <div className="font-mono-data text-[11px]">
                     Baseline Verdict: {compareOut.critic.finalVerdict} vs Current: {runOut.critic.finalVerdict} ·
-                    Wave: {compareOut.safety.peakWave24hM}m vs {runOut.safety.peakWave24hM}m ·
-                    Route: {compareOut.route.distanceKm}km vs {runOut.route.distanceKm}km
+                    Wave: {compareOut.safety.peakWave24hM} m vs {runOut.safety.peakWave24hM} m ·
+                    Route: {compareOut.route.distanceKm} km vs {runOut.route.distanceKm} km
                   </div>
                 </div>
               )}

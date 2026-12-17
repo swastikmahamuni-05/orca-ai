@@ -242,11 +242,6 @@ export async function executeOrcaPipeline(params: {
               satellitePassIso: new Date().toISOString(),
               cloudCoverPct: null,
               opticalDegraded: false,
-              officialPfzStatus: {
-                wfsAvailable: false,
-                wmsOverlayAvailable: true,
-                reason: 'Regional satellite raster layers active.',
-              },
               sensorFallbackNote: null,
               pfzZones: [],
               causalSeries30d: [],

@@ -39,7 +39,6 @@ function makeGroundedPayload(overrides?: Record<string, unknown>) {
     },
     earthObservation: {
       cloudCoverPct: 80,
-      officialPfzStatus: { wfsAvailable: false, wmsOverlayAvailable: true, reason: 'HTTP 403' },
       measuredShelfSamples: [{ sstC: 28.4, chlorophyllMgM3: null }],
     },
     geofence: {

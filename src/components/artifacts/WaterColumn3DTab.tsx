@@ -375,21 +375,23 @@ export const WaterColumn3DTab: React.FC<WaterColumn3DTabProps> = ({
         : 0.14;
   }, [theme, safeSstC, safeChl, primaryPfz?.chlorophyllMgM3]);
 
-  const sstLabel =
+  const sstVal =
     primaryPfz?.sstC !== null && primaryPfz?.sstC !== undefined
-      ? `${primaryPfz.sstC.toFixed(1)}°C`
+      ? primaryPfz.sstC.toFixed(1)
       : artifact.marine.current.sstC !== null
-        ? `${artifact.marine.current.sstC.toFixed(1)}°C`
-        : 'N/A';
+        ? artifact.marine.current.sstC.toFixed(1)
+        : null;
 
-  const chlLabel =
+  const chlVal =
     primaryPfz?.chlorophyllMgM3 !== null && primaryPfz?.chlorophyllMgM3 !== undefined
-      ? `${primaryPfz.chlorophyllMgM3.toFixed(2)} mg/m³`
-      : 'Unavailable (Cloudy)';
+      ? primaryPfz.chlorophyllMgM3.toFixed(2)
+      : null;
+
+  const shelfDepthM = primaryPfz?.depthM ?? artifact.harbor.shelfDepthM;
 
   const anomLabel =
     artifact.eo.causalSummary.meanSstAnomalyC !== null
-      ? `${artifact.eo.causalSummary.meanSstAnomalyC >= 0 ? '+' : ''}${artifact.eo.causalSummary.meanSstAnomalyC.toFixed(2)}°C vs avg`
+      ? `${artifact.eo.causalSummary.meanSstAnomalyC >= 0 ? '+' : ''}${artifact.eo.causalSummary.meanSstAnomalyC.toFixed(2)} °C vs avg`
       : 'No baseline diff';
 
   return (
@@ -397,29 +399,57 @@ export const WaterColumn3DTab: React.FC<WaterColumn3DTabProps> = ({
       <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
 
       {/* Top-Left Water-Column Telemetry */}
-      <div className="orca-webgl-hud absolute top-3 left-3 max-w-[320px] rounded-xl px-3 py-2 text-[11px] text-[var(--orca-ink)]">
+      <div className="orca-webgl-hud absolute top-3 left-3 w-[292px] rounded-xl px-3.5 py-2.5 text-[11px] text-[var(--orca-ink)]">
         <div className="flex items-center justify-between gap-2 font-semibold">
-          <span>
+          <span className="truncate">
             {artifact.harbor.name} Sea Cross-Section ({artifact.harbor.basin})
           </span>
           <button
             type="button"
             onClick={() => setShowHelp((s) => !s)}
             aria-label="Explain ocean layers"
-            className="p-0.5 rounded text-[var(--orca-muted)] hover:text-[var(--orca-cerulean)] transition cursor-pointer"
+            className="p-0.5 rounded text-[var(--orca-muted)] hover:text-[var(--orca-cerulean)] transition cursor-pointer shrink-0"
           >
             <HelpCircle className="w-3.5 h-3.5" />
           </button>
         </div>
-        <div className="font-mono-data text-[var(--orca-muted)] mt-0.5 flex flex-wrap items-center gap-2">
-          <span>Water Temp {sstLabel}</span>
-          <span>·</span>
-          <span>Plankton {chlLabel}</span>
-          <span>·</span>
-          <span>Depth {primaryPfz?.depthM ?? artifact.harbor.shelfDepthM}m</span>
+
+        <div className="mt-2 pt-2 border-t border-[var(--orca-glass-border)] grid grid-cols-3 gap-2">
+          <div>
+            <div className="text-[10px] font-medium text-[var(--orca-muted)]">Water Temp</div>
+            <div className="mt-0.5 flex items-baseline">
+              <span className="font-telemetry text-sm font-semibold leading-none text-[var(--orca-ink)]">
+                {sstVal ?? 'N/A'}
+              </span>
+              {sstVal !== null && (
+                <span className="text-[10.5px] font-mono-data font-medium text-[var(--orca-muted)] ml-0.5">°C</span>
+              )}
+            </div>
+          </div>
+          <div>
+            <div className="text-[10px] font-medium text-[var(--orca-muted)]">Plankton</div>
+            <div className="mt-0.5 flex items-baseline">
+              <span className="font-telemetry text-sm font-semibold leading-none text-[var(--orca-ink)]">
+                {chlVal ?? 'Blank'}
+              </span>
+              {chlVal !== null && (
+                <span className="text-[10px] font-mono-data font-medium text-[var(--orca-muted)] ml-0.5">mg/m³</span>
+              )}
+            </div>
+          </div>
+          <div>
+            <div className="text-[10px] font-medium text-[var(--orca-muted)]">Shelf Depth</div>
+            <div className="mt-0.5 flex items-baseline">
+              <span className="font-telemetry text-sm font-semibold leading-none text-[var(--orca-ink)]">
+                {shelfDepthM}
+              </span>
+              <span className="text-[10.5px] font-mono-data font-medium text-[var(--orca-muted)] ml-0.5">m</span>
+            </div>
+          </div>
         </div>
+
         {showHelp && (
-          <div className="mt-1.5 pt-1.5 border-t border-[var(--orca-glass-border)] text-[10.5px] leading-snug text-[var(--orca-body)]">
+          <div className="mt-2 pt-1.5 border-t border-[var(--orca-glass-border)] text-[10.5px] leading-snug text-[var(--orca-body)]">
             Side view from coast to deeper shelf. Green band marks sunlit plankton (fish food); coral dots show likely coastal fish depth.
           </div>
         )}

@@ -157,7 +157,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                     key={stage.num}
                     className={`py-2 ${idx === 0 ? 'sm:pr-3' : 'sm:px-3'}`}
                   >
-                    <div className="text-[11px] font-mono-data text-[var(--orca-cerulean)] font-semibold">
+                    <div className="text-xs font-telemetry text-[var(--orca-cerulean)] font-semibold">
                       {stage.num}. {stage.name}
                     </div>
                     <div className="text-[11.5px] text-[var(--orca-muted)] mt-0.5 leading-snug">

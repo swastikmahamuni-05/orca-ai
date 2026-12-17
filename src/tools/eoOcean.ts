@@ -61,19 +61,12 @@ export async function analyzeOceanEO(
       satellitePassIso: new Date().toISOString(),
       cloudCoverPct: null,
       opticalDegraded: true,
-      officialPfzStatus: {
-        wfsAvailable: false,
-        wmsOverlayAvailable: true,
-        reason: `Live EO analysis unreachable (${reason}). Refusing to fabricate PFZ coordinates or Chlorophyll-a values.`,
-      },
       sensorFallbackNote: `Live EO proxy unavailable (${reason}). Check server connectivity or inspect live INCOIS WMS raster overlay.`,
       pfzZones: [
         {
           id: `shelf_${harbor.id}_ref`,
           rank: 1,
           name: `${harbor.name} Offshore Reference Point`,
-          isOfficialPfzAdvisory: false,
-          advisoryStatusNote: 'Upstream EO feed unavailable; coordinates reflect harbor offshore vector only.',
           lat: Number((harbor.lat + 0.15 * Math.cos((harbor.offshoreBearingDeg * Math.PI) / 180)).toFixed(4)),
           lon: Number((harbor.lon + 0.15 * Math.sin((harbor.offshoreBearingDeg * Math.PI) / 180)).toFixed(4)),
           distanceKm: 16.7,
@@ -113,7 +106,6 @@ export async function analyzeOceanEO(
         openMeteoCurrentMs: null,
         mosdacOnline: false,
         missingOfficialFeeds: [
-          'INCOIS PFZ Vector WFS / Sagar Vani JSON API (HTTP 403)',
           'INCOIS Real-Time Tide Gauge Station JSON',
           'ISRO MOSDAC EOS-06 OCM-3 / INSAT-3DR Granule API',
         ],

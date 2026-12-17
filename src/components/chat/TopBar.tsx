@@ -75,7 +75,7 @@ const SCENARIO_OPTIONS: Array<{
     id: 'cyclone_bob',
     badge: 'TEST MODE',
     label: 'Test: Storm & Cyclone Warning',
-    description: 'Simulates 3.2m–4.6m storm waves to test the Do Not Depart safety lock',
+    description: 'Simulates 3.2 m–4.6 m storm waves to test the Do Not Depart safety lock',
   },
   {
     id: 'imbl_palk_bay',
@@ -281,7 +281,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                           {selected && <Check className="w-3.5 h-3.5 text-[var(--orca-cerulean)]" />}
                         </div>
                         <div className="text-[11px] font-mono-data text-[var(--orca-muted)] mt-0.5">
-                          Max {v.maxSafeWaveM.toFixed(1)}m wave · {v.maxSafeWindKmh} km/h wind
+                          Max {v.maxSafeWaveM.toFixed(1)} m wave · {v.maxSafeWindKmh} km/h wind
                         </div>
                       </button>
                     );
@@ -372,7 +372,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                   className="orca-glass-strong absolute right-0 mt-2 w-88 sm:w-96 rounded-xl p-3 z-50 space-y-3 max-h-[82vh] overflow-y-auto orca-scroll"
                 >
                   <div>
-                    <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--orca-muted)] px-1 mb-1.5">
+                    <div className="text-[11px] font-semibold text-[var(--orca-muted)] px-1 mb-1.5">
                       Quick Guided Tests
                     </div>
                     <div className="space-y-1.5">
@@ -401,7 +401,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                   </div>
 
                   <div className="pt-2 border-t border-[var(--orca-glass-border)]">
-                    <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--orca-muted)] px-1 mb-1.5">
+                    <div className="text-[11px] font-semibold text-[var(--orca-muted)] px-1 mb-1.5">
                       Weather &amp; Data Mode
                     </div>
                     <div className="space-y-1">

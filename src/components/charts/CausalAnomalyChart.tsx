@@ -134,7 +134,7 @@ export const CausalAnomalyChart: React.FC<CausalAnomalyChartProps> = ({
       {/* Header + 3-Mode Panel 2 Switch + Plain-English Toggle + CSV */}
       <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--orca-glass-border)]">
         <div className="min-w-0 flex items-center gap-2">
-          <h4 className="font-editorial text-base sm:text-lg font-medium text-[var(--orca-ink)] truncate">
+          <h4 className="font-editorial text-base sm:text-lg font-semibold text-[var(--orca-ink)] truncate">
             Water Temp &amp; Plankton (30d) — {harbor.name}
           </h4>
           <button
@@ -235,13 +235,13 @@ export const CausalAnomalyChart: React.FC<CausalAnomalyChartProps> = ({
               {measuredSst !== null ? measuredSst.toFixed(1) : '—'}
             </span>
             {measuredSst !== null && (
-              <span className="text-xs font-mono-data font-medium text-[var(--orca-cerulean)] ml-1">°C</span>
+              <span className="text-xs font-mono-data font-medium text-[var(--orca-muted)] ml-1">°C</span>
             )}
           </div>
         </div>
 
         <div>
-          <div className="text-[11px] text-[var(--orca-muted)]">{sstAnomLabel}</div>
+          <div className="text-[11px] font-medium text-[var(--orca-muted)]">{sstAnomLabel}</div>
           <div className="mt-0.5 flex items-baseline">
             <span
               className={`font-telemetry text-2xl sm:text-[28px] font-semibold leading-none ${
@@ -261,12 +261,12 @@ export const CausalAnomalyChart: React.FC<CausalAnomalyChartProps> = ({
         </div>
 
         <div>
-          <div className="text-[11px] text-[var(--orca-muted)]">{chlLabel}</div>
+          <div className="text-[11px] font-medium text-[var(--orca-muted)]">{chlLabel}</div>
           <div className="mt-0.5 flex items-baseline">
             <span className="font-telemetry text-2xl sm:text-[28px] font-semibold leading-none text-[var(--orca-ink)]">
               {measuredChl !== null && measuredChl !== undefined ? measuredChl.toFixed(2) : 'Blank'}
             </span>
-            <span className="text-[11px] font-mono-data font-medium text-[var(--orca-muted)] ml-1">
+            <span className="text-xs font-mono-data font-medium text-[var(--orca-muted)] ml-1">
               {measuredChl !== null && measuredChl !== undefined ? 'mg/m³' : '(Cloudy)'}
             </span>
           </div>
@@ -708,7 +708,7 @@ export const CausalAnomalyChart: React.FC<CausalAnomalyChartProps> = ({
                         </td>
                         <td className="py-1.5 pr-3 whitespace-nowrap">{z.depthM} m</td>
                         <td className="py-1.5 pr-3 whitespace-nowrap">
-                          {z.sstC !== null ? `${z.sstC.toFixed(1)}°C` : '—'}
+                          {z.sstC !== null ? `${z.sstC.toFixed(1)} °C` : '—'}
                         </td>
                         <td className="py-1.5 pr-3 whitespace-nowrap">
                           {z.chlorophyllMgM3 !== null ? `${z.chlorophyllMgM3.toFixed(2)} mg/m³` : 'Cloud-masked'}

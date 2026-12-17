@@ -132,7 +132,7 @@ export const RouteExposureChart: React.FC<RouteExposureChartProps> = ({
     <div className={expanded ? 'flex flex-col h-full gap-4' : 'orca-glass rounded-xl p-4 sm:p-5 my-4'}>
       <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--orca-glass-border)]">
         <div className="min-w-0">
-          <h4 className="font-editorial text-base sm:text-lg font-medium text-[var(--orca-ink)]">
+          <h4 className="font-editorial text-base sm:text-lg font-semibold text-[var(--orca-ink)]">
             Safe Route Wave Height &amp; Border Margin
           </h4>
           <p className="text-xs text-[var(--orca-muted)] mt-0.5 truncate">
@@ -163,7 +163,7 @@ export const RouteExposureChart: React.FC<RouteExposureChartProps> = ({
       {/* Calibrated Corridor Telemetry KPIs */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 py-2 border-b border-[var(--orca-glass-border)]">
         <div>
-          <div className="flex items-center gap-1.5 text-[11px] text-[var(--orca-muted)]">
+          <div className="flex items-center gap-1.5 text-[11px] font-medium text-[var(--orca-muted)]">
             <span>{selectedWp ? `${selectedWp.wpLabel} Dist` : 'Route Distance'}</span>
             {selectedWp && (
               <button
@@ -180,12 +180,12 @@ export const RouteExposureChart: React.FC<RouteExposureChartProps> = ({
             <span className="font-telemetry text-2xl sm:text-[28px] font-semibold leading-none text-[var(--orca-ink)]">
               {selectedWp ? selectedWp.cumNm.toFixed(1) : route.distanceNm.toFixed(1)}
             </span>
-            <span className="text-xs font-mono-data font-medium text-[var(--orca-cerulean)] ml-1">NM</span>
+            <span className="text-xs font-mono-data font-medium text-[var(--orca-muted)] ml-1">NM</span>
           </div>
         </div>
 
         <div>
-          <div className="text-[11px] text-[var(--orca-muted)]">
+          <div className="text-[11px] font-medium text-[var(--orca-muted)]">
             {selectedWp ? `${selectedWp.wpLabel} Waves` : 'Trip Time'}
           </div>
           <div className="mt-0.5 flex items-baseline">
@@ -199,7 +199,7 @@ export const RouteExposureChart: React.FC<RouteExposureChartProps> = ({
         </div>
 
         <div>
-          <div className="text-[11px] text-[var(--orca-muted)]">Estimated Fuel</div>
+          <div className="text-[11px] font-medium text-[var(--orca-muted)]">Estimated Fuel</div>
           <div className="mt-0.5 flex items-baseline">
             <span className="font-telemetry text-2xl sm:text-[28px] font-semibold leading-none text-[var(--orca-ink)]">
               {route.estimatedFuelLiters}
@@ -209,7 +209,7 @@ export const RouteExposureChart: React.FC<RouteExposureChartProps> = ({
         </div>
 
         <div>
-          <div className="text-[11px] text-[var(--orca-muted)]">
+          <div className="text-[11px] font-medium text-[var(--orca-muted)]">
             {selectedWp ? `${selectedWp.wpLabel} Border` : 'Nearest Sea Border'}
           </div>
           <div className="mt-0.5 flex items-baseline">
@@ -318,7 +318,7 @@ export const RouteExposureChart: React.FC<RouteExposureChartProps> = ({
               strokeDasharray="5 3"
               strokeWidth={1.5}
               label={{
-                value: `${waveLimitDisp}${heightUnit} Limit`,
+                value: `${waveLimitDisp} ${heightUnit} Limit`,
                 position: 'insideTopRight',
                 fill: colors.limit,
                 fontSize: 10,

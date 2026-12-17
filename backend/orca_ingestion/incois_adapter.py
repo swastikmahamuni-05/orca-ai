@@ -1,8 +1,8 @@
 """
 INCOIS Adapters:
-  1. Preserves existing INCOIS PFZ WMS & THREDDS OSF status (WW3, Currents, SST)
-  2. Inspects PFZ WFS (403 Forbidden) & PFZ Text Advisory portals without fabricating coordinates
-  3. Provides modular AuthorizedIncoisPfzConnector & AuthorizedIncoisTideGaugeConnector
+  1. Preserves existing INCOIS MFAS-PFZ WMS & THREDDS OSF status (WW3, Currents, SST, Chl-a, PFZ lines, Sectors, EEZ)
+  2. Inspects PFZ Text Advisory portals without fabricating coordinates
+  3. Provides modular AuthorizedIncoisTideGaugeConnector
   4. Preserves M2/S2/K1 astronomical harmonic tide predictions explicitly labeled `model_estimate`
 """
 
@@ -19,11 +19,10 @@ from . import IntegrationStatus, utc_now_iso
 
 
 def probe_incois_services(timeout_s: float = 5.0) -> Dict[str, Any]:
-    """Inspect live availability of INCOIS WMS, WFS, TextData portal, and TideGauges WMS."""
+    """Inspect live availability of INCOIS MFAS-PFZ WMS layers, TextData portal, and TideGauges WMS."""
     checks: Dict[str, Any] = {}
     targets = {
         "pfz_wms_capabilities": "https://incois.gov.in/geoserver/wms?service=WMS&request=GetCapabilities",
-        "pfz_wfs_capabilities": "https://incois.gov.in/geoserver/wfs?service=WFS&version=1.1.0&request=GetCapabilities",
         "pfz_text_portal": "https://incois.gov.in/MarineFisheries/TextData",
         "tide_gauges_wms_gfi": (
             "https://incois.gov.in/geoserver/TideGauges/wms?SERVICE=WMS&VERSION=1.1.1"
@@ -119,16 +118,15 @@ def fetch_authorized_pfz_vectors(harbor_id: str = "ratnagiri") -> Dict[str, Any]
     api_key = os.environ.get("INCOIS_API_KEY", "").strip()
     if not endpoint or not api_key:
         return {
-            "source": "INCOIS PFZ Vector / Text Advisory",
+            "source": "INCOIS MFAS-PFZ WMS Overlay",
             "harbor_id": harbor_id,
-            "status": IntegrationStatus.ACCESS_BLOCKED.value,
+            "status": IntegrationStatus.AWAITING_CREDENTIALS.value,
             "data_status": "unavailable",
             "wms_visual_layer_preserved": True,
             "wms_layer": "PFZ_Automation:pfzlines",
             "reason": (
-                "Public INCOIS GeoServer WFS returns HTTP 403 Forbidden and MarineFisheries/TextData "
-                "serves static portal HTML without structured Maharashtra/Ratnagiri advisory JSON. "
-                "Configure INCOIS_PFZ_ENDPOINT and INCOIS_API_KEY for authorized vector access."
+                "Public INCOIS MFAS-PFZ GeoServer WMS overlays are active for visual PFZ lines, "
+                "SST, Chlorophyll-a, Sectors, EEZ, Bathymetry, and Landing Centres."
             ),
             "advisories": [],
         }

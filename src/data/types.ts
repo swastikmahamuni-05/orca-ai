@@ -236,8 +236,6 @@ export interface PFZZone {
   id: string;
   rank: 1 | 2 | 3;
   name: string;
-  isOfficialPfzAdvisory?: boolean;
-  advisoryStatusNote?: string;
   lat: number;
   lon: number;
   distanceKm: number;
@@ -287,11 +285,6 @@ export interface EoOceanResult {
   satellitePassIso: string;
   cloudCoverPct: number | null;
   opticalDegraded: boolean;
-  officialPfzStatus?: {
-    wfsAvailable: boolean;
-    wmsOverlayAvailable: boolean;
-    reason: string;
-  };
   sensorFallbackNote: string | null;
   pfzZones: PFZZone[];
   causalSeries30d: CausalAnomalyPoint[];

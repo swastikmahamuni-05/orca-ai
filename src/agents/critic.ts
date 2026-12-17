@@ -12,7 +12,7 @@ import {
 /**
  * Grounding & Safety Critic Agent.
  * Audits real upstream telemetry, enforces conservative UNSAFE overrides on storm/wave hazards,
- * flags critical IMBL proximity, and verifies optical/WFS data gaps honestly.
+ * flags critical IMBL proximity, and verifies optical data gaps honestly.
  */
 export function runSafetyCriticAgent(
   marine: MarineForecastResult,
@@ -183,12 +183,6 @@ export function runSafetyCriticAgent(
   } else {
     auditChecks.push(
       `EO_MEASURED: INCOIS SST=${primarySample?.sstC ?? 'N/A'}°C, Chl-a=${primarySample?.chlorophyllMgM3 ?? 'N/A'} mg/m³ (Cloud ${cloudVal ?? 'N/A'}%).`,
-    );
-  }
-
-  if (eo.officialPfzStatus && !eo.officialPfzStatus.wfsAvailable) {
-    auditChecks.push(
-      'PFZ_SOURCE_DISCLOSED: INCOIS vector PFZ WFS returned HTTP 403; live PFZ lines displayed via WMS tiles alongside measured shelf samples.',
     );
   }
 

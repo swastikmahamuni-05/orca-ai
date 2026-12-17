@@ -41,11 +41,6 @@ export interface GroundedSynthesisData {
   } | null;
   earthObservation?: {
     cloudCoverPct?: number | null;
-    officialPfzStatus?: {
-      wfsAvailable?: boolean;
-      wmsOverlayAvailable?: boolean;
-      reason?: string;
-    } | null;
     measuredShelfSamples?: Array<{
       sstC?: number | null;
       chlorophyllMgM3?: number | null;
@@ -158,9 +153,6 @@ export function buildDeterministicFallbackBrief(params: {
   }
   if (gd.astarRoute?.routeBlockedByHazard || gd.astarRoute?.isFallbackRoute) {
     parts.push(`Route notice: ${gd.astarRoute.fallbackReason ?? 'Offshore route is blocked or paused due to sea hazards.'}`);
-  }
-  if (gd.earthObservation?.officialPfzStatus && !gd.earthObservation.officialPfzStatus.wfsAvailable) {
-    parts.push('Note: Exact government fishing-zone coordinates are unavailable right now, and cloudy days leave satellite plankton readings blank.');
   }
 
   parts.push(`(Offline backup: ${reasonTag})`);

@@ -483,9 +483,9 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                     <Maximize2 className="w-3 h-3" />
                   </button>
                 </div>
-                <div className="mt-1 flex items-baseline gap-1.5">
+                <div className="mt-1 flex items-baseline">
                   <span
-                    className={`font-telemetry text-2xl font-semibold leading-none ${
+                    className={`font-telemetry text-2xl sm:text-[28px] font-semibold leading-none ${
                       currRow.waveM > safety.vesselWaveLimitM
                         ? 'text-[var(--orca-coral)]'
                         : 'text-[var(--orca-ink)]'
@@ -493,13 +493,10 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                   >
                     {currRow.waveDisp.toFixed(2)}
                   </span>
-                  <span className="text-xs font-mono-data text-[var(--orca-cerulean)]">{heightUnit}</span>
-                  <span className="text-[11px] font-mono-data text-[var(--orca-muted)] ml-1">
-                    · {currRow.periodS.toFixed(1)}s apart
-                  </span>
+                  <span className="text-xs font-mono-data font-medium text-[var(--orca-muted)] ml-1">{heightUnit}</span>
                 </div>
-                <div className="text-[11px] text-[var(--orca-muted)] mt-1 truncate">
-                  {currRow.douglasLabel} · {currRow.swellSharePct}% long swell
+                <div className="text-[11px] font-mono-data text-[var(--orca-muted)] mt-1 truncate">
+                  {currRow.douglasLabel} · {currRow.periodS.toFixed(1)} s gap · {currRow.swellSharePct}% swell
                 </div>
               </div>
               <AnimatedWaveSparkline
@@ -615,9 +612,9 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                     <Maximize2 className="w-3 h-3" />
                   </button>
                 </div>
-                <div className="mt-1 flex items-baseline gap-1.5">
+                <div className="mt-1 flex items-baseline">
                   <span
-                    className={`font-telemetry text-2xl font-semibold leading-none ${
+                    className={`font-telemetry text-2xl sm:text-[28px] font-semibold leading-none ${
                       currRow.gustKmh > safety.vesselWindLimitKmh
                         ? 'text-[var(--orca-coral)]'
                         : 'text-[var(--orca-ink)]'
@@ -625,13 +622,10 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                   >
                     {currRow.windDisp.toFixed(1)}
                   </span>
-                  <span className="text-xs font-mono-data text-[var(--orca-amber)]">{windUnit}</span>
-                  <span className="text-[11px] font-mono-data text-[var(--orca-muted)] ml-1">
-                    · Gust {currRow.gustDisp.toFixed(0)}
-                  </span>
+                  <span className="text-xs font-mono-data font-medium text-[var(--orca-muted)] ml-1">{windUnit}</span>
                 </div>
-                <div className="text-[11px] text-[var(--orca-muted)] mt-1 truncate">
-                  {currRow.beaufortLabel} · {currRow.windDir}
+                <div className="text-[11px] font-mono-data text-[var(--orca-muted)] mt-1 truncate">
+                  {currRow.beaufortLabel} · Gust {currRow.gustDisp.toFixed(0)} {windUnit} · {currRow.windDir}
                 </div>
               </div>
               <AnimatedWaveSparkline
@@ -746,19 +740,16 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                     <Maximize2 className="w-3 h-3" />
                   </button>
                 </div>
-                <div className="mt-1 flex items-baseline gap-1.5">
-                  <span className="font-telemetry text-2xl font-semibold leading-none text-[var(--orca-ink)]">
+                <div className="mt-1 flex items-baseline">
+                  <span className="font-telemetry text-2xl sm:text-[28px] font-semibold leading-none text-[var(--orca-ink)]">
                     {currRow.currentDisp !== null ? currRow.currentDisp.toFixed(2) : '—'}
                   </span>
-                  <span className="text-xs font-mono-data text-[var(--orca-emerald)]">
+                  <span className="text-xs font-mono-data font-medium text-[var(--orca-muted)] ml-1">
                     {currRow.currentDisp !== null ? (isNautical ? 'kt' : 'm/s') : ''}
                   </span>
-                  <span className="text-[11px] font-mono-data text-[var(--orca-coral)] ml-1">
-                    · {currRow.sstC !== null ? `${currRow.sstC.toFixed(1)}°C` : 'Temp N/A'}
-                  </span>
                 </div>
-                <div className="text-[11px] text-[var(--orca-muted)] mt-1 truncate">
-                  Flow {currRow.currentDir} · Cloud {currRow.cloudPct !== null ? `${currRow.cloudPct}%` : '—'}
+                <div className="text-[11px] font-mono-data text-[var(--orca-muted)] mt-1 truncate">
+                  Temp {currRow.sstC !== null ? `${currRow.sstC.toFixed(1)} °C` : 'N/A'} · Flow {currRow.currentDir} · Cloud {currRow.cloudPct !== null ? `${currRow.cloudPct}%` : '—'}
                 </div>
               </div>
               <AnimatedWaveSparkline
@@ -875,17 +866,14 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                     <Maximize2 className="w-3 h-3" />
                   </button>
                 </div>
-                <div className="mt-1 flex items-baseline gap-1.5">
-                  <span className="font-telemetry text-2xl font-semibold leading-none text-[var(--orca-ink)]">
+                <div className="mt-1 flex items-baseline">
+                  <span className="font-telemetry text-2xl sm:text-[28px] font-semibold leading-none text-[var(--orca-ink)]">
                     {currRow.tideDisp.toFixed(2)}
                   </span>
-                  <span className="text-xs font-mono-data text-[var(--orca-cerulean)]">{heightUnit}</span>
-                  <span className="text-[11px] font-mono-data text-[var(--orca-muted)] ml-1">
-                    · Swell {currRow.swellDisp.toFixed(2)} {heightUnit}
-                  </span>
+                  <span className="text-xs font-mono-data font-medium text-[var(--orca-muted)] ml-1">{heightUnit}</span>
                 </div>
-                <div className="text-[11px] text-[var(--orca-muted)] mt-1 truncate">
-                  High {marine.nextHighTide.time} · Low {marine.nextLowTide.time} IST
+                <div className="text-[11px] font-mono-data text-[var(--orca-muted)] mt-1 truncate">
+                  Swell {currRow.swellDisp.toFixed(2)} {heightUnit} · High {marine.nextHighTide.time} · Low {marine.nextLowTide.time}
                 </div>
               </div>
               <AnimatedWaveSparkline
@@ -1052,9 +1040,9 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
               {/* High-Density 4-Column Inline Readout Strip */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
                 <div>
-                  <div className="text-[11px] text-[var(--orca-muted)]">Selected Reading</div>
-                  <div className="mt-0.5 flex items-baseline gap-1">
-                    <span className="font-telemetry text-2xl font-semibold leading-none text-[var(--orca-ink)]">
+                  <div className="text-[11px] font-medium text-[var(--orca-muted)]">Selected Reading</div>
+                  <div className="mt-0.5 flex items-baseline">
+                    <span className="font-telemetry text-2xl sm:text-[28px] font-semibold leading-none text-[var(--orca-ink)]">
                       {param === 'waves'
                         ? currRow.waveDisp.toFixed(2)
                         : param === 'wind'
@@ -1069,7 +1057,7 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                                 : '—'
                               : currRow.tideDisp.toFixed(2)}
                     </span>
-                    <span className="text-xs font-mono-data text-[var(--orca-cerulean)]">
+                    <span className="text-xs font-mono-data font-medium text-[var(--orca-muted)] ml-1">
                       {param === 'waves' || param === 'tides'
                         ? heightUnit
                         : param === 'wind'
@@ -1084,7 +1072,7 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                 </div>
 
                 <div>
-                  <div className="text-[11px] text-[var(--orca-muted)]">
+                  <div className="text-[11px] font-medium text-[var(--orca-muted)]">
                     {param === 'waves'
                       ? 'Wave Spacing'
                       : param === 'wind'
@@ -1095,21 +1083,32 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                             ? 'Cloud Cover'
                             : 'Next High Tide'}
                   </div>
-                  <div className="mt-0.5 font-telemetry text-lg font-medium text-[var(--orca-ink)]">
-                    {param === 'waves'
-                      ? `${currRow.periodS.toFixed(1)} s`
-                      : param === 'wind'
-                        ? `${currRow.gustDisp.toFixed(0)} ${windUnit}`
-                        : param === 'currents'
-                          ? currRow.currentDir
-                          : param === 'sst'
-                            ? `${currRow.cloudPct ?? '—'}%`
-                            : `${marine.nextHighTide.time}`}
+                  <div className="mt-0.5 flex items-baseline">
+                    <span className="font-telemetry text-xl sm:text-2xl font-semibold leading-none text-[var(--orca-ink)]">
+                      {param === 'waves'
+                        ? currRow.periodS.toFixed(1)
+                        : param === 'wind'
+                          ? currRow.gustDisp.toFixed(0)
+                          : param === 'currents'
+                            ? currRow.currentDir
+                            : param === 'sst'
+                              ? `${currRow.cloudPct ?? '—'}`
+                              : marine.nextHighTide.time}
+                    </span>
+                    {param === 'waves' && (
+                      <span className="text-xs font-mono-data font-medium text-[var(--orca-muted)] ml-1">s</span>
+                    )}
+                    {param === 'wind' && (
+                      <span className="text-xs font-mono-data font-medium text-[var(--orca-muted)] ml-1">{windUnit}</span>
+                    )}
+                    {param === 'sst' && currRow.cloudPct !== null && (
+                      <span className="text-xs font-mono-data font-medium text-[var(--orca-muted)] ml-0.5">%</span>
+                    )}
                   </div>
                 </div>
 
                 <div>
-                  <div className="text-[11px] text-[var(--orca-muted)]">
+                  <div className="text-[11px] font-medium text-[var(--orca-muted)]">
                     {param === 'waves'
                       ? 'Long Swell'
                       : param === 'wind'
@@ -1120,33 +1119,55 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                             ? 'Wave Height'
                             : 'Next Low Tide'}
                   </div>
-                  <div className="mt-0.5 font-telemetry text-lg font-medium text-[var(--orca-ink)]">
-                    {param === 'waves'
-                      ? `${currRow.swellDisp.toFixed(2)} ${heightUnit}`
-                      : param === 'wind'
-                        ? `${currRow.precipProb}%`
-                        : param === 'currents'
-                          ? currRow.sstC !== null
-                            ? `${currRow.sstC.toFixed(1)}°C`
-                            : '—'
-                          : param === 'sst'
-                            ? `${currRow.waveDisp.toFixed(2)} ${heightUnit}`
-                            : `${marine.nextLowTide.time}`}
+                  <div className="mt-0.5 flex items-baseline">
+                    <span className="font-telemetry text-xl sm:text-2xl font-semibold leading-none text-[var(--orca-ink)]">
+                      {param === 'waves'
+                        ? currRow.swellDisp.toFixed(2)
+                        : param === 'wind'
+                          ? currRow.precipProb
+                          : param === 'currents'
+                            ? currRow.sstC !== null
+                              ? currRow.sstC.toFixed(1)
+                              : '—'
+                            : param === 'sst'
+                              ? currRow.waveDisp.toFixed(2)
+                              : marine.nextLowTide.time}
+                    </span>
+                    {param === 'waves' && (
+                      <span className="text-xs font-mono-data font-medium text-[var(--orca-muted)] ml-1">{heightUnit}</span>
+                    )}
+                    {param === 'wind' && (
+                      <span className="text-xs font-mono-data font-medium text-[var(--orca-muted)] ml-0.5">%</span>
+                    )}
+                    {param === 'currents' && currRow.sstC !== null && (
+                      <span className="text-xs font-mono-data font-medium text-[var(--orca-muted)] ml-1">°C</span>
+                    )}
+                    {param === 'sst' && (
+                      <span className="text-xs font-mono-data font-medium text-[var(--orca-muted)] ml-1">{heightUnit}</span>
+                    )}
                   </div>
                 </div>
 
                 <div>
-                  <div className="text-[11px] text-[var(--orca-muted)]">
+                  <div className="text-[11px] font-medium text-[var(--orca-muted)]">
                     {param === 'waves' || param === 'wind' ? 'Boat Safe Limit' : 'Condition'}
                   </div>
-                  <div className="mt-0.5 font-telemetry text-lg font-medium text-[var(--orca-ink)]">
-                    {param === 'waves'
-                      ? `${waveLimitDisp} ${heightUnit}`
-                      : param === 'wind'
-                        ? `${windLimitDisp} ${windUnit}`
-                        : param === 'tides'
-                          ? 'Estimate'
-                          : currRow.douglasLabel}
+                  <div className="mt-0.5 flex items-baseline">
+                    <span className="font-telemetry text-xl sm:text-2xl font-semibold leading-none text-[var(--orca-ink)]">
+                      {param === 'waves'
+                        ? waveLimitDisp
+                        : param === 'wind'
+                          ? windLimitDisp
+                          : param === 'tides'
+                            ? 'Estimate'
+                            : currRow.douglasLabel}
+                    </span>
+                    {param === 'waves' && (
+                      <span className="text-xs font-mono-data font-medium text-[var(--orca-muted)] ml-1">{heightUnit}</span>
+                    )}
+                    {param === 'wind' && (
+                      <span className="text-xs font-mono-data font-medium text-[var(--orca-muted)] ml-1">{windUnit}</span>
+                    )}
                   </div>
                 </div>
               </div>
@@ -1431,17 +1452,17 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                         className={
                           d.waveM > safety.vesselWaveLimitM
                             ? 'text-[var(--orca-coral)] font-semibold'
-                            : 'text-[var(--orca-ink)]'
+                            : 'text-[var(--orca-ink)] font-semibold'
                         }
                       >
-                        {d.waveDisp.toFixed(2)}{heightUnit}
+                        {d.waveDisp.toFixed(2)} {heightUnit}
                       </span>
                       <span className="text-[var(--orca-muted)]">
                         {' '}({d.waveCiLow}–{d.waveCiHigh})
                       </span>
                     </td>
                     <td className="py-2 pr-3 text-[var(--orca-muted)] whitespace-nowrap">
-                      {d.periodS.toFixed(1)}s · D{d.douglasDegree}
+                      {d.periodS.toFixed(1)} s · D{d.douglasDegree}
                     </td>
                     <td className="py-2 pr-3 whitespace-nowrap">
                       {d.windDisp.toFixed(0)} / {d.gustDisp.toFixed(0)} {windUnit}
@@ -1452,7 +1473,7 @@ export const SamudraOsfChart: React.FC<SamudraOsfChartProps> = ({
                         : '—'}
                     </td>
                     <td className="py-2 whitespace-nowrap">
-                      {d.sstC !== null ? `${d.sstC.toFixed(1)}°C` : '—'}
+                      {d.sstC !== null ? `${d.sstC.toFixed(1)} °C` : '—'}
                     </td>
                   </tr>
                 ))}

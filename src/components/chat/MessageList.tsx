@@ -157,16 +157,16 @@ const DecisionResultPanel: React.FC<{ msg: ChatMessage }> = ({ msg }) => {
           };
 
   const Icon = tone.Icon;
-  const fmtWave = Number.isFinite(peakWave24hM) ? `${peakWave24hM.toFixed(2)} m` : 'Unavailable';
-  const fmtWind = Number.isFinite(peakWind24hKmh) ? `${peakWind24hKmh.toFixed(0)} km/h` : 'Unavailable';
-  const fmtGust = Number.isFinite(peakGust24hKmh) ? `${peakGust24hKmh.toFixed(0)} km/h` : 'Unavailable';
+  const hasWave = Number.isFinite(peakWave24hM);
+  const hasWind = Number.isFinite(peakWind24hKmh);
+  const hasGust = Number.isFinite(peakGust24hKmh);
 
   return (
     <div className={`rounded-xl border px-4 py-3 mb-3.5 space-y-2.5 ${tone.border} ${tone.bg}`}>
       {/* Header row: Verdict + Harbor/Vessel + Source */}
       <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--orca-glass-border)]">
         <div className="flex items-center gap-2.5 min-w-0">
-          <span className={`inline-flex items-center gap-1.5 text-xs font-bold tracking-wide ${tone.text}`}>
+          <span className={`inline-flex items-center gap-1.5 text-xs font-semibold ${tone.text}`}>
             <Icon className="w-4 h-4 shrink-0" />
             <span>{tone.label}</span>
           </span>
@@ -182,29 +182,60 @@ const DecisionResultPanel: React.FC<{ msg: ChatMessage }> = ({ msg }) => {
       </div>
 
       {/* Borderless Hairline-Divided Telemetry Strip */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--orca-glass-border)] text-xs">
-        <div className="py-1 sm:pr-3">
-          <div className="text-[10.5px] text-[var(--orca-muted)]">Highest Waves (24h)</div>
-          <div className="font-telemetry text-sm font-semibold text-[var(--orca-ink)] tabular-nums mt-0.5">
-            {fmtWave} <span className="text-[11px] font-normal text-[var(--orca-muted)]">/ {vesselWaveLimitM}m max</span>
+      <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--orca-glass-border)]">
+        <div className="py-1.5 sm:pr-3">
+          <div className="text-[11px] font-medium text-[var(--orca-muted)]">Highest Waves (24h)</div>
+          <div className="mt-1 flex items-baseline">
+            <span className="font-telemetry text-lg sm:text-xl font-semibold leading-none text-[var(--orca-ink)]">
+              {hasWave ? peakWave24hM.toFixed(2) : 'Unavailable'}
+            </span>
+            {hasWave && (
+              <span className="text-xs font-mono-data font-medium text-[var(--orca-muted)] ml-1">m</span>
+            )}
+          </div>
+          <div className="text-[10.5px] font-mono-data text-[var(--orca-muted)] mt-1">
+            Limit {vesselWaveLimitM.toFixed(1)} m
           </div>
         </div>
-        <div className="py-1 sm:px-3">
-          <div className="text-[10.5px] text-[var(--orca-muted)]">Wind &amp; Gusts</div>
-          <div className="font-telemetry text-sm font-semibold text-[var(--orca-ink)] tabular-nums mt-0.5">
-            {fmtWind} · {fmtGust} <span className="text-[11px] font-normal text-[var(--orca-muted)]">/ {vesselWindLimitKmh} max</span>
+
+        <div className="py-1.5 sm:px-3">
+          <div className="text-[11px] font-medium text-[var(--orca-muted)]">Wind &amp; Gusts</div>
+          <div className="mt-1 flex items-baseline">
+            <span className="font-telemetry text-lg sm:text-xl font-semibold leading-none text-[var(--orca-ink)]">
+              {hasWind ? peakWind24hKmh.toFixed(0) : 'Unavailable'}
+              {hasWind && hasGust ? ` / ${peakGust24hKmh.toFixed(0)}` : ''}
+            </span>
+            {hasWind && (
+              <span className="text-xs font-mono-data font-medium text-[var(--orca-muted)] ml-1">km/h</span>
+            )}
+          </div>
+          <div className="text-[10.5px] font-mono-data text-[var(--orca-muted)] mt-1">
+            Limit {vesselWindLimitKmh} km/h
           </div>
         </div>
-        <div className="py-1 sm:px-3">
-          <div className="text-[10.5px] text-[var(--orca-muted)]">Forecast Hours</div>
-          <div className="font-telemetry text-sm font-semibold text-[var(--orca-ink)] tabular-nums mt-0.5">
-            {totalHours > 0 ? `${validHours}/${totalHours} hrs ready` : 'Unavailable'}
+
+        <div className="py-1.5 sm:px-3">
+          <div className="text-[11px] font-medium text-[var(--orca-muted)]">Forecast Hours</div>
+          <div className="mt-1 flex items-baseline">
+            <span className="font-telemetry text-lg sm:text-xl font-semibold leading-none text-[var(--orca-ink)]">
+              {totalHours > 0 ? `${validHours}/${totalHours}` : 'Unavailable'}
+            </span>
+            {totalHours > 0 && (
+              <span className="text-xs font-mono-data font-medium text-[var(--orca-muted)] ml-1">hr</span>
+            )}
+          </div>
+          <div className="text-[10.5px] font-mono-data text-[var(--orca-muted)] mt-1">
+            {totalHours > 0 ? 'Hourly points ready' : 'Feed offline'}
           </div>
         </div>
-        <div className="py-1 sm:pl-3">
-          <div className="text-[10.5px] text-[var(--orca-muted)]">Last Updated</div>
-          <div className="font-telemetry text-sm font-semibold text-[var(--orca-ink)] truncate mt-0.5">
+
+        <div className="py-1.5 sm:pl-3">
+          <div className="text-[11px] font-medium text-[var(--orca-muted)]">Last Updated</div>
+          <div className="mt-1 font-telemetry text-base sm:text-lg font-semibold leading-tight text-[var(--orca-ink)] truncate">
             {freshnessText}
+          </div>
+          <div className="text-[10.5px] font-mono-data text-[var(--orca-muted)] mt-1 truncate">
+            {formatReadableTime(msg.marine.fetchedAtIso)}
           </div>
         </div>
       </div>
@@ -318,13 +349,13 @@ function buildChatArtifactCards(artifact: ArtifactBundle): ChatArtifactCard[] {
     const horizonLabel = horizon === '24h' ? '24-Hour' : horizon === '72h' ? '3-Day' : '5-Day';
 
     const peakWave = Number.isFinite(artifact.safety.peakWave24hM)
-      ? `${artifact.safety.peakWave24hM.toFixed(1)}m waves`
+      ? `${artifact.safety.peakWave24hM.toFixed(1)} m waves`
       : 'Wave forecast';
     const peakWind = Number.isFinite(artifact.safety.peakWind24hKmh)
       ? `${Math.round(artifact.safety.peakWind24hKmh)} km/h wind`
       : 'Wind';
     const tide = Number.isFinite(artifact.marine.nextHighTide?.heightM)
-      ? `High tide ${artifact.marine.nextHighTide.heightM.toFixed(1)}m at ${artifact.marine.nextHighTide.time}`
+      ? `High tide ${artifact.marine.nextHighTide.heightM.toFixed(1)} m at ${artifact.marine.nextHighTide.time}`
       : 'Predicted tide';
     const currSst = artifact.marine.hourly24h[0]?.sstC;
     const currSpeed = artifact.marine.hourly24h[0]?.currentSpeedMs;
@@ -334,7 +365,7 @@ function buildChatArtifactCards(artifact: ArtifactBundle): ChatArtifactCard[] {
 
     if (view === 'tides') {
       forecastTitle = `${artifact.harbor.name} Tide Schedule`;
-      forecastSubtitle = `${tide} · Low ${artifact.marine.nextLowTide.heightM.toFixed(1)}m at ${artifact.marine.nextLowTide.time}`;
+      forecastSubtitle = `${tide} · Low ${artifact.marine.nextLowTide.heightM.toFixed(1)} m at ${artifact.marine.nextLowTide.time}`;
     } else if (view === 'wind') {
       forecastTitle = `${artifact.harbor.name} ${horizonLabel} Wind Forecast`;
       forecastSubtitle = `Peak wind ${peakWind} · Gusts & direction`;
@@ -349,7 +380,7 @@ function buildChatArtifactCards(artifact: ArtifactBundle): ChatArtifactCard[] {
     } else if (view === 'sst') {
       forecastTitle = `${artifact.harbor.name} Water Temperature`;
       forecastSubtitle = currSst !== null && currSst !== undefined
-        ? `Sea surface ${currSst.toFixed(1)}°C · ${horizonLabel} trend`
+        ? `Sea surface ${currSst.toFixed(1)} °C · ${horizonLabel} trend`
         : `${horizonLabel} water temperature trend`;
     }
 
@@ -369,7 +400,7 @@ function buildChatArtifactCards(artifact: ArtifactBundle): ChatArtifactCard[] {
     const sstMean = artifact.eo.causalSummary?.meanSstAnomalyC;
     const trendSub =
       sstMean !== null && sstMean !== undefined
-        ? `30-day temp ${sstMean >= 0 ? '+' : ''}${sstMean.toFixed(2)}°C vs normal · ${artifact.eo.causalSummary.upwellingIndex} upwelling`
+        ? `30-day temp ${sstMean >= 0 ? '+' : ''}${sstMean.toFixed(2)} °C vs normal · ${artifact.eo.causalSummary.upwellingIndex} upwelling`
         : '30-Day Water Temp & Plankton History';
 
     cards.push({
@@ -440,7 +471,7 @@ function buildChatArtifactCards(artifact: ArtifactBundle): ChatArtifactCard[] {
       tab: 'route_profile',
       matchTabs: ['route_profile'],
       title: `${artifact.harbor.name} Safe Boat Route`,
-      subtitle: `${artifact.route.distanceKm} km (${artifact.route.etaHours}h trip) · ${artifact.route.safetyScorePct}% safe`,
+      subtitle: `${artifact.route.distanceKm} km (${artifact.route.etaHours} hr trip) · ${artifact.route.safetyScorePct}% safe`,
       ctaLabel: 'Open Route',
       accentCls: 'bg-indigo-500/12 text-indigo-700 dark:text-indigo-300',
       Icon: Route,
